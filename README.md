@@ -10,7 +10,6 @@ Built to explore persistent memory architecture, cross-document reasoning, and r
 ![Status](https://img.shields.io/badge/status-active-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-🔗 **[Live demo](https://research-memory-agent.streamlit.app/)**
 
 ---
 
@@ -51,7 +50,7 @@ Unlike a single-session PDF chatbot, this is meant to behave like a research ass
 
 - 🧠 **Persistent semantic memory** — a vector store (ChromaDB) that survives across sessions, not scoped to one conversation
 - 🔗 **Cross-document reasoning** — retrieval spans everything ingested, so answers can draw on papers uploaded days apart
-- ⚠️ **Contradiction detection** — a dedicated reasoning mode built specifically to find where sources disagree
+- ⚠️ **Graded contradiction detection** — a dedicated reasoning mode that classifies relationships between sources as Agreement, Different Approach, Tension, or Contradiction, rather than a binary yes/no flag
 - 🕸️ **Interactive knowledge graph** — NetworkX + PyVis visualization of concepts and how they connect across documents
 - 🕒 **Timeline-based memory tracking** — every upload and query is logged, so what the agent "knows" and when it learned it is transparent
 - ⚡ **Lightweight embedding pipeline** — ONNX Runtime instead of PyTorch, deliberately chosen to keep the memory footprint small enough for free-tier hosting
@@ -63,9 +62,6 @@ Unlike a single-session PDF chatbot, this is meant to behave like a research ass
 
 🔗 **[Try it live](https://research-memory-agent.streamlit.app/)**
 
-## Demo
-
-🔗 **[Try it live](https://research-memory-agent.streamlit.app/)**
 
 ### 🧠 Application Overview
 
@@ -235,6 +231,9 @@ Documented deliberately rather than hidden:
 - **Memory-constrained embedding choice.** Early iterations used `sentence-transformers`, which pulls in PyTorch and pushed memory usage well past free-tier limits (512MB on Render), causing OOM crashes under real use. Switching to ChromaDB's ONNX-based embedding function removed that dependency entirely with no change to embedding quality, since it's the same underlying model.
 - **Single-process, not distributed.** ChromaDB runs embedded in-process via `PersistentClient`, which is simple and dependency-free but not designed for concurrent multi-instance deployments — fine for a single-user research tool, a real constraint if this needed to scale to many simultaneous users.
 - **spaCy's `en_core_web_sm` is small by design.** It trades some entity-recognition accuracy for a much smaller footprint than larger spaCy models — a deliberate choice given the memory constraints above.
+- **Person-name filtering is heuristic, not perfect.** Concept extraction explicitly excludes `PERSON` entities so author names don't appear in the knowledge graph. Because `en_core_web_sm` occasionally mislabels surnames as `ORG` (especially near citations like "Vaswani et al."), a small number of names can still slip through despite the filter. This is a known accuracy tradeoff of using a small spaCy model rather than a bug in the filtering logic itself.
+- **"Key Concepts Detected" reflects only the current query's retrieved chunks, not the full memory.** Shared-concept matching runs on the ~10 chunks retrieved for a given query, so it can report no cross-document concepts even when the LLM's synthesized answer draws a real connection across sources elsewhere in memory. The two signals are complementary, not contradictory — the panel is a narrower, more literal check than the LLM's reasoning.
+- **Contradiction/Connect retrieval is relevance-ranked, not per-document guaranteed.** Retrieval selects the top-k most relevant chunks across all memory, which means a query touching three uploaded documents can end up analyzing only two of them if the third's chunks don't rank highly enough. This is most noticeable in Contradict/Connect mode, where the intent is usually to compare *all* uploaded sources.
 
 ---
 
@@ -266,6 +265,8 @@ research_memory_agent/
 - [ ] Category- or source-aware contradiction scoring (confidence levels, not just flags)
 - [ ] Batch upload optimizations for larger document sets
 - [ ] Add automated eval harness for retrieval quality and contradiction-detection accuracy
+- [ ] Guarantee minimum per-document representation in retrieval for Connect/Contradict modes, so multi-document queries can't silently drop a source
+- [ ] Improve cross-document concept matching beyond exact normalized-string matching (fuzzy/semantic similarity), so "Key Concepts Detected" better reflects the connections the LLM already finds
 
 ---
 
@@ -275,4 +276,3 @@ This project is licensed under the [MIT License](LICENSE).
 
 ---
 
-Built by [Aayushi Singh](https://github.com/aayushi-sing)
