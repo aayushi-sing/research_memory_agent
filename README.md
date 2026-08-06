@@ -1,43 +1,137 @@
 # 🧠 Persistent Research Memory Agent
 
-An agentic AI system that builds long-term semantic memory across research papers, articles, and notes — remembering what it's read and connecting ideas across sources over time.
+**An agentic research tool that builds long-term semantic memory across papers, articles, and notes — remembering what it's read and connecting ideas across sources over time.**
 
-Unlike traditional PDF-chat or single-session RAG apps, this project focuses on:
+Built to explore persistent memory architecture, cross-document reasoning, and retrieval design for AI research tools that go beyond a single chat session.
 
-- **Persistent memory** — knowledge accumulates across sessions, not just within one conversation
-- **Cross-document reasoning** — connects ideas and themes across everything you've uploaded
-- **Contradiction detection** — flags where papers disagree with each other
-- **Concept relationship mapping** — visualizes how ideas across documents relate
-- **Evolving research intelligence** — the more you feed it, the more it can synthesize
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.35+-red)
+![ChromaDB](https://img.shields.io/badge/ChromaDB-persistent-orange)
+![Status](https://img.shields.io/badge/status-active-brightgreen)
+![License](https://img.shields.io/badge/license-MIT-green)
 
-> 🔗 **Live demo:** https://research-memory-agent.streamlit.app/
-
----
-
-## ✨ Features
-
-- Persistent semantic memory using a vector database (ChromaDB)
-- Cross-document reasoning and synthesis powered by Groq/LLaMA
-- Contradiction detection between research papers
-- Interactive knowledge graph visualization (NetworkX + PyVis)
-- Timeline-based memory tracking of what was ingested and when
-- Multiple research modes:
-  - **Answer Questions** — direct Q&A grounded in your uploaded documents
-  - **Connect Ideas** — surface recurring themes and relationships across papers
-  - **Contradiction Analysis** — find where sources disagree
+🔗 **[Live demo](https://research-memory-agent.streamlit.app/)**
 
 ---
 
-## 🏗️ How it works
+## Table of Contents
+
+- [What it does](#what-it-does)
+- [Key features](#-key-features)
+- [Demo](#demo)
+- [Architecture](#architecture)
+- [Why this project](#why-this-project)
+- [Tech stack](#tech-stack)
+- [Getting started](#getting-started)
+- [Example queries](#-example-queries)
+- [Recommended demo papers](#-recommended-demo-papers)
+- [Engineering decisions & known limitations](#engineering-decisions--known-limitations)
+- [Project structure](#project-structure)
+- [Roadmap](#roadmap)
+- [License](#license)
+
+---
+
+## What it does
+
+Upload research papers, articles, or notes, and the agent doesn't just answer questions about the current batch — it **remembers everything across sessions** and reasons across all of it:
+
+1. **Ingest** — parse and chunk uploaded PDFs, embed them, and store them persistently
+2. **Retrieve** — pull the most relevant chunks across *every* document ever uploaded, not just the current session
+3. **Reason** — synthesize an answer grounded in that retrieved context via Groq/LLaMA
+4. **Connect** — surface recurring concepts and relationships across papers via a knowledge graph
+5. **Contradict** — flag where two sources actually disagree, not just where they differ in topic
+6. **Track** — log every ingestion and query on a timeline, so the memory's growth is inspectable, not a black box
+
+Unlike a single-session PDF chatbot, this is meant to behave like a research assistant that gets more useful the longer you use it.
+
+---
+
+## ✨ Key Features
+
+- 🧠 **Persistent semantic memory** — a vector store (ChromaDB) that survives across sessions, not scoped to one conversation
+- 🔗 **Cross-document reasoning** — retrieval spans everything ingested, so answers can draw on papers uploaded days apart
+- ⚠️ **Contradiction detection** — a dedicated reasoning mode built specifically to find where sources disagree
+- 🕸️ **Interactive knowledge graph** — NetworkX + PyVis visualization of concepts and how they connect across documents
+- 🕒 **Timeline-based memory tracking** — every upload and query is logged, so what the agent "knows" and when it learned it is transparent
+- ⚡ **Lightweight embedding pipeline** — ONNX Runtime instead of PyTorch, deliberately chosen to keep the memory footprint small enough for free-tier hosting
+- 🎯 **Three research modes** — Answer Questions, Connect Ideas, Contradiction Analysis
+
+---
+
+## Demo
+
+🔗 **[Try it live](https://research-memory-agent.streamlit.app/)**
+
+## Demo
+
+🔗 **[Try it live](https://research-memory-agent.streamlit.app/)**
+
+### 🧠 Application Overview
+
+<p align="center">
+  <img src="assets/screenshots/1.png" width="100%" alt="Research Memory Agent application overview">
+</p>
+
+Upload research papers, articles, or notes and ingest them into persistent semantic memory for cross-document retrieval and reasoning.
+
+---
+
+### 🔍 Query Memory & Memory Synthesis
+
+<table>
+<tr>
+<td align="center" width="50%">
+
+**Query Across Research Memory**
+
+<img src="assets/screenshots/3.png" width="100%" alt="Query research memory">
+
+</td>
+<td align="center" width="50%">
+
+**Cross-Document Memory Synthesis**
+
+<img src="assets/screenshots/4.png" width="100%" alt="Cross-document memory synthesis">
+
+</td>
+</tr>
+</table>
+
+Ask questions across all stored research and generate synthesized answers grounded in retrieved chunks from multiple documents.
+
+---
+
+### 🕸️ Knowledge Graph
+
+<p align="center">
+  <img src="assets/screenshots/5.png" width="90%" alt="Research knowledge graph">
+</p>
+
+Extracted concepts are connected across documents to reveal relationships and recurring ideas in the research memory.
+
+---
+
+### 🕒 Memory Timeline
+
+<p align="center">
+  <img src="assets/screenshots/7.png" width="90%" alt="Research memory timeline">
+</p>
+
+Uploads, queries, connections, and contradiction analyses are recorded chronologically, making the growth of the agent's memory inspectable.
+
+---
+
+## Architecture
 
 ```
-Upload (PDF/TXT/MD)
+Upload (PDF)
       │
       ▼
 Text extraction (PyMuPDF)
       │
       ▼
-Chunking (LangChain text splitter)
+Chunking (LangChain text splitters)
       │
       ▼
 Embedding (ONNX MiniLM-L6-v2, via ChromaDB)
@@ -46,13 +140,64 @@ Embedding (ONNX MiniLM-L6-v2, via ChromaDB)
 Persistent vector store (ChromaDB)  ──────►  Registry + Timeline (JSON)
       │
       ▼
-Query → retrieval → Groq/LLaMA reasoning
+Query → retrieval across ALL stored documents → Groq/LLaMA reasoning
       │
       ▼
-Answer + Knowledge Graph + Contradiction flags
+Answer + Knowledge Graph (spaCy concept extraction → NetworkX/PyVis) + Contradiction flags
 ```
 
-Each uploaded document is parsed, split into overlapping chunks, embedded, and stored persistently. Queries retrieve the most relevant chunks across *all* stored documents — not just the current session — so the agent can reason across papers uploaded days or weeks apart. A lightweight spaCy NLP pass extracts key concepts and entities to power the knowledge graph and cross-document connection features.
+Every uploaded document is parsed, split into overlapping chunks, embedded, and stored persistently — retrieval at query time isn't scoped to "this session," it pulls from everything the agent has ever ingested. A lightweight spaCy NLP pass extracts key entities and noun phrases per chunk to power the knowledge graph and cross-document concept-overlap detection.
+
+---
+
+## Why this project
+
+This isn't a PDF-chat wrapper around a single prompt — it's an exercise in the parts of "memory" that are easy to fake and hard to actually build:
+
+- **Persistence as an architectural constraint, not a buzzword.** The vector store, registry, and timeline are all designed around a configurable `DATA_DIR`, so the same code runs against local disk in development and a mounted persistent volume in production — the persistence claim is backed by a real config path, not just marketing copy.
+- **Memory footprint as a design decision.** The embedding pipeline deliberately uses ChromaDB's built-in ONNX Runtime embedding function instead of `sentence-transformers`/PyTorch — cutting hundreds of MB of RAM usage so the app can actually run on memory-constrained free-tier hosting, not just in a well-resourced dev environment.
+- **Reasoning beyond retrieval.** Contradiction detection and concept-connection are explicit modes, not just "chat with your PDF" — the goal is synthesis across sources, not lookup within one.
+- **Honest tradeoffs.** Free-tier hosting means storage is ephemeral unless a persistent disk or hosted vector store is attached — this is documented below rather than glossed over.
+
+---
+
+## Tech stack
+
+| Layer | Choice | Why |
+|---|---|---|
+| UI | [Streamlit](https://streamlit.io/) | Fast iteration on a research-tool interface |
+| Vector store | [ChromaDB](https://www.trychroma.com/) (persistent client) | Simple, file-backed persistent vector storage |
+| Embeddings | ONNX MiniLM-L6-v2 (via ChromaDB) | Same model quality as `sentence-transformers`, without the PyTorch memory overhead |
+| LLM inference | [Groq](https://groq.com/) (LLaMA 3.3 70B) | Fast, free-tier inference for reasoning over retrieved context |
+| PDF parsing | [PyMuPDF](https://pymupdf.readthedocs.io/) | Reliable text extraction |
+| Chunking | LangChain text splitters | Recursive character-based chunking with overlap |
+| NLP / concept extraction | [spaCy](https://spacy.io/) (`en_core_web_sm`) | Entity and noun-phrase extraction for the knowledge graph |
+| Knowledge graph | NetworkX + PyVis | Interactive graph rendering |
+
+---
+
+## Getting started
+
+```bash
+git clone https://github.com/aayushi-sing/research_memory_agent.git
+cd research_memory_agent
+python -m venv venv
+venv\Scripts\activate        # Windows
+# source venv/bin/activate   # macOS/Linux
+
+pip install -r requirements.txt
+python -m spacy download en_core_web_sm
+```
+
+Create a `.env` file in the project root:
+```
+GROQ_API_KEY=your_groq_api_key_here
+```
+
+Run the app:
+```bash
+streamlit run app.py
+```
 
 ---
 
@@ -74,7 +219,7 @@ Each uploaded document is parsed, split into overlapping chunks, embedded, and s
 
 ## 🚀 Recommended Demo Papers
 
-Try uploading a few of these together to see cross-document reasoning in action:
+Upload a few of these together to see cross-document reasoning in action:
 
 - *MemGPT*
 - *Retrieval-Augmented Generation (RAG)*
@@ -82,57 +227,52 @@ Try uploading a few of these together to see cross-document reasoning in action:
 
 ---
 
-## 🛠️ Tech Stack
+## Engineering decisions & known limitations
 
-| Layer | Technology |
-|---|---|
-| UI | Streamlit |
-| Vector store | ChromaDB (persistent, ONNX embeddings) |
-| LLM inference | Groq (LLaMA) |
-| Text processing | PyMuPDF, LangChain text splitters |
-| NLP / concept extraction | spaCy |
-| Knowledge graph | NetworkX + PyVis |
+Documented deliberately rather than hidden:
+
+- **Storage persistence depends on the hosting environment.** The app reads a configurable `DATA_DIR` (in `utils/memory_store.py` and `utils/timeline.py`), defaulting to local disk for development. On most free-tier hosts (Streamlit Community Cloud, Render free tier), storage resets on restart/inactivity unless a persistent volume or hosted vector store is attached — this is an intentional tradeoff for a zero-cost demo deployment, with the config already in place to point at real persistent storage if deployed on infrastructure that supports it.
+- **Memory-constrained embedding choice.** Early iterations used `sentence-transformers`, which pulls in PyTorch and pushed memory usage well past free-tier limits (512MB on Render), causing OOM crashes under real use. Switching to ChromaDB's ONNX-based embedding function removed that dependency entirely with no change to embedding quality, since it's the same underlying model.
+- **Single-process, not distributed.** ChromaDB runs embedded in-process via `PersistentClient`, which is simple and dependency-free but not designed for concurrent multi-instance deployments — fine for a single-user research tool, a real constraint if this needed to scale to many simultaneous users.
+- **spaCy's `en_core_web_sm` is small by design.** It trades some entity-recognition accuracy for a much smaller footprint than larger spaCy models — a deliberate choice given the memory constraints above.
 
 ---
 
-## ⚙️ Running Locally
+## Project structure
 
-**1. Clone the repo**
-```bash
-git clone https://github.com/aayushi-sing/research_memory_agent.git
-cd research_memory_agent
 ```
-
-**2. Create a virtual environment and install dependencies**
-```bash
-python -m venv venv
-venv\Scripts\activate      # Windows
-# source venv/bin/activate # macOS/Linux
-
-pip install -r requirements.txt
-python -m spacy download en_core_web_sm
-```
-
-**3. Add your API key**
-
-Create a `.env` file in the project root:
-```
-GROQ_API_KEY=your_groq_api_key_here
-```
-
-**4. Run the app**
-```bash
-streamlit run app.py
+research_memory_agent/
+├── app.py                   # Streamlit UI and orchestration
+├── requirements.txt
+├── Dockerfile                # Container build (for Docker-based hosts)
+├── utils/
+│   ├── pdf_loader.py         # PDF text extraction (PyMuPDF)
+│   ├── chunker.py            # Text chunking with metadata
+│   ├── embeddings.py         # ONNX embedding function
+│   ├── memory_store.py       # ChromaDB persistent client + registry
+│   ├── query_engine.py       # Retrieval + Groq/LLaMA reasoning
+│   ├── reasoning.py          # spaCy-based concept/entity extraction
+│   ├── graph_builder.py      # NetworkX/PyVis knowledge graph rendering
+│   └── timeline.py           # Ingestion/query event log
+└── assets/                   # Screenshots / demo GIF for this README
 ```
 
 ---
 
-## 📌 Notes on Deployment
+## Roadmap
 
-This project is designed around persistent memory as a core feature. On free-tier hosting, storage may be ephemeral (resets on restart/inactivity) unless a persistent volume or hosted vector store is attached — see `DATA_DIR` in `utils/memory_store.py` and `utils/timeline.py`, which is configurable to point at a mounted disk for true cross-restart persistence in production.
+- [ ] Swap local ChromaDB for a hosted vector store (e.g. Chroma Cloud) for true cross-deploy persistence on any host
+- [ ] Move registry/timeline metadata to a hosted database instead of local JSON
+- [ ] Category- or source-aware contradiction scoring (confidence levels, not just flags)
+- [ ] Batch upload optimizations for larger document sets
+- [ ] Add automated eval harness for retrieval quality and contradiction-detection accuracy
 
 ---
 
-## 📄 License
+## License
 
-MIT
+This project is licensed under the [MIT License](LICENSE).
+
+---
+
+Built by [Aayushi Singh](https://github.com/aayushi-sing)
