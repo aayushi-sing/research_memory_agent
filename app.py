@@ -1,5 +1,3 @@
-'''loading'''
-
 import streamlit as st
 import os
 import gc
@@ -8,8 +6,6 @@ import shutil
 import time
 from pathlib import Path
 from dotenv import load_dotenv
-
-load_dotenv()
 
 load_dotenv()  # loads GROQ_API_KEY from .env
 
