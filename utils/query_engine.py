@@ -6,7 +6,7 @@ from typing import Dict, List
 from groq import Groq
 
 
-MODEL = "llama-3.1-8b-instant"
+MODEL = "openai/gpt-oss-120b"
 MAX_TOKENS = 1200
 TEMPERATURE = 0.2
 
