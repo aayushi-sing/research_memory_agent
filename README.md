@@ -136,7 +136,7 @@ Embedding (ONNX MiniLM-L6-v2, via ChromaDB)
 Persistent vector store (ChromaDB)  ──────►  Registry + Timeline (JSON)
       │
       ▼
-Query → retrieval across ALL stored documents → Groq/LLaMA reasoning
+Query → retrieval across ALL stored documents → Groq/(gpt-oss-120b) reasoning
       │
       ▼
 Answer + Knowledge Graph (spaCy concept extraction → NetworkX/PyVis) + Contradiction flags
@@ -164,7 +164,7 @@ This isn't a PDF-chat wrapper around a single prompt — it's an exercise in the
 | UI | [Streamlit](https://streamlit.io/) | Fast iteration on a research-tool interface |
 | Vector store | [ChromaDB](https://www.trychroma.com/) (persistent client) | Simple, file-backed persistent vector storage |
 | Embeddings | ONNX MiniLM-L6-v2 (via ChromaDB) | Same model quality as `sentence-transformers`, without the PyTorch memory overhead |
-| LLM inference | [Groq](https://groq.com/) (LLaMA 3.3 70B) | Fast, free-tier inference for reasoning over retrieved context |
+| LLM inference | [Groq](https://groq.com/) (openai/gpt-oss-120b) | Fast, free-tier inference for reasoning over retrieved context |
 | PDF parsing | [PyMuPDF](https://pymupdf.readthedocs.io/) | Reliable text extraction |
 | Chunking | LangChain text splitters | Recursive character-based chunking with overlap |
 | NLP / concept extraction | [spaCy](https://spacy.io/) (`en_core_web_sm`) | Entity and noun-phrase extraction for the knowledge graph |
