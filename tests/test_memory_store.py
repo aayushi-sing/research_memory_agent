@@ -1,4 +1,4 @@
-from unittest.mock import Mock
+from unittest.mock import Mock, call
 
 import pytest
 
@@ -37,7 +37,10 @@ def test_grouped_selection(ranked_chunks, max_docs, per_doc, expected_indices):
     chunks, retrieve = ranked_chunks
     result = memory_store.query_chunks_grouped("question", 25, max_docs, per_doc)
     retrieve.assert_called_once_with("question", top_k=25)
-    assert result == [chunks[index] for index in expected_indices]
+    assert result == [
+        {**chunks[index], "global_rank": index + 1} for index in expected_indices
+    ]
+    assert all("global_rank" not in chunk for chunk in chunks)
     assert len(result) <= max_docs * per_doc
 
 
@@ -77,3 +80,60 @@ def test_global_empty_collection_skips_query(monkeypatch):
     monkeypatch.setattr(memory_store, "_get_collection", lambda: collection)
     assert memory_store.query_chunks("question") == []
     collection.query.assert_not_called()
+
+
+@pytest.fixture
+def filename_collection(monkeypatch):
+    distances = {"a.pdf": [0.40002, 0.6, 0.9], "b.pdf": [0.40001]}
+
+    def query(*, query_texts, n_results, where):
+        filename = where["filename"]
+        matches = distances.get(filename, [])[:n_results]
+        return {
+            "documents": [[f"{filename} chunk {i}" for i in range(len(matches))]],
+            "metadatas": [[
+                {"filename": filename, "doc_id": filename[0], "chunk_index": i}
+                for i in range(len(matches))
+            ]],
+            "distances": [matches],
+        }
+
+    collection = Mock()
+    collection.get.side_effect = lambda *, where, limit, include: {
+        "ids": list(range(len(distances.get(where["filename"], [])[:limit])))
+    }
+    collection.query.side_effect = query
+    monkeypatch.setattr(memory_store, "_get_collection", lambda: collection)
+    return collection
+
+
+def test_selected_documents_limits_short_documents_and_sorts_by_raw_distance(filename_collection):
+    result = memory_store.query_chunks_for_documents("question", ["a.pdf", "b.pdf"], per_doc=2)
+    assert filename_collection.query.call_args_list == [
+        call(query_texts=["question"], n_results=2, where={"filename": "a.pdf"}),
+        call(query_texts=["question"], n_results=1, where={"filename": "b.pdf"}),
+    ]
+    assert result == [
+        {"filename": "b.pdf", "doc_id": "b", "chunk_index": 0, "text": "b.pdf chunk 0",
+         "distance": 0.40001, "score": 0.6},
+        {"filename": "a.pdf", "doc_id": "a", "chunk_index": 0, "text": "a.pdf chunk 0",
+         "distance": 0.40002, "score": 0.6},
+        {"filename": "a.pdf", "doc_id": "a", "chunk_index": 1, "text": "a.pdf chunk 1",
+         "distance": 0.6, "score": 0.4},
+    ]
+
+
+def test_selected_documents_skips_and_reports_unknown(filename_collection):
+    with pytest.warns(UserWarning, match="missing.pdf"):
+        result = memory_store.query_chunks_for_documents("question", ["missing.pdf", "b.pdf"])
+    assert [chunk["filename"] for chunk in result] == ["b.pdf"]
+    filename_collection.query.assert_called_once_with(
+        query_texts=["question"], n_results=1, where={"filename": "b.pdf"}
+    )
+
+
+def test_selected_documents_empty_list_skips_collection(monkeypatch):
+    get_collection = Mock()
+    monkeypatch.setattr(memory_store, "_get_collection", get_collection)
+    assert memory_store.query_chunks_for_documents("question", []) == []
+    get_collection.assert_not_called()

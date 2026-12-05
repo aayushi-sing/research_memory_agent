@@ -87,8 +87,28 @@ The exact standalone depth invocation and later diagnostics invocation are unava
 & .\venv\Scripts\python.exe -X utf8 .\eval\run_eval.py --data-dir .\test-store --questions .\eval\questions.json --strategy global --depth-probe 100 --label depth
 ```
 
+### Two-document grouped run
+
+The [grouped_2docs report](../../eval/results/20261205T170634.345757Z_grouped_2docs.json) records a pool of 100 chunks, a cap of two documents, and up to four chunks per document.
+New grouped reports include each chunk's original candidate position as `global_rank`, alongside its position in the grouped output as `rank`.
+
+| Metric | Measured value |
+|---|---:|
+| Single Hit Rate@1 / @3 / @5 / @10 | 86.67% / 93.33% / 100% / 100% |
+| Single MRR | 0.916667 |
+| Multi mean coverage | 91.67% |
+| Multi full coverage | 80% |
+| Multi mean unexpected-source share | 5% |
+| Mean chunks, single / multi | 8 / 8 |
+| Retrieval mean / median / p95, ms | 74.257516 / 68.836900 / 106.844600 |
+
+- **Q18 (X3).** The two-document run returned four chunks each from RAG and MemGPT. It missed Lost in the Middle, so coverage was 1/2. In the [global baseline](../../eval/results/20261205T163547.629058Z_baseline.json), RAG first appeared at rank 1, MemGPT at rank 4, and Lost in the Middle at rank 10. The [top-100 depth probe](../../eval/results/20261205T164312.903076Z_depth.json) also found Lost in the Middle first at rank 10, with 38 chunks in the pool. Together these reports show why a first-appearance selection rule favors MemGPT for the second slot. The historical two-document report records output ranks only.
+- **Q22 (X7).** The question expected all three papers. The run returned four MemGPT chunks and four RAG chunks, giving 2/3 source coverage. With `max_docs=2`, this run could cover at most two of the three expected sources. [Two-document report](../../eval/results/20261205T170634.345757Z_grouped_2docs.json)
+
 ## 7. Trade-offs and limitations
 
 Grouped retrieval can only represent documents present in its candidate pool. Widening the pool and limiting chunks per document changes two variables, so this comparison cannot isolate the effect of either one. Coverage and unexpected-source share use all returned chunks, and a grouped run can return more than 10 on a larger store with these defaults. Use the recorded parameters and result counts when comparing runs.
+
+On this three-paper store, 100% source coverage with `max_docs=4` is nearly guaranteed by construction once the expected papers appear somewhere in the pool. The top-100 probe found all 36 expected question–source pairs, and the cap could admit every indexed paper. This leaves passage relevance as a separate question. [Grouped report and depth probe](../../eval/results/20261205T163621.639364Z_grouped.json)
 
 The labels identify papers. They cannot distinguish an irrelevant passage from a useful citation within the same paper, or establish the quality of a generated answer. Page attribution is unavailable in the current store because extraction joins page text and ingestion omits that metadata. The evaluation uses a persistent client whose backing files can change during normal use, so the reports do not establish byte-for-byte store immutability. These results describe the three indexed papers only.

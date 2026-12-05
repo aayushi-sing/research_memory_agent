@@ -7,6 +7,7 @@ Handles adding documents, querying, and deletion.
 import os
 import chromadb
 import json
+import warnings
 from pathlib import Path
 from datetime import datetime
 from typing import List, Dict, Optional
@@ -148,7 +149,7 @@ def query_chunks_grouped(
 
     selected = []
     counts = {}
-    for chunk in query_chunks(question, top_k=pool_k):
+    for rank, chunk in enumerate(query_chunks(question, top_k=pool_k), start=1):
         doc_id = chunk["doc_id"]
         if doc_id not in counts:
             if len(counts) == max_docs:
@@ -156,9 +157,40 @@ def query_chunks_grouped(
             # First appearance is this document's best global rank.
             counts[doc_id] = 0
         if counts[doc_id] < per_doc:
-            selected.append(chunk)
+            selected.append({**chunk, "global_rank": rank})
             counts[doc_id] += 1
     return selected
+
+
+def query_chunks_for_documents(question, doc_filenames, per_doc=4) -> List[Dict]:
+    """Search each selected filename independently and merge by raw distance."""
+    filenames = list(dict.fromkeys(doc_filenames))
+    if not filenames or per_doc <= 0:
+        return []
+
+    col = _get_collection()
+    chunks = []
+    for filename in filenames:
+        where = {"filename": filename}
+        # Fetch at most per_doc IDs to cap the search for short documents.
+        matches = col.get(where=where, limit=per_doc, include=[])
+        if not matches["ids"]:
+            warnings.warn(f"No indexed chunks found for selected filename {filename!r}.",
+                          stacklevel=2)
+            continue
+        result = col.query(query_texts=[question], n_results=len(matches["ids"]), where=where)
+        for text, metadata, distance in zip(
+            result["documents"][0], result["metadatas"][0], result["distances"][0]
+        ):
+            chunks.append({
+                "text": text,
+                "filename": metadata["filename"],
+                "doc_id": metadata["doc_id"],
+                "chunk_index": metadata["chunk_index"],
+                "score": round(1 - distance, 4),
+                "distance": distance,
+            })
+    return sorted(chunks, key=lambda chunk: chunk["distance"])
 
 
 def total_chunks() -> int:

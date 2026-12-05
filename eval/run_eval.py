@@ -57,18 +57,25 @@ def load_questions(path):
     return normalized
 
 
-def evaluate(questions, query_chunks, *, top_k=TOP_K):
+def evaluate(questions, query_chunks, *, top_k=TOP_K, selected_documents=False):
+    def retrieval_args(entry):
+        if selected_documents:
+            return {"doc_filenames": entry["expected_sources"]}
+        return {"top_k": top_k}
+
     # Repeat the first question after warming up Chroma and the embedding model.
-    query_chunks(questions[0]["question"], top_k=top_k)
+    query_chunks(questions[0]["question"], **retrieval_args(questions[0]))
     rows = []
     for entry in questions:
         question = entry["question"]
+        kwargs = retrieval_args(entry)
         started = perf_counter()
-        chunks = query_chunks(question, top_k=top_k)
+        chunks = query_chunks(question, **kwargs)
         latency_ms = (perf_counter() - started) * 1000
         retrieved = [
             {
                 "rank": rank,
+                **({"global_rank": chunk["global_rank"]} if "global_rank" in chunk else {}),
                 "filename": chunk["filename"],
                 # Match the record ID assigned by memory_store.add_document().
                 "chunk_id": f"{chunk['doc_id']}_c{chunk['chunk_index']}",
@@ -282,13 +289,16 @@ def main():
     parser.add_argument("--label", help="Optional filename label, e.g. baseline")
     parser.add_argument("--diagnose", action="store_true",
                         help="Print source counts and chunk previews for retrieval misses")
-    parser.add_argument("--strategy", choices=("global", "grouped"), default="global")
+    parser.add_argument("--strategy", choices=("global", "grouped", "selected"), default="global")
     parser.add_argument("--pool-k", type=int, default=100)
     parser.add_argument("--max-docs", type=int, default=4)
-    parser.add_argument("--per-doc", type=int, default=3)
+    parser.add_argument("--per-doc", type=int,
+                        help="Chunks per document (default: 3 grouped, 4 selected)")
     parser.add_argument("--depth-probe", type=int, metavar="N",
                         help="Probe expected sources in a separate global top-N search")
     args = parser.parse_args()
+    if args.per_doc is None:
+        args.per_doc = 4 if args.strategy == "selected" else 3
     for name in ("pool_k", "max_docs", "per_doc", "depth_probe"):
         value = getattr(args, name)
         if value is not None and value < 1:
@@ -307,7 +317,9 @@ def main():
 
     # memory_store reads DATA_DIR at import time.
     from utils.chunker import CHUNK_OVERLAP, CHUNK_SIZE
-    from utils.memory_store import _get_collection, query_chunks, query_chunks_grouped
+    from utils.memory_store import (
+        _get_collection, query_chunks, query_chunks_for_documents, query_chunks_grouped,
+    )
 
     retrieve = query_chunks
     if args.strategy == "grouped":
@@ -316,8 +328,13 @@ def main():
         def retrieve(question, top_k):
             return grouped(question, pool_k=top_k)
 
+    selected_documents = args.strategy == "selected"
+    if selected_documents:
+        retrieve = partial(query_chunks_for_documents, per_doc=args.per_doc)
+
     search_depth = args.pool_k if args.strategy == "grouped" else TOP_K
-    rows, metrics = evaluate(questions, retrieve, top_k=search_depth)
+    rows, metrics = evaluate(questions, retrieve, top_k=search_depth,
+                             selected_documents=selected_documents)
     probe = None
     if args.depth_probe is not None:
         probe = probe_global_depth(questions, query_chunks, args.depth_probe)
@@ -352,6 +369,8 @@ def main():
             "distance": "Null when query_chunks does not return the raw distance.",
         },
     }
+    if selected_documents:
+        result["config"]["strategy_description"] = "oracle-selected documents (simulates user selection)"
     if probe is not None:
         result["depth_probe"] = probe
     results_dir = EVAL_DIR / "results"
