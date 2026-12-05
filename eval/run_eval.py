@@ -1,0 +1,293 @@
+"""Evaluate source retrieval using the application's Chroma search."""
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+from datetime import datetime, timezone
+from math import ceil
+from pathlib import Path
+from statistics import mean, median
+from time import perf_counter
+
+EVAL_DIR = Path(__file__).resolve().parent
+TOP_K = 10
+CUTOFFS = (1, 3, 5, TOP_K)
+
+
+def load_questions(path):
+    questions = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(questions, list) or not questions:
+        raise ValueError("Expected a nonempty JSON array of questions.")
+    normalized = []
+    for index, entry in enumerate(questions, start=1):
+        question = entry.get("question") if isinstance(entry, dict) else None
+        if not isinstance(question, str) or not question.strip():
+            raise ValueError(f"Entry {index} needs a nonempty question string.")
+
+        if "expected_sources" in entry:
+            sources = entry["expected_sources"]
+            question_type = entry.get("type")
+        else:
+            sources = [entry.get("expected_source")]
+            question_type = entry.get("type", "single")
+
+        if question_type not in ("single", "multi"):
+            raise ValueError(f"Entry {index} needs type 'single' or 'multi'.")
+        if not isinstance(sources, list) or not sources or any(
+            not isinstance(source, str) or not source.strip() for source in sources
+        ):
+            raise ValueError(f"Entry {index} needs at least one nonempty source filename.")
+        sources = list(dict.fromkeys(sources))
+        if question_type == "single" and len(sources) != 1:
+            raise ValueError(f"Entry {index} needs exactly one source for type 'single'.")
+        normalized_entry = {
+            "question": question,
+            "type": question_type,
+            "expected_sources": sources,
+        }
+        for field in ("id", "note"):
+            if field in entry:
+                normalized_entry[field] = entry[field]
+        normalized.append(normalized_entry)
+    return normalized
+
+
+def evaluate(questions, query_chunks):
+    # Repeat the first question after warming up Chroma and the embedding model.
+    query_chunks(questions[0]["question"], top_k=TOP_K)
+    rows = []
+    for entry in questions:
+        question = entry["question"]
+        started = perf_counter()
+        chunks = query_chunks(question, top_k=TOP_K)
+        latency_ms = (perf_counter() - started) * 1000
+        retrieved = [
+            {
+                "rank": rank,
+                "filename": chunk["filename"],
+                # Match the record ID assigned by memory_store.add_document().
+                "chunk_id": f"{chunk['doc_id']}_c{chunk['chunk_index']}",
+                "chunk_index": chunk["chunk_index"],
+                "score": chunk.get("score"),
+                "distance": chunk.get("distance"),
+                "page": None,
+                "text_preview": " ".join(chunk["text"].split())[:300],
+            }
+            for rank, chunk in enumerate(chunks, start=1)
+        ]
+        row = {**entry, "latency_ms": latency_ms, "retrieved": retrieved}
+        expected_sources = entry["expected_sources"]
+        if entry["type"] == "single":
+            expected_source = expected_sources[0]
+            rank = next(
+                (item["rank"] for item in retrieved if item["filename"] == expected_source),
+                None,
+            )
+            row.update(
+                expected_source=expected_source,
+                first_match_rank=rank,
+                hits={str(k): rank is not None and rank <= k for k in CUTOFFS},
+                reciprocal_rank=0.0 if rank is None else 1 / rank,
+            )
+        else:
+            filenames = {item["filename"] for item in retrieved}
+            matched = [source for source in expected_sources if source in filenames]
+            row.update(
+                matched_sources=matched,
+                source_coverage=len(matched) / len(expected_sources),
+                full_coverage=len(matched) == len(expected_sources),
+            )
+        rows.append(row)
+
+    single = [row for row in rows if row["type"] == "single"]
+    multi = [row for row in rows if row["type"] == "multi"]
+    latencies = sorted(row["latency_ms"] for row in rows)
+    metrics = {
+        "single": {
+            "count": len(single),
+            "hit_rate_at_k": {
+                str(k): mean(row["hits"][str(k)] for row in single) if single else None
+                for k in CUTOFFS
+            },
+            "mrr": mean(row["reciprocal_rank"] for row in single) if single else None,
+        },
+        "multi": {
+            "count": len(multi),
+            "mean_source_coverage": mean(row["source_coverage"] for row in multi) if multi else None,
+            "full_coverage_rate": mean(row["full_coverage"] for row in multi) if multi else None,
+        },
+        "latency_ms": {
+            "mean": mean(latencies),
+            "median": median(latencies),
+            "p95": latencies[ceil(0.95 * len(latencies)) - 1],
+        },
+    }
+    return rows, metrics
+
+
+def print_results(rows, metrics):
+    headings = "  ".join(f"{'Hit@' + str(k):>6}" for k in CUTOFFS)
+    indexed = list(enumerate(rows, start=1))
+    single = metrics["single"]
+    print(f"Single-source questions ({single['count']})")
+    if single["count"]:
+        print(f"{'#':>3}  {'Rank':>4}  {headings}  {'ms':>9}  Expected source | Question")
+        for index, row in indexed:
+            if row["type"] != "single":
+                continue
+            rank = row["first_match_rank"] or "-"
+            hits = "  ".join(
+                f"{'hit' if row['hits'][str(k)] else 'miss':>6}" for k in CUTOFFS
+            )
+            question = " ".join(row["question"].split())
+            print(f"{index:>3}  {rank:>4}  {hits}  {row['latency_ms']:>9.2f}  "
+                  f"{row['expected_source']} | {question}")
+        for k, rate in single["hit_rate_at_k"].items():
+            print(f"Hit rate@{k}: {rate:.1%}")
+        print(f"MRR: {single['mrr']:.4f}")
+
+    multi = metrics["multi"]
+    print(f"\nMulti-source questions ({multi['count']})")
+    if multi["count"]:
+        print(f"{'#':>3}  {'Coverage':>8}  {'Full':>4}  {'ms':>9}  Expected sources | Question")
+        for index, row in indexed:
+            if row["type"] != "multi":
+                continue
+            full = "yes" if row["full_coverage"] else "no"
+            question = " ".join(row["question"].split())
+            sources = ", ".join(row["expected_sources"])
+            print(f"{index:>3}  {row['source_coverage']:>8.1%}  {full:>4}  "
+                  f"{row['latency_ms']:>9.2f}  {sources} | {question}")
+        print(f"Mean source coverage: {multi['mean_source_coverage']:.1%}")
+        print(f"Full coverage rate: {multi['full_coverage_rate']:.1%}")
+
+    latency = metrics["latency_ms"]
+    print(f"\nRetrieval latency ({len(rows)} questions after one untimed warmup): "
+          f"mean {latency['mean']:.2f} ms, median {latency['median']:.2f} ms, "
+          f"p95 {latency['p95']:.2f} ms")
+
+
+def print_diagnostics(rows):
+    print("\nQuestions with missing expected sources")
+    found_miss = False
+    for index, row in enumerate(rows, start=1):
+        by_source = {}
+        for chunk in row["retrieved"]:
+            by_source.setdefault(chunk["filename"], []).append(chunk)
+        expected = row["expected_sources"]
+        missing = [source for source in expected if source not in by_source]
+        if not missing:
+            continue
+
+        found_miss = True
+        question = " ".join(row["question"].split())
+        print(f"\n{row.get('id', index)}. {question}")
+        print(f"  Expected: {', '.join(expected)}")
+        print(f"  Missing: {', '.join(missing)}")
+        counts = ", ".join(f"{source} ({len(chunks)})" for source, chunks in by_source.items())
+        print(f"  Retrieved: {counts or 'none'}")
+        for source, chunks in by_source.items():
+            print(f"  {source}")
+            for chunk in chunks[:3]:
+                print(f"    Rank {chunk['rank']}: {chunk['text_preview']}")
+    if not found_miss:
+        print("  All expected sources were found.")
+
+
+def store_details(collection):
+    chunk_count = collection.count()
+    doc_ids = set()
+    pages = {}
+    batch_size = 1000
+    for offset in range(0, chunk_count, batch_size):
+        batch = collection.get(include=["metadatas"], limit=batch_size, offset=offset)
+        for chunk_id, metadata in zip(batch["ids"], batch["metadatas"]):
+            doc_ids.add(metadata["doc_id"])
+            if metadata.get("page") is not None:
+                pages[chunk_id] = metadata["page"]
+    return len(doc_ids), chunk_count, pages
+
+
+def git_commit(root):
+    try:
+        return subprocess.check_output(
+            ["git", "-c", f"safe.directory={root.as_posix()}", "rev-parse", "HEAD"],
+            cwd=root,
+            stderr=subprocess.DEVNULL,
+            text=True,
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data-dir", default=os.getenv("DATA_DIR", "."),
+                        help="Directory containing chroma_db (default: DATA_DIR or cwd)")
+    parser.add_argument("--questions", type=Path, default=EVAL_DIR / "questions.json",
+                        help="Question JSON file (default: eval/questions.json)")
+    parser.add_argument("--label", help="Optional filename label, e.g. baseline")
+    parser.add_argument("--diagnose", action="store_true",
+                        help="Print source counts and chunk previews for retrieval misses")
+    args = parser.parse_args()
+    if args.label is not None and not re.fullmatch(r"[A-Za-z0-9_-]+", args.label):
+        parser.error("--label must contain only ASCII letters, digits, hyphens, or underscores")
+    try:
+        questions = load_questions(args.questions)
+    except (OSError, ValueError) as exc:
+        parser.error(f"{args.questions}: {exc}")
+
+    # A direct script invocation starts with eval/ on the import path.
+    sys.path.insert(0, str(EVAL_DIR.parent))
+    data_dir = Path(args.data_dir).resolve()
+    os.environ["DATA_DIR"] = str(data_dir)
+
+    # memory_store reads DATA_DIR at import time.
+    from utils.chunker import CHUNK_OVERLAP, CHUNK_SIZE
+    from utils.memory_store import _get_collection, query_chunks
+
+    rows, metrics = evaluate(questions, query_chunks)
+    document_count, chunk_count, pages = store_details(_get_collection())
+    for row in rows:
+        for chunk in row["retrieved"]:
+            chunk["page"] = pages.get(chunk["chunk_id"])
+    now = datetime.now(timezone.utc)
+    result = {
+        "timestamp": now.isoformat(),
+        "label": args.label,
+        "config": {
+            "chunk_size": CHUNK_SIZE,
+            "chunk_overlap": CHUNK_OVERLAP,
+            "top_k": TOP_K,
+            "warmup_queries": 1,
+            "document_count": document_count,
+            "total_chunks": chunk_count,
+            "git_commit": git_commit(EVAL_DIR.parent),
+            "data_dir": str(data_dir),
+            "questions_file": str(args.questions.resolve()),
+        },
+        "questions": rows,
+        "metrics": metrics,
+        "metadata_notes": {
+            "page": "Null when no page is stored in Chroma chunk metadata.",
+            "distance": "Null when query_chunks does not return the raw distance.",
+        },
+    }
+    results_dir = EVAL_DIR / "results"
+    results_dir.mkdir(exist_ok=True)
+    label = f"_{args.label}" if args.label else ""
+    output = results_dir / f"{now:%Y%m%dT%H%M%S.%fZ}{label}.json"
+    output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n",
+                      encoding="utf-8")
+    print_results(rows, metrics)
+    print("Chunk pages are reported as null when absent from stored metadata.")
+    if args.diagnose:
+        print_diagnostics(rows)
+    print(f"\nSaved {output}")
+
+
+if __name__ == "__main__":
+    main()

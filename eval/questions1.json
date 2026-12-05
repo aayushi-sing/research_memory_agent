@@ -1,0 +1,10 @@
+[
+  {
+    "question": "How does MemGPT move information between its context window and external memory?",
+    "expected_source": "memgpt.pdf"
+  },
+  {
+    "question": "How does Retrieval-Augmented Generation combine parametric and non-parametric memory for knowledge-intensive tasks?",
+    "expected_source": "rag.pdf"
+  }
+]

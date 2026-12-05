@@ -8,3 +8,5 @@ uploads/
 registry.json
 timeline_events.json
 *.db
+test-store*/
+graphs/
