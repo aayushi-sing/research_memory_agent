@@ -16,8 +16,7 @@ except Exception:
     pass  # No secrets.toml locally; fall back to .env via load_dotenv()
 
 # ── Util imports ─────────────────────────────────────────────────────
-from utils.pdf_loader    import extract_text
-from utils.chunker       import chunk_with_metadata
+from utils.chunker       import chunk_file_with_metadata
 from utils.memory_store  import (
     add_document, register_document, delete_document,
     query_chunks, load_registry, total_chunks,
@@ -146,9 +145,8 @@ with st.sidebar:
                     with open(save_path, "wb") as fh:
                         fh.write(f.read())
                     try:
-                        text   = extract_text(save_path)
                         doc_id = str(uuid.uuid4())
-                        chunks = chunk_with_metadata(text, f.name, doc_id)
+                        text, chunks = chunk_file_with_metadata(save_path, f.name, doc_id)
                         add_document(doc_id, chunks)
                         register_document(doc_id, f.name, len(chunks), text)
                         log_event("upload", f"Uploaded: {f.name}", f"{len(chunks)} chunks")
@@ -401,11 +399,12 @@ with tab_query:
         # ── Retrieved chunks ──────────────────────────────────────────
         with st.expander(f" View {len(chunks)} retrieved memory chunks"):
             for c in chunks:
+                page_label = f" · p. {c['page']}" if c["page"] is not None else ""
                 st.markdown(
                     f"<div class='chunk-card'>"
                     f"<span class='badge-score'>{int(c['score']*100)}%</span>"
                     f"<span class='badge-source'>{c['filename']}</span>"
-                    f" chunk {c['chunk_index']}<br><br>{c['text'][:400]}…"
+                    f"{page_label} chunk {c['chunk_index']}<br><br>{c['text'][:400]}…"
                     f"</div>",
                     unsafe_allow_html=True,
                 )

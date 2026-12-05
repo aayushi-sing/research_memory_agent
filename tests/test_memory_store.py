@@ -68,8 +68,8 @@ def test_global_query_preserves_order_fields_and_scores(monkeypatch, top_k, expe
     monkeypatch.setattr(memory_store, "_get_collection", lambda: collection)
 
     assert memory_store.query_chunks("question", top_k=top_k) == [
-        {"text": "first", **metadata[0], "score": 0.8765, "distance": distances[0]},
-        {"text": "second", **metadata[1], "score": -0.2346, "distance": distances[1]},
+        {"text": "first", **metadata[0], "score": 0.8765, "distance": distances[0], "page": None},
+        {"text": "second", **metadata[1], "score": -0.2346, "distance": distances[1], "page": None},
     ][:expected_count]
     collection.query.assert_called_once_with(query_texts=["question"], n_results=expected_count)
 
@@ -115,11 +115,11 @@ def test_selected_documents_limits_short_documents_and_sorts_by_raw_distance(fil
     ]
     assert result == [
         {"filename": "b.pdf", "doc_id": "b", "chunk_index": 0, "text": "b.pdf chunk 0",
-         "distance": 0.40001, "score": 0.6},
+         "distance": 0.40001, "score": 0.6, "page": None},
         {"filename": "a.pdf", "doc_id": "a", "chunk_index": 0, "text": "a.pdf chunk 0",
-         "distance": 0.40002, "score": 0.6},
+         "distance": 0.40002, "score": 0.6, "page": None},
         {"filename": "a.pdf", "doc_id": "a", "chunk_index": 1, "text": "a.pdf chunk 1",
-         "distance": 0.6, "score": 0.4},
+         "distance": 0.6, "score": 0.4, "page": None},
     ]
 
 

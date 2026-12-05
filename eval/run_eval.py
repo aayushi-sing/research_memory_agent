@@ -53,6 +53,13 @@ def load_questions(path):
         for field in ("id", "note"):
             if field in entry:
                 normalized_entry[field] = entry[field]
+        if question_type == "single" and "expected_pages" in entry:
+            pages = entry["expected_pages"]
+            if not isinstance(pages, list) or not pages or any(
+                type(page) is not int or page < 1 for page in pages
+            ):
+                raise ValueError(f"Entry {index} needs a nonempty list of positive page numbers.")
+            normalized_entry["expected_pages"] = pages
         normalized.append(normalized_entry)
     return normalized
 
@@ -82,7 +89,7 @@ def evaluate(questions, query_chunks, *, top_k=TOP_K, selected_documents=False):
                 "chunk_index": chunk["chunk_index"],
                 "score": chunk.get("score"),
                 "distance": chunk.get("distance"),
-                "page": None,
+                "page": chunk.get("page"),
                 "text_preview": " ".join(chunk["text"].split())[:300],
             }
             for rank, chunk in enumerate(chunks, start=1)
@@ -102,6 +109,18 @@ def evaluate(questions, query_chunks, *, top_k=TOP_K, selected_documents=False):
                 hits={str(k): rank is not None and rank <= k for k in CUTOFFS},
                 reciprocal_rank=0.0 if rank is None else 1 / rank,
             )
+            if entry.get("expected_pages") and any(item["page"] is not None for item in retrieved):
+                page_rank = next(
+                    (item["rank"] for item in retrieved
+                     if item["filename"] == expected_source
+                     and item["page"] in entry["expected_pages"]),
+                    None,
+                )
+                row["page_metrics"] = {
+                    "first_match_rank": page_rank,
+                    "hits": {str(k): page_rank is not None and page_rank <= k for k in CUTOFFS},
+                    "reciprocal_rank": 0.0 if page_rank is None else 1 / page_rank,
+                }
         else:
             filenames = {item["filename"] for item in retrieved}
             matched = [source for source in expected_sources if source in filenames]
@@ -144,6 +163,15 @@ def evaluate(questions, query_chunks, *, top_k=TOP_K, selected_documents=False):
             "p95": latencies[ceil(0.95 * len(latencies)) - 1],
         },
     }
+    page_rows = [row["page_metrics"] for row in single if "page_metrics" in row]
+    if page_rows:
+        metrics["single_page"] = {
+            "count": len(page_rows),
+            "hit_rate_at_k": {
+                str(k): mean(row["hits"][str(k)] for row in page_rows) for k in CUTOFFS
+            },
+            "mrr": mean(row["reciprocal_rank"] for row in page_rows),
+        }
     return rows, metrics
 
 
@@ -202,6 +230,13 @@ def print_results(rows, metrics):
         print(f"MRR: {single['mrr']:.4f}")
         print(f"Mean chunks returned: {single['mean_chunks_returned']:.2f}")
 
+    if "single_page" in metrics:
+        single_page = metrics["single_page"]
+        print(f"\nSingle-source page metrics ({single_page['count']} questions)")
+        for k, rate in single_page["hit_rate_at_k"].items():
+            print(f"Page hit rate@{k}: {rate:.1%}")
+        print(f"Page MRR: {single_page['mrr']:.4f}")
+
     multi = metrics["multi"]
     print(f"\nMulti-source questions ({multi['count']})")
     if multi["count"]:
@@ -257,15 +292,11 @@ def print_diagnostics(rows):
 def store_details(collection):
     chunk_count = collection.count()
     doc_ids = set()
-    pages = {}
     batch_size = 1000
     for offset in range(0, chunk_count, batch_size):
         batch = collection.get(include=["metadatas"], limit=batch_size, offset=offset)
-        for chunk_id, metadata in zip(batch["ids"], batch["metadatas"]):
-            doc_ids.add(metadata["doc_id"])
-            if metadata.get("page") is not None:
-                pages[chunk_id] = metadata["page"]
-    return len(doc_ids), chunk_count, pages
+        doc_ids.update(metadata["doc_id"] for metadata in batch["metadatas"])
+    return len(doc_ids), chunk_count
 
 
 def git_commit(root):
@@ -338,10 +369,7 @@ def main():
     probe = None
     if args.depth_probe is not None:
         probe = probe_global_depth(questions, query_chunks, args.depth_probe)
-    document_count, chunk_count, pages = store_details(_get_collection())
-    for row in rows:
-        for chunk in row["retrieved"]:
-            chunk["page"] = pages.get(chunk["chunk_id"])
+    document_count, chunk_count = store_details(_get_collection())
     now = datetime.now(timezone.utc)
     result = {
         "timestamp": now.isoformat(),

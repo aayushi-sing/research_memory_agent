@@ -20,6 +20,8 @@ DATA_DIR      = os.getenv("DATA_DIR", ".")
 CHROMA_PATH   = f"{DATA_DIR}/chroma_db"
 REGISTRY_FILE = f"{DATA_DIR}/registry.json"
 COLLECTION    = "research_memory"
+# Chroma metadata values cannot be None. Older records may omit page entirely.
+NO_PAGE = -1
 
 # ── Singletons ──────────────────────────────────────────────────────
 
@@ -72,6 +74,7 @@ def add_document(doc_id: str, chunks: List[Dict]) -> int:
             "doc_id":      c["doc_id"],
             "filename":    c["filename"],
             "chunk_index": c["chunk_index"],
+            "page":        c.get("page") if c.get("page") is not None else NO_PAGE,
             "uploaded_at": datetime.utcnow().isoformat(),
         }
         for c in chunks
@@ -111,10 +114,15 @@ def delete_document(doc_id: str):
 
 # ── Read / query operations ──────────────────────────────────────────
 
+def _read_page(metadata: Dict) -> Optional[int]:
+    page = metadata.get("page", NO_PAGE)
+    return None if page == NO_PAGE else page
+
+
 def query_chunks(query_text: str, top_k: int = 10) -> List[Dict]:
     """
     Semantic search. Returns list of:
-      {text, filename, doc_id, chunk_index, score, distance}
+      {text, filename, doc_id, chunk_index, score, distance, page}
     Score is 1 minus distance, rounded to four decimal places.
     """
     col = _get_collection()
@@ -135,6 +143,7 @@ def query_chunks(query_text: str, top_k: int = 10) -> List[Dict]:
             "chunk_index": m["chunk_index"],
             "score":       round(1 - dist, 4),
             "distance":    dist,
+            "page":        _read_page(m),
         }
         for doc, m, dist in zip(docs, metas, distances)
     ]
@@ -189,6 +198,7 @@ def query_chunks_for_documents(question, doc_filenames, per_doc=4) -> List[Dict]
                 "chunk_index": metadata["chunk_index"],
                 "score": round(1 - distance, 4),
                 "distance": distance,
+                "page": _read_page(metadata),
             })
     return sorted(chunks, key=lambda chunk: chunk["distance"])
 
