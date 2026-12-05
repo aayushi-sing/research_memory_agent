@@ -113,8 +113,8 @@ def delete_document(doc_id: str):
 def query_chunks(query_text: str, top_k: int = 10) -> List[Dict]:
     """
     Semantic search. Returns list of:
-      {text, filename, doc_id, chunk_index, score}
-    Score is 0-1 (higher = more relevant).
+      {text, filename, doc_id, chunk_index, score, distance}
+    Score is 1 minus distance, rounded to four decimal places.
     """
     col = _get_collection()
     n = min(top_k, col.count())
@@ -133,9 +133,32 @@ def query_chunks(query_text: str, top_k: int = 10) -> List[Dict]:
             "doc_id":      m["doc_id"],
             "chunk_index": m["chunk_index"],
             "score":       round(1 - dist, 4),
+            "distance":    dist,
         }
         for doc, m, dist in zip(docs, metas, distances)
     ]
+
+
+def query_chunks_grouped(
+    question: str, pool_k: int = 100, max_docs: int = 4, per_doc: int = 3
+) -> List[Dict]:
+    """Limit documents and chunks per document within a globally ranked pool."""
+    if min(pool_k, max_docs, per_doc) <= 0:
+        return []
+
+    selected = []
+    counts = {}
+    for chunk in query_chunks(question, top_k=pool_k):
+        doc_id = chunk["doc_id"]
+        if doc_id not in counts:
+            if len(counts) == max_docs:
+                continue
+            # First appearance is this document's best global rank.
+            counts[doc_id] = 0
+        if counts[doc_id] < per_doc:
+            selected.append(chunk)
+            counts[doc_id] += 1
+    return selected
 
 
 def total_chunks() -> int:

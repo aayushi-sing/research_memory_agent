@@ -10,3 +10,4 @@ timeline_events.json
 *.db
 test-store*/
 graphs/
+docs/private/

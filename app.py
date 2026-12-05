@@ -9,8 +9,11 @@ from dotenv import load_dotenv
 
 load_dotenv()  # loads GROQ_API_KEY from .env
 
-if "GROQ_API_KEY" in st.secrets:
-    os.environ["GROQ_API_KEY"] = st.secrets["GROQ_API_KEY"]
+try:
+    if "GROQ_API_KEY" in st.secrets:
+        os.environ["GROQ_API_KEY"] = st.secrets["GROQ_API_KEY"]
+except Exception:
+    pass  # No secrets.toml locally; fall back to .env via load_dotenv()
 
 # ── Util imports ─────────────────────────────────────────────────────
 from utils.pdf_loader    import extract_text

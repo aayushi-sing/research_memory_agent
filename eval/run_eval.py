@@ -6,7 +6,9 @@ import os
 import re
 import subprocess
 import sys
+from collections import Counter
 from datetime import datetime, timezone
+from functools import partial
 from math import ceil
 from pathlib import Path
 from statistics import mean, median
@@ -55,14 +57,14 @@ def load_questions(path):
     return normalized
 
 
-def evaluate(questions, query_chunks):
+def evaluate(questions, query_chunks, *, top_k=TOP_K):
     # Repeat the first question after warming up Chroma and the embedding model.
-    query_chunks(questions[0]["question"], top_k=TOP_K)
+    query_chunks(questions[0]["question"], top_k=top_k)
     rows = []
     for entry in questions:
         question = entry["question"]
         started = perf_counter()
-        chunks = query_chunks(question, top_k=TOP_K)
+        chunks = query_chunks(question, top_k=top_k)
         latency_ms = (perf_counter() - started) * 1000
         retrieved = [
             {
@@ -78,7 +80,8 @@ def evaluate(questions, query_chunks):
             }
             for rank, chunk in enumerate(chunks, start=1)
         ]
-        row = {**entry, "latency_ms": latency_ms, "retrieved": retrieved}
+        row = {**entry, "latency_ms": latency_ms, "retrieved": retrieved,
+               "chunks_returned": len(retrieved)}
         expected_sources = entry["expected_sources"]
         if entry["type"] == "single":
             expected_source = expected_sources[0]
@@ -99,6 +102,10 @@ def evaluate(questions, query_chunks):
                 matched_sources=matched,
                 source_coverage=len(matched) / len(expected_sources),
                 full_coverage=len(matched) == len(expected_sources),
+                unexpected_source_share=(
+                    sum(item["filename"] not in expected_sources for item in retrieved)
+                    / len(retrieved) if retrieved else 0.0
+                ),
             )
         rows.append(row)
 
@@ -113,11 +120,16 @@ def evaluate(questions, query_chunks):
                 for k in CUTOFFS
             },
             "mrr": mean(row["reciprocal_rank"] for row in single) if single else None,
+            "mean_chunks_returned": mean(row["chunks_returned"] for row in single) if single else None,
         },
         "multi": {
             "count": len(multi),
             "mean_source_coverage": mean(row["source_coverage"] for row in multi) if multi else None,
             "full_coverage_rate": mean(row["full_coverage"] for row in multi) if multi else None,
+            "mean_unexpected_source_share": (
+                mean(row["unexpected_source_share"] for row in multi) if multi else None
+            ),
+            "mean_chunks_returned": mean(row["chunks_returned"] for row in multi) if multi else None,
         },
         "latency_ms": {
             "mean": mean(latencies),
@@ -128,13 +140,45 @@ def evaluate(questions, query_chunks):
     return rows, metrics
 
 
+def probe_global_depth(questions, query_chunks, depth):
+    rows = []
+    for index, entry in enumerate(questions, start=1):
+        chunks = query_chunks(entry["question"], top_k=depth)
+        counts = Counter()
+        first_ranks = {}
+        for rank, chunk in enumerate(chunks, start=1):
+            filename = chunk["filename"]
+            counts[filename] += 1
+            first_ranks.setdefault(filename, rank)
+        for source in entry["expected_sources"]:
+            rank = first_ranks.get(source)
+            rows.append({
+                "question_id": entry.get("id", index),
+                "expected_source": source,
+                "first_rank": rank,
+                "chunk_count": counts[source],
+                "found": rank is not None,
+                "status": "found" if rank is not None else f"none within {depth}",
+            })
+    return {"top_k": depth, "results": rows}
+
+
+def print_depth_probe(probe):
+    print(f"\nGlobal depth probe (top {probe['top_k']})")
+    print(f"{'Question ID':<12} {'Expected source':<24} {'First rank':>16} {'Chunks':>6}")
+    for row in probe["results"]:
+        rank = row["first_rank"] if row["found"] else row["status"]
+        print(f"{row['question_id']!s:<12} {row['expected_source']:<24} "
+              f"{rank:>16} {row['chunk_count']:>6}")
+
+
 def print_results(rows, metrics):
     headings = "  ".join(f"{'Hit@' + str(k):>6}" for k in CUTOFFS)
     indexed = list(enumerate(rows, start=1))
     single = metrics["single"]
     print(f"Single-source questions ({single['count']})")
     if single["count"]:
-        print(f"{'#':>3}  {'Rank':>4}  {headings}  {'ms':>9}  Expected source | Question")
+        print(f"{'#':>3}  {'Rank':>4}  {headings}  {'Chunks':>6}  {'ms':>9}  Expected source | Question")
         for index, row in indexed:
             if row["type"] != "single":
                 continue
@@ -143,16 +187,19 @@ def print_results(rows, metrics):
                 f"{'hit' if row['hits'][str(k)] else 'miss':>6}" for k in CUTOFFS
             )
             question = " ".join(row["question"].split())
-            print(f"{index:>3}  {rank:>4}  {hits}  {row['latency_ms']:>9.2f}  "
+            print(f"{index:>3}  {rank:>4}  {hits}  {row['chunks_returned']:>6}  "
+                  f"{row['latency_ms']:>9.2f}  "
                   f"{row['expected_source']} | {question}")
         for k, rate in single["hit_rate_at_k"].items():
             print(f"Hit rate@{k}: {rate:.1%}")
         print(f"MRR: {single['mrr']:.4f}")
+        print(f"Mean chunks returned: {single['mean_chunks_returned']:.2f}")
 
     multi = metrics["multi"]
     print(f"\nMulti-source questions ({multi['count']})")
     if multi["count"]:
-        print(f"{'#':>3}  {'Coverage':>8}  {'Full':>4}  {'ms':>9}  Expected sources | Question")
+        print(f"{'#':>3}  {'Coverage':>8}  {'Full':>4}  {'Unexpected':>10}  "
+              f"{'Chunks':>6}  {'ms':>9}  Expected sources | Question")
         for index, row in indexed:
             if row["type"] != "multi":
                 continue
@@ -160,9 +207,12 @@ def print_results(rows, metrics):
             question = " ".join(row["question"].split())
             sources = ", ".join(row["expected_sources"])
             print(f"{index:>3}  {row['source_coverage']:>8.1%}  {full:>4}  "
+                  f"{row['unexpected_source_share']:>10.1%}  {row['chunks_returned']:>6}  "
                   f"{row['latency_ms']:>9.2f}  {sources} | {question}")
         print(f"Mean source coverage: {multi['mean_source_coverage']:.1%}")
         print(f"Full coverage rate: {multi['full_coverage_rate']:.1%}")
+        print(f"Mean unexpected source share: {multi['mean_unexpected_source_share']:.1%}")
+        print(f"Mean chunks returned: {multi['mean_chunks_returned']:.2f}")
 
     latency = metrics["latency_ms"]
     print(f"\nRetrieval latency ({len(rows)} questions after one untimed warmup): "
@@ -232,7 +282,17 @@ def main():
     parser.add_argument("--label", help="Optional filename label, e.g. baseline")
     parser.add_argument("--diagnose", action="store_true",
                         help="Print source counts and chunk previews for retrieval misses")
+    parser.add_argument("--strategy", choices=("global", "grouped"), default="global")
+    parser.add_argument("--pool-k", type=int, default=100)
+    parser.add_argument("--max-docs", type=int, default=4)
+    parser.add_argument("--per-doc", type=int, default=3)
+    parser.add_argument("--depth-probe", type=int, metavar="N",
+                        help="Probe expected sources in a separate global top-N search")
     args = parser.parse_args()
+    for name in ("pool_k", "max_docs", "per_doc", "depth_probe"):
+        value = getattr(args, name)
+        if value is not None and value < 1:
+            parser.error(f"--{name.replace('_', '-')} must be positive")
     if args.label is not None and not re.fullmatch(r"[A-Za-z0-9_-]+", args.label):
         parser.error("--label must contain only ASCII letters, digits, hyphens, or underscores")
     try:
@@ -247,9 +307,20 @@ def main():
 
     # memory_store reads DATA_DIR at import time.
     from utils.chunker import CHUNK_OVERLAP, CHUNK_SIZE
-    from utils.memory_store import _get_collection, query_chunks
+    from utils.memory_store import _get_collection, query_chunks, query_chunks_grouped
 
-    rows, metrics = evaluate(questions, query_chunks)
+    retrieve = query_chunks
+    if args.strategy == "grouped":
+        grouped = partial(query_chunks_grouped, max_docs=args.max_docs, per_doc=args.per_doc)
+
+        def retrieve(question, top_k):
+            return grouped(question, pool_k=top_k)
+
+    search_depth = args.pool_k if args.strategy == "grouped" else TOP_K
+    rows, metrics = evaluate(questions, retrieve, top_k=search_depth)
+    probe = None
+    if args.depth_probe is not None:
+        probe = probe_global_depth(questions, query_chunks, args.depth_probe)
     document_count, chunk_count, pages = store_details(_get_collection())
     for row in rows:
         for chunk in row["retrieved"]:
@@ -262,6 +333,11 @@ def main():
             "chunk_size": CHUNK_SIZE,
             "chunk_overlap": CHUNK_OVERLAP,
             "top_k": TOP_K,
+            "strategy": args.strategy,
+            "pool_k": args.pool_k,
+            "max_docs": args.max_docs,
+            "per_doc": args.per_doc,
+            "depth_probe": args.depth_probe,
             "warmup_queries": 1,
             "document_count": document_count,
             "total_chunks": chunk_count,
@@ -276,6 +352,8 @@ def main():
             "distance": "Null when query_chunks does not return the raw distance.",
         },
     }
+    if probe is not None:
+        result["depth_probe"] = probe
     results_dir = EVAL_DIR / "results"
     results_dir.mkdir(exist_ok=True)
     label = f"_{args.label}" if args.label else ""
@@ -286,6 +364,8 @@ def main():
     print("Chunk pages are reported as null when absent from stored metadata.")
     if args.diagnose:
         print_diagnostics(rows)
+    if probe is not None:
+        print_depth_probe(probe)
     print(f"\nSaved {output}")
 
 

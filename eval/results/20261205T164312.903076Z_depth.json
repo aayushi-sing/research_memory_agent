@@ -1,0 +1,3359 @@
+{
+  "timestamp": "2026-12-05T16:43:12.903076+00:00",
+  "label": "depth",
+  "config": {
+    "chunk_size": 600,
+    "chunk_overlap": 120,
+    "top_k": 10,
+    "strategy": "global",
+    "pool_k": 100,
+    "max_docs": 4,
+    "per_doc": 3,
+    "depth_probe": 100,
+    "warmup_queries": 1,
+    "document_count": 3,
+    "total_chunks": 392,
+    "git_commit": "4fd75b33ed36a4afb0a3feff41851599d2be99a1",
+    "data_dir": "D:\\research_memory_agent\\test-store",
+    "questions_file": "D:\\research_memory_agent\\eval\\questions.json"
+  },
+  "questions": [
+    {
+      "question": "What limitation of conventional language models is MemGPT designed to address, and what operating-system concept inspires its solution?",
+      "type": "single",
+      "expected_sources": [
+        "memgpt.pdf"
+      ],
+      "id": "M1",
+      "latency_ms": 153.14119999948161,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c13",
+          "chunk_index": 13,
+          "score": 0.6988,
+          "distance": 0.30120933055877686,
+          "page": null,
+          "text_preview": "mains where the performance of existing LLMs is severely limited by finite context: document analysis, where the length of standard text files can quickly exceed the input ca- pacity of modern LLMs, and conversational agents, where LLMs bound by limited conversation windows lack context awareness, p"
+        },
+        {
+          "rank": 2,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c80",
+          "chunk_index": 80,
+          "score": 0.6786,
+          "distance": 0.3214414119720459,
+          "page": null,
+          "text_preview": "context windows of large language models. By designing a memory hierarchy and control flow analogous to traditional OSes, MemGPT provides the illusion of larger context re- sources for LLMs. This OS-inspired approach was eval- uated in two domains where existing LLM performance is constrained by fin"
+        },
+        {
+          "rank": 3,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c21",
+          "chunk_index": 21,
+          "score": 0.6781,
+          "distance": 0.32186514139175415,
+          "page": null,
+          "text_preview": "MemGPT: Towards LLMs as Operating Systems System Instructions Working Context Output Buﬀer Read-Only (static) MemGPT System Prompt Read-Write Write via Functions Read-Write Write via Queue Manager LLM Finite Context Window (e.g. 8k tokens) FIFO Queue Recall Storage Read via Functions Write via Queue"
+        },
+        {
+          "rank": 4,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c26",
+          "chunk_index": 26,
+          "score": 0.659,
+          "distance": 0.34097820520401,
+          "page": null,
+          "text_preview": "MemGPT orchestrates data movement between main con- text and external context via function calls that are gener- ated by the LLM processor. Memory edits and retrieval are entirely self-directed: MemGPT autonomously updates and searches through its own memory based on the cur- rent context. For insta"
+        },
+        {
+          "rank": 5,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c41",
+          "chunk_index": 41,
+          "score": 0.6556,
+          "distance": 0.3444245457649231,
+          "page": null,
+          "text_preview": "35.3% 0.359 + MemGPT 93.4% 0.827 responses. Referencing prior conversations makes dialogue more natural and engaging. We therefore assess our proposed system, MemGPT, on these two criteria: (1) Does MemGPT leverage its memory to improve conversation consistency? Can it remember rel- evant facts, pre"
+        },
+        {
+          "rank": 6,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c83",
+          "chunk_index": 83,
+          "score": 0.6489,
+          "distance": 0.35107046365737915,
+          "page": null,
+          "text_preview": "MemGPT: Towards LLMs as Operating Systems References Iz Beltagy, Matthew E Peters, and Arman Cohan. Long- former: The long-document transformer. arXiv preprint arXiv:2004.05150, 2020. Sebastian Borgeaud, Arthur Mensch, Jordan Hoff- mann, Trevor Cai, Eliza Rutherford, Katie Millican, George Bm Van De"
+        },
+        {
+          "rank": 7,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c2",
+          "chunk_index": 2,
+          "score": 0.6429,
+          "distance": 0.35708439350128174,
+          "page": null,
+          "text_preview": "analysis, where MemGPT is able to analyze large documents that far exceed the underly- ing LLM’s context window, and multi-session chat, where MemGPT can create conversational agents that remember, reflect, and evolve dynam- ically through long-term interactions with their users. We release MemGPT c"
+        },
+        {
+          "rank": 8,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c16",
+          "chunk_index": 16,
+          "score": 0.6357,
+          "distance": 0.3642923831939697,
+          "page": null,
+          "text_preview": "Figure 2. MemGPT (left) can search out-of-context data to bring relevant information into the current context window. must always be explicitly moved into main context in order for it to be passed to the LLM processor during inference. MemGPT provides function calls that the LLM processor to manage "
+        },
+        {
+          "rank": 9,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c82",
+          "chunk_index": 82,
+          "score": 0.6245,
+          "distance": 0.37552976608276367,
+          "page": null,
+          "text_preview": "enues for future exploration, including applying MemGPT to other domains with massive or unbounded contexts, in- tegrating different memory tier technologies like databases or caches, and further improving control flow and memory management policies. By bridging concepts from OS ar- chitecture into "
+        },
+        {
+          "rank": 10,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c75",
+          "chunk_index": 75,
+          "score": 0.621,
+          "distance": 0.37902092933654785,
+          "page": null,
+          "text_preview": "proximations (Wang et al., 2020), and neural memory (Lee et al., 2019). Another line of work aims to extend context windows beyond the length they were original trained for, their training size, such as Press et al. (2021); Chen et al. (2023). MemGPT builds upon these improvements in con- text lengt"
+        }
+      ],
+      "chunks_returned": 10,
+      "expected_source": "memgpt.pdf",
+      "first_match_rank": 1,
+      "hits": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "What are the three sections of MemGPT's main context, and what is the purpose of the working context?",
+      "type": "single",
+      "expected_sources": [
+        "memgpt.pdf"
+      ],
+      "id": "M2",
+      "latency_ms": 139.73600000008446,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c16",
+          "chunk_index": 16,
+          "score": 0.7426,
+          "distance": 0.2573864459991455,
+          "page": null,
+          "text_preview": "Figure 2. MemGPT (left) can search out-of-context data to bring relevant information into the current context window. must always be explicitly moved into main context in order for it to be passed to the LLM processor during inference. MemGPT provides function calls that the LLM processor to manage "
+        },
+        {
+          "rank": 2,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c26",
+          "chunk_index": 26,
+          "score": 0.6734,
+          "distance": 0.3265908360481262,
+          "page": null,
+          "text_preview": "MemGPT orchestrates data movement between main con- text and external context via function calls that are gener- ated by the LLM processor. Memory edits and retrieval are entirely self-directed: MemGPT autonomously updates and searches through its own memory based on the cur- rent context. For insta"
+        },
+        {
+          "rank": 3,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c21",
+          "chunk_index": 21,
+          "score": 0.6234,
+          "distance": 0.37662243843078613,
+          "page": null,
+          "text_preview": "MemGPT: Towards LLMs as Operating Systems System Instructions Working Context Output Buﬀer Read-Only (static) MemGPT System Prompt Read-Write Write via Functions Read-Write Write via Queue Manager LLM Finite Context Window (e.g. 8k tokens) FIFO Queue Recall Storage Read via Functions Write via Queue"
+        },
+        {
+          "rank": 4,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c32",
+          "chunk_index": 32,
+          "score": 0.6177,
+          "distance": 0.38231515884399414,
+          "page": null,
+          "text_preview": "loading a document), and timed events that are run on a regular schedule (allowing MemGPT to run ‘unprompted’ without user intervention). MemGPT processes events with a parser to convert them into plain text messages that can be appended to main context and eventually be fed as input into the LLM pr"
+        },
+        {
+          "rank": 5,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c17",
+          "chunk_index": 17,
+          "score": 0.6093,
+          "distance": 0.3906611204147339,
+          "page": null,
+          "text_preview": "tiguous sections: the system instructions, working con- text, and FIFO Queue. The system instructions are read- only (static) and contain information on the MemGPT con- trol flow, the intended usage of the different memory lev- els, and instructions on how to use the MemGPT functions (e.g. how to re"
+        },
+        {
+          "rank": 6,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c23",
+          "chunk_index": 23,
+          "score": 0.6026,
+          "distance": 0.3973662853240967,
+          "page": null,
+          "text_preview": "in its output; function chaining is what allows MemGPT to perform multi-step retrieval to answer user queries. the queue to reinsert them into the LLM’s context window. The queue manager is also responsible for controlling con- text overflow via a queue eviction policy. When the prompt tokens exceed"
+        },
+        {
+          "rank": 7,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c22",
+          "chunk_index": 22,
+          "score": 0.5917,
+          "distance": 0.40826529264450073,
+          "page": null,
+          "text_preview": "its own memory. The LLM’s prompt tokens (inputs), or main context, consist of the system instructions, working context, and a FIFO queue. The LLM completion tokens (outputs) are interpreted as function calls by the function executor. MemGPT uses functions to move data between main context and extern"
+        },
+        {
+          "rank": 8,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c34",
+          "chunk_index": 34,
+          "score": 0.5876,
+          "distance": 0.41242295503616333,
+          "page": null,
+          "text_preview": "execution). If this flag is not present (a yield), MemGPT will not run the LLM processor until the next external event trigger (e.g. a user message or scheduled interrupt). 3. Experiments We assess MemGPT in two long-context domains: con- versational agents and document analysis. For conversa- tiona"
+        },
+        {
+          "rank": 9,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c31",
+          "chunk_index": 31,
+          "score": 0.5827,
+          "distance": 0.41730618476867676,
+          "page": null,
+          "text_preview": "✓ 8k 140 GPT-4 (release) ✗ 8k 140 GPT-3.5 Turbo ✗ 16k 300 GPT-4 ✗ 32k ∼600 Claude 2 ✗ 100k ∼2000 GPT-4 Turbo ✗ 128k ∼2600 Yi-34B-200k ✓ 200k ∼4000 2.4. Control flow and function chaining In MemGPT, events trigger LLM inference: events are gen- eralized inputs to MemGPT and can consist of user mes- s"
+        },
+        {
+          "rank": 10,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c41",
+          "chunk_index": 41,
+          "score": 0.5791,
+          "distance": 0.4208892583847046,
+          "page": null,
+          "text_preview": "35.3% 0.359 + MemGPT 93.4% 0.827 responses. Referencing prior conversations makes dialogue more natural and engaging. We therefore assess our proposed system, MemGPT, on these two criteria: (1) Does MemGPT leverage its memory to improve conversation consistency? Can it remember rel- evant facts, pre"
+        }
+      ],
+      "chunks_returned": 10,
+      "expected_source": "memgpt.pdf",
+      "first_match_rank": 1,
+      "hits": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "What happens when MemGPT's prompt reaches its warning-token threshold and then its flush-token threshold?",
+      "type": "single",
+      "expected_sources": [
+        "memgpt.pdf"
+      ],
+      "id": "M3",
+      "latency_ms": 138.55210000019724,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c23",
+          "chunk_index": 23,
+          "score": 0.6193,
+          "distance": 0.38074660301208496,
+          "page": null,
+          "text_preview": "in its output; function chaining is what allows MemGPT to perform multi-step retrieval to answer user queries. the queue to reinsert them into the LLM’s context window. The queue manager is also responsible for controlling con- text overflow via a queue eviction policy. When the prompt tokens exceed"
+        },
+        {
+          "rank": 2,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c16",
+          "chunk_index": 16,
+          "score": 0.5997,
+          "distance": 0.4002789855003357,
+          "page": null,
+          "text_preview": "Figure 2. MemGPT (left) can search out-of-context data to bring relevant information into the current context window. must always be explicitly moved into main context in order for it to be passed to the LLM processor during inference. MemGPT provides function calls that the LLM processor to manage "
+        },
+        {
+          "rank": 3,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c31",
+          "chunk_index": 31,
+          "score": 0.5859,
+          "distance": 0.4140673875808716,
+          "page": null,
+          "text_preview": "✓ 8k 140 GPT-4 (release) ✗ 8k 140 GPT-3.5 Turbo ✗ 16k 300 GPT-4 ✗ 32k ∼600 Claude 2 ✗ 100k ∼2000 GPT-4 Turbo ✗ 128k ∼2600 Yi-34B-200k ✓ 200k ∼4000 2.4. Control flow and function chaining In MemGPT, events trigger LLM inference: events are gen- eralized inputs to MemGPT and can consist of user mes- s"
+        },
+        {
+          "rank": 4,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c24",
+          "chunk_index": 24,
+          "score": 0.5608,
+          "distance": 0.43919599056243896,
+          "page": null,
+          "text_preview": "queue warning the LLM of an impending queue eviction (a ‘memory pressure‘ warning) to allow the LLM to use MemGPT functions to store important information con- tained in the FIFO queue to working context or archival storage (a read/write database storing arbitrary length text objects). When the prom"
+        },
+        {
+          "rank": 5,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c22",
+          "chunk_index": 22,
+          "score": 0.5432,
+          "distance": 0.4567604660987854,
+          "page": null,
+          "text_preview": "its own memory. The LLM’s prompt tokens (inputs), or main context, consist of the system instructions, working context, and a FIFO queue. The LLM completion tokens (outputs) are interpreted as function calls by the function executor. MemGPT uses functions to move data between main context and extern"
+        },
+        {
+          "rank": 6,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c19",
+          "chunk_index": 19,
+          "score": 0.5118,
+          "distance": 0.48822593688964844,
+          "page": null,
+          "text_preview": "tem message containing a recursive summary of messages that have been evicted from the queue. 2.2. Queue Manager The queue manager manages messages in recall storage and the FIFO queue. When a new message is received by the system, the queue manager appends the incoming mes- sages to the FIFO queue,"
+        },
+        {
+          "rank": 7,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c34",
+          "chunk_index": 34,
+          "score": 0.5032,
+          "distance": 0.49678337574005127,
+          "page": null,
+          "text_preview": "execution). If this flag is not present (a yield), MemGPT will not run the LLM processor until the next external event trigger (e.g. a user message or scheduled interrupt). 3. Experiments We assess MemGPT in two long-context domains: con- versational agents and document analysis. For conversa- tiona"
+        },
+        {
+          "rank": 8,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c99",
+          "chunk_index": 99,
+          "score": 0.5005,
+          "distance": 0.4994690418243408,
+          "page": null,
+          "text_preview": "MemGPT: Towards LLMs as Operating Systems 6. Appendix 6.1. Prompts and instructions The MemGPT prompts have been edited for brevity. For full implementation details (including exact prompts) visit https://research.memgpt.ai. 6.1.1. MEMGPT INSTRUCTIONS (DMR) Example instructions used in the MemGPT pe"
+        },
+        {
+          "rank": 9,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c21",
+          "chunk_index": 21,
+          "score": 0.4918,
+          "distance": 0.5081718564033508,
+          "page": null,
+          "text_preview": "MemGPT: Towards LLMs as Operating Systems System Instructions Working Context Output Buﬀer Read-Only (static) MemGPT System Prompt Read-Write Write via Functions Read-Write Write via Queue Manager LLM Finite Context Window (e.g. 8k tokens) FIFO Queue Recall Storage Read via Functions Write via Queue"
+        },
+        {
+          "rank": 10,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c41",
+          "chunk_index": 41,
+          "score": 0.4906,
+          "distance": 0.5094491243362427,
+          "page": null,
+          "text_preview": "35.3% 0.359 + MemGPT 93.4% 0.827 responses. Referencing prior conversations makes dialogue more natural and engaging. We therefore assess our proposed system, MemGPT, on these two criteria: (1) Does MemGPT leverage its memory to improve conversation consistency? Can it remember rel- evant facts, pre"
+        }
+      ],
+      "chunks_returned": 10,
+      "expected_source": "memgpt.pdf",
+      "first_match_rank": 1,
+      "hits": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "How does MemGPT use function calls and function chaining to retrieve information that is outside the current context window?",
+      "type": "single",
+      "expected_sources": [
+        "memgpt.pdf"
+      ],
+      "id": "M4",
+      "latency_ms": 139.0279000006558,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c16",
+          "chunk_index": 16,
+          "score": 0.7745,
+          "distance": 0.2255105972290039,
+          "page": null,
+          "text_preview": "Figure 2. MemGPT (left) can search out-of-context data to bring relevant information into the current context window. must always be explicitly moved into main context in order for it to be passed to the LLM processor during inference. MemGPT provides function calls that the LLM processor to manage "
+        },
+        {
+          "rank": 2,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c33",
+          "chunk_index": 33,
+          "score": 0.7275,
+          "distance": 0.2725306749343872,
+          "page": null,
+          "text_preview": "ferent documents in main context from separate queries. Function chaining allows MemGPT to execute multiple function calls sequentially before returning control to the user. In MemGPT, functions can be called with a special flag that requests control be immediately returned to the processor after th"
+        },
+        {
+          "rank": 3,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c32",
+          "chunk_index": 32,
+          "score": 0.7055,
+          "distance": 0.294477641582489,
+          "page": null,
+          "text_preview": "loading a document), and timed events that are run on a regular schedule (allowing MemGPT to run ‘unprompted’ without user intervention). MemGPT processes events with a parser to convert them into plain text messages that can be appended to main context and eventually be fed as input into the LLM pr"
+        },
+        {
+          "rank": 4,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c23",
+          "chunk_index": 23,
+          "score": 0.6689,
+          "distance": 0.3311386704444885,
+          "page": null,
+          "text_preview": "in its output; function chaining is what allows MemGPT to perform multi-step retrieval to answer user queries. the queue to reinsert them into the LLM’s context window. The queue manager is also responsible for controlling con- text overflow via a queue eviction policy. When the prompt tokens exceed"
+        },
+        {
+          "rank": 5,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c26",
+          "chunk_index": 26,
+          "score": 0.6674,
+          "distance": 0.33260875940322876,
+          "page": null,
+          "text_preview": "MemGPT orchestrates data movement between main con- text and external context via function calls that are gener- ated by the LLM processor. Memory edits and retrieval are entirely self-directed: MemGPT autonomously updates and searches through its own memory based on the cur- rent context. For insta"
+        },
+        {
+          "rank": 6,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c8",
+          "chunk_index": 8,
+          "score": 0.6547,
+          "distance": 0.34529733657836914,
+          "page": null,
+          "text_preview": "similar to hierarchical memory in traditional OSes. In ad- dition, function calls can be leveraged to manage control flow between context management, response generation, and user interactions. This allows for an agent to choose to iteratively modify what is in its context for a single task, thereby"
+        },
+        {
+          "rank": 7,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c7",
+          "chunk_index": 7,
+          "score": 0.6441,
+          "distance": 0.35592639446258545,
+          "page": null,
+          "text_preview": "(Schick et al., 2023; Liu et al., 2023b) to design MemGPT, an OS-inspired LLM system for virtual context manage- ment. Using function calls, LLM agents can read and write to external data sources, modify their own context, and choose when to return responses to the user. These capabilities allow LLM"
+        },
+        {
+          "rank": 8,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c22",
+          "chunk_index": 22,
+          "score": 0.6368,
+          "distance": 0.36323076486587524,
+          "page": null,
+          "text_preview": "its own memory. The LLM’s prompt tokens (inputs), or main context, consist of the system instructions, working context, and a FIFO queue. The LLM completion tokens (outputs) are interpreted as function calls by the function executor. MemGPT uses functions to move data between main context and extern"
+        },
+        {
+          "rank": 9,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c28",
+          "chunk_index": 28,
+          "score": 0.6098,
+          "distance": 0.3902062773704529,
+          "page": null,
+          "text_preview": "its memory. During each inference cycle, LLM processor takes main context (concatenated into a single string) as input, and generates an output string. This output string is parsed by MemGPT to ensure correctness, and if the parser validates the function arguments the function is executed. The re- s"
+        },
+        {
+          "rank": 10,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c21",
+          "chunk_index": 21,
+          "score": 0.6096,
+          "distance": 0.3904385566711426,
+          "page": null,
+          "text_preview": "MemGPT: Towards LLMs as Operating Systems System Instructions Working Context Output Buﬀer Read-Only (static) MemGPT System Prompt Read-Write Write via Functions Read-Write Write via Queue Manager LLM Finite Context Window (e.g. 8k tokens) FIFO Queue Recall Storage Read via Functions Write via Queue"
+        }
+      ],
+      "chunks_returned": 10,
+      "expected_source": "memgpt.pdf",
+      "first_match_rank": 1,
+      "hits": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "What does MemGPT's nested key-value retrieval task test, and how did MemGPT with GPT-4 perform as nesting depth increased?",
+      "type": "single",
+      "expected_sources": [
+        "memgpt.pdf"
+      ],
+      "id": "M5",
+      "latency_ms": 122.63389999952778,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c61",
+          "chunk_index": 61,
+          "score": 0.7976,
+          "distance": 0.20235979557037354,
+          "page": null,
+          "text_preview": "MemGPT: Towards LLMs as Operating Systems 0 1 2 3 Nesting Level 0.0 0.2 0.4 0.6 0.8 1.0 Accuracy GPT-3.5 GPT-4 GPT-4 Turbo MemGPT (GPT-3.5) MemGPT (GPT-4 Turbo) MemGPT (GPT-4) Figure 7. Nested KV retrieval task performance. MemGPT is the only approach that is able to consistently complete the nested"
+        },
+        {
+          "rank": 2,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c73",
+          "chunk_index": 73,
+          "score": 0.7696,
+          "distance": 0.23035144805908203,
+          "page": null,
+          "text_preview": "4 and GPT-4 Turbo are better than GPT-3.5, but also suf- fer from a similar dropoff, and hit 0 percent accuracy by 3 nesting levels. MemGPT with GPT-4 on the other hand is unaffected with the number of nesting levels and is able to perform the nested lookup by accessing the key-value pairs stored in"
+        },
+        {
+          "rank": 3,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c67",
+          "chunk_index": 67,
+          "score": 0.6882,
+          "distance": 0.3117731809616089,
+          "page": null,
+          "text_preview": "task (UUIDs shortened for readability). In this particular exam- ple, the key-value pair has two nesting levels: 831..ea5 → 5b8..4c3 →f37...617. The MemGPT agent returns the fi- nal answer when a query for the final value (f37...617) only returns one result, indicating that it is not also a key. tri"
+        },
+        {
+          "rank": 4,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c69",
+          "chunk_index": 69,
+          "score": 0.6701,
+          "distance": 0.329852819442749,
+          "page": null,
+          "text_preview": "being omitted grows, as shown in Figure 5. MemGPT has significantly degraded performance using GPT-3.5, due to its limited function calling capabilities, and performs best using GPT-4. 3.2.2. NESTED KEY-VALUE RETRIEVAL (KV). We introduce a new task based on the synthetic Key-Value retrieval proposed"
+        },
+        {
+          "rank": 5,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c71",
+          "chunk_index": 71,
+          "score": 0.6398,
+          "distance": 0.36020374298095703,
+          "page": null,
+          "text_preview": "MemGPT: Towards LLMs as Operating Systems where values themselves may be keys, thus requiring the agent to perform a multi-hop lookup. In our setup, we fix the total number of UUIDs pairs to 140, corresponding to roughly 8k tokens (the context length of our GPT-4 base- line). We vary the total numbe"
+        },
+        {
+          "rank": 6,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c52",
+          "chunk_index": 52,
+          "score": 0.6284,
+          "distance": 0.37161368131637573,
+          "page": null,
+          "text_preview": "Running MemGPT with GPT-4 and GPT-4 Turbo have equivalent results on this task. first response in the following session. We report the CSIM scores of MemGPT’s openers in Table 3. We test several variations of MemGPT using different base LLMs. MemGPT utilizes memory to increase engagement: As seen in"
+        },
+        {
+          "rank": 7,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c51",
+          "chunk_index": 51,
+          "score": 0.628,
+          "distance": 0.372009813785553,
+          "page": null,
+          "text_preview": "MemGPT: Towards LLMs as Operating Systems 0 25 50 75 100 125 150 175 200 Documents Retrieved 0.1 0.2 0.3 0.4 0.5 0.6 0.7 Accuracy GPT-4 GPT-3.5 Turbo GPT-4 Turbo MemGPT (GPT-4, GPT-4 Turbo) MemGPT (GPT-3.5) Figure 5. Document QA task performance. MemGPT’s perfor- mance is unaffected by increased con"
+        },
+        {
+          "rank": 8,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c68",
+          "chunk_index": 68,
+          "score": 0.6203,
+          "distance": 0.37972187995910645,
+          "page": null,
+          "text_preview": "calls via pagination), we observe that MemGPT will often stop paging through retriever results before exhausting the retriever database. To evaluate the fixed-context baselines against MemGPT past their default context lengths, we truncate the document segments returned by the retriever to fix the s"
+        },
+        {
+          "rank": 9,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c48",
+          "chunk_index": 48,
+          "score": 0.6091,
+          "distance": 0.390891432762146,
+          "page": null,
+          "text_preview": "ent underlying LLMs, and compare against using the base LLM without MemGPT as a baseline. The baselines are able to see a lossy summarization of the past five conver- sations to mimic an extended recursive summarization pro- cedure, while MemGPT instead has access to the full con- versation history "
+        },
+        {
+          "rank": 10,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c74",
+          "chunk_index": 74,
+          "score": 0.5998,
+          "distance": 0.40020787715911865,
+          "page": null,
+          "text_preview": "still begin to drop off in performance at 2 nesting levels as a result of failing to perform enough lookups. MemGPT performance on the nested KV task demonstrates its ability to combine multiple queries to perform multi-hop lookups. 4. Related Work Long-context LLMs. Several lines of work have im- p"
+        }
+      ],
+      "chunks_returned": 10,
+      "expected_source": "memgpt.pdf",
+      "first_match_rank": 1,
+      "hits": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "In the original RAG architecture, what components provide parametric memory and non-parametric memory?",
+      "type": "single",
+      "expected_sources": [
+        "rag.pdf"
+      ],
+      "id": "R1",
+      "latency_ms": 132.63200000073994,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c14",
+          "chunk_index": 14,
+          "score": 0.6133,
+          "distance": 0.38673508167266846,
+          "page": null,
+          "text_preview": "the non-parametric memory can be replaced to update the models’ knowledge as the world changes.1 2 Methods We explore RAG models, which use the input sequence x to retrieve text documents z and use them as additional context when generating the target sequence y. As shown in Figure 1, our models lev"
+        },
+        {
+          "rank": 2,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c77",
+          "chunk_index": 77,
+          "score": 0.5794,
+          "distance": 0.4205988049507141,
+          "page": null,
+          "text_preview": "another objective. Our work opens up new research directions on how parametric and non-parametric memories interact and how to most effectively combine them, showing promise in being applied to a wide variety of NLP tasks. 9"
+        },
+        {
+          "rank": 3,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c10",
+          "chunk_index": 10,
+          "score": 0.5563,
+          "distance": 0.443697452545166,
+          "page": null,
+          "text_preview": "the input to generate the output. We marginalize the latent documents with a top-K approximation, either on a per-output basis (assuming the same document is responsible for all tokens) or a per-token basis (where different documents are responsible for different tokens). Like T5 [51] or BART, RAG c"
+        },
+        {
+          "rank": 4,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c11",
+          "chunk_index": 11,
+          "score": 0.5422,
+          "distance": 0.4577576518058777,
+          "page": null,
+          "text_preview": "memory which are trained from scratch for speciﬁc tasks, e.g. memory networks [64, 55], stack- augmented networks [25] and memory layers [30]. In contrast, we explore a setting where both parametric and non-parametric memory components are pre-trained and pre-loaded with extensive knowledge. Crucial"
+        },
+        {
+          "rank": 5,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c75",
+          "chunk_index": 75,
+          "score": 0.5361,
+          "distance": 0.4638717770576477,
+          "page": null,
+          "text_preview": "pieces of retrieved content, as well as learning latent retrieval, and retrieving evidence documents rather than related training pairs. This said, RAG techniques may work well in these settings, and could represent promising future work. 6 Discussion In this work, we presented hybrid generation mod"
+        },
+        {
+          "rank": 6,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c12",
+          "chunk_index": 12,
+          "score": 0.5288,
+          "distance": 0.47116243839263916,
+          "page": null,
+          "text_preview": "Our results highlight the beneﬁts of combining parametric and non-parametric memory with genera- tion for knowledge-intensive tasks—tasks that humans could not reasonably be expected to perform without access to an external knowledge source. Our RAG models achieve state-of-the-art results on open Na"
+        },
+        {
+          "rank": 7,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c58",
+          "chunk_index": 58,
+          "score": 0.4822,
+          "distance": 0.5177918672561646,
+          "page": null,
+          "text_preview": "total ngrams generated by different models. Table 5 shows that RAG-Sequence’s generations are more diverse than RAG-Token’s, and both are signiﬁcantly more diverse than BART without needing any diversity-promoting decoding. Retrieval Ablations A key feature of RAG is learning to retrieve relevant in"
+        },
+        {
+          "rank": 8,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c11",
+          "chunk_index": 11,
+          "score": 0.4796,
+          "distance": 0.5203795433044434,
+          "page": null,
+          "text_preview": "being more memory resources than are actually available in physical (i.e., main) memory by the OS paging over- flow data to disk and retrieving data (via a page fault) back into memory when accessed by applications. To provide a similar illusion of longer context length (analogous to vir- tual memor"
+        },
+        {
+          "rank": 9,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c66",
+          "chunk_index": 66,
+          "score": 0.4737,
+          "distance": 0.5262619256973267,
+          "page": null,
+          "text_preview": "RAG-Token at the expense of Bleu-1, but the effect is less pronounced for RAG-Sequence. 10 20 30 40 50 K Retrieved Docs 39 40 41 42 43 44 NQ Exact Match RAG-Tok RAG-Seq 10 20 30 40 50 K Retrieved Docs 40 50 60 70 80 NQ Answer Recall @ K RAG-Tok RAG-Seq Fixed DPR BM25 10 20 30 40 50 K Retrieved Docs "
+        },
+        {
+          "rank": 10,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c81",
+          "chunk_index": 81,
+          "score": 0.473,
+          "distance": 0.5270490646362305,
+          "page": null,
+          "text_preview": "paper, as well as HuggingFace for their help in open-sourcing code to run RAG models. The authors would also like to thank Kyunghyun Cho and Sewon Min for productive discussions and advice. Funding Disclosure EP thanks supports from the NSF Graduate Research Fellowship. PL is supported by the FAIR P"
+        }
+      ],
+      "chunks_returned": 10,
+      "expected_source": "rag.pdf",
+      "first_match_rank": 1,
+      "hits": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "What is the key difference between RAG-Sequence and RAG-Token in how retrieved documents contribute to generating an answer?",
+      "type": "single",
+      "expected_sources": [
+        "rag.pdf"
+      ],
+      "id": "R2",
+      "latency_ms": 145.6202999997913,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c65",
+          "chunk_index": 65,
+          "score": 0.6721,
+          "distance": 0.3279179334640503,
+          "page": null,
+          "text_preview": "documents, and we do not observe signiﬁcant differences in performance between them. We have the ﬂexibility to adjust the number of retrieved documents at test time, which can affect performance and runtime. Figure 3 (left) shows that retrieving more documents at test time monotonically improves Ope"
+        },
+        {
+          "rank": 2,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c19",
+          "chunk_index": 19,
+          "score": 0.6662,
+          "distance": 0.33377814292907715,
+          "page": null,
+          "text_preview": "target token and marginalize accordingly. This allows the generator to choose content from several documents when producing an answer. Concretely, the top K documents are retrieved using the retriever, and then the generator produces a distribution for the next output token for each document, before"
+        },
+        {
+          "rank": 3,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c66",
+          "chunk_index": 66,
+          "score": 0.6645,
+          "distance": 0.33548855781555176,
+          "page": null,
+          "text_preview": "RAG-Token at the expense of Bleu-1, but the effect is less pronounced for RAG-Sequence. 10 20 30 40 50 K Retrieved Docs 39 40 41 42 43 44 NQ Exact Match RAG-Tok RAG-Seq 10 20 30 40 50 K Retrieved Docs 40 50 60 70 80 NQ Answer Recall @ K RAG-Tok RAG-Seq Fixed DPR BM25 10 20 30 40 50 K Retrieved Docs "
+        },
+        {
+          "rank": 4,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c48",
+          "chunk_index": 48,
+          "score": 0.6601,
+          "distance": 0.3398629426956177,
+          "page": null,
+          "text_preview": "be more speciﬁc by a large margin. Table 3 shows typical generations from each model. Jeopardy questions often contain two separate pieces of information, and RAG-Token may perform best because it can generate responses that combine content from several documents. Figure 2 shows an example. When gen"
+        },
+        {
+          "rank": 5,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c17",
+          "chunk_index": 17,
+          "score": 0.66,
+          "distance": 0.3399540185928345,
+          "page": null,
+          "text_preview": "to predict each target token. The second approach, RAG-Token, can predict each target token based on a different document. In the following, we formally introduce both models and then describe the p⌘and p✓components, as well as the training and decoding procedure. 2.1 Models RAG-Sequence Model The R"
+        },
+        {
+          "rank": 6,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c53",
+          "chunk_index": 53,
+          "score": 0.6484,
+          "distance": 0.3515605926513672,
+          "page": null,
+          "text_preview": "Doc 3 Doc 4 Doc 5 Figure 2: RAG-Token document posterior p(zi|x, yi, y−i) for each generated token for input “Hem- ingway\" for Jeopardy generation with 5 retrieved documents. The posterior for document 1 is high when generating “A Farewell to Arms\" and for document 2 when generating “The Sun Also Ri"
+        },
+        {
+          "rank": 7,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c20",
+          "chunk_index": 20,
+          "score": 0.6455,
+          "distance": 0.354547917842865,
+          "page": null,
+          "text_preview": "Finally, we note that RAG can be used for sequence classiﬁcation tasks by considering the target class as a target sequence of length one, in which case RAG-Sequence and RAG-Token are equivalent. 2.2 Retriever: DPR The retrieval component p⌘(z|x) is based on DPR [26]. DPR follows a bi-encoder archit"
+        },
+        {
+          "rank": 8,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c18",
+          "chunk_index": 18,
+          "score": 0.6323,
+          "distance": 0.36766523122787476,
+          "page": null,
+          "text_preview": "is marginalized to get the seq2seq probability p(y|x) via a top-K approximation. Concretely, the top K documents are retrieved using the retriever, and the generator produces the output sequence probability for each document, which are then marginalized, pRAG-Sequence(y|x) ⇡ X z2top-k(p(·|x)) p⌘(z|x"
+        },
+        {
+          "rank": 9,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c58",
+          "chunk_index": 58,
+          "score": 0.6275,
+          "distance": 0.3724549412727356,
+          "page": null,
+          "text_preview": "total ngrams generated by different models. Table 5 shows that RAG-Sequence’s generations are more diverse than RAG-Token’s, and both are signiﬁcantly more diverse than BART without needing any diversity-promoting decoding. Retrieval Ablations A key feature of RAG is learning to retrieve relevant in"
+        },
+        {
+          "rank": 10,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c57",
+          "chunk_index": 57,
+          "score": 0.6062,
+          "distance": 0.393831729888916,
+          "page": null,
+          "text_preview": "by RAG and gold evidence annotations. We ﬁnd that the top retrieved document is from a gold article in 71% of cases, and a gold article is present in the top 10 retrieved articles in 90% of cases. 4.5 Additional Results Generation Diversity Section 4.3 shows that RAG models are more factual and spec"
+        }
+      ],
+      "chunks_returned": 10,
+      "expected_source": "rag.pdf",
+      "first_match_rank": 1,
+      "hits": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "How does the DPR retriever represent a query and a document, and what search operation is used to select the top-k documents?",
+      "type": "single",
+      "expected_sources": [
+        "rag.pdf"
+      ],
+      "id": "R3",
+      "latency_ms": 108.23340000024473,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c60",
+          "chunk_index": 60,
+          "score": 0.569,
+          "distance": 0.43101227283477783,
+          "page": null,
+          "text_preview": "triever naturally emerges via the archival storage search functionality (which performs vector search based on co- sine similarity). In the fixed-context baselines, the top-K documents are fetched using the retriever independently from the LLM inference, similar to the original retriever- reader set"
+        },
+        {
+          "rank": 2,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c21",
+          "chunk_index": 21,
+          "score": 0.5467,
+          "distance": 0.45334142446517944,
+          "page": null,
+          "text_preview": "and q(x) a query representation produced by a query encoder, also based on BERTBASE. Calculating top-k(p⌘(·|x)), the list of k documents z with highest prior probability p⌘(z|x), is a Maximum Inner Product Search (MIPS) problem, which can be approximately solved in sub-linear time [23]. We use a pre"
+        },
+        {
+          "rank": 3,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c58",
+          "chunk_index": 58,
+          "score": 0.5291,
+          "distance": 0.4708588719367981,
+          "page": null,
+          "text_preview": "NaturalQuestions-Open dataset, and a retriever selects rel- evant Wikipedia documents for the question. A reader model (the LLM) is then fed these documents as input, and is asked to use the provided documents to answer the ques- tion. Similar to Liu et al. (2023a), we evaluate reader accu- racy as "
+        },
+        {
+          "rank": 4,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c19",
+          "chunk_index": 19,
+          "score": 0.5134,
+          "distance": 0.4865642786026001,
+          "page": null,
+          "text_preview": "one document that answers the question, none or many of the top k documents may contain the an- swer in the open-domain QA setting. When re- trieving from Wikipedia to answer queries from NaturalQuestions-Open, we ﬁnd that model perfor- mance saturates long before retriever recall satu- rates, indic"
+        },
+        {
+          "rank": 5,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c20",
+          "chunk_index": 20,
+          "score": 0.5088,
+          "distance": 0.49116814136505127,
+          "page": null,
+          "text_preview": "Finally, we note that RAG can be used for sequence classiﬁcation tasks by considering the target class as a target sequence of length one, in which case RAG-Sequence and RAG-Token are equivalent. 2.2 Retriever: DPR The retrieval component p⌘(z|x) is based on DPR [26]. DPR follows a bi-encoder archit"
+        },
+        {
+          "rank": 6,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c57",
+          "chunk_index": 57,
+          "score": 0.4927,
+          "distance": 0.5073307752609253,
+          "page": null,
+          "text_preview": "A database of Wikipedia documents is uploaded to archival storage. MemGPT queries archival storage via function calling, which pulls paginated search results into main context. MemGPT are needed. 3.2.1. MULTI-DOCUMENT QUESTION-ANSWERING. To evaluate MemGPT’s ability to analyze documents, we benchmar"
+        },
+        {
+          "rank": 7,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c24",
+          "chunk_index": 24,
+          "score": 0.4876,
+          "distance": 0.5123621821403503,
+          "page": null,
+          "text_preview": "is a paragraph (as opposed to a list or a table). We use passages (chunks of at most 100 tokens) from Wikipedia as documents within our input contexts. For each of the queries, we need a document that contains the answer and k −1 distractor documents that do not contain the answer. To obtain a docum"
+        },
+        {
+          "rank": 8,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c79",
+          "chunk_index": 79,
+          "score": 0.4822,
+          "distance": 0.5177705883979797,
+          "page": null,
+          "text_preview": "tuned on MS-MARCO) takes an input query from NaturalQuestions-Open and returns the k docu- ments from Wikipedia with the highest relevance score. To condition language models on these re- trieved documents, we simply include them in the prompt. We evaluate retriever recall and reader accuracy (wheth"
+        },
+        {
+          "rank": 9,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c80",
+          "chunk_index": 80,
+          "score": 0.4638,
+          "distance": 0.5361959934234619,
+          "page": null,
+          "text_preview": "5 10 20 30 40 50 Number of Retrieved Docs 50 60 70 80 90 Metric claude-1.3 claude-1.3-100k gpt-3.5-turbo-0613 gpt-3.5-turbo-16k-0613 mpt-30b-instruct longchat-13b-16k contriever recall Figure 11: Retriever recall and model performance as a function of the number of retrieved documents. Model perform"
+        },
+        {
+          "rank": 10,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c66",
+          "chunk_index": 66,
+          "score": 0.4571,
+          "distance": 0.5429076552391052,
+          "page": null,
+          "text_preview": "RAG-Token at the expense of Bleu-1, but the effect is less pronounced for RAG-Sequence. 10 20 30 40 50 K Retrieved Docs 39 40 41 42 43 44 NQ Exact Match RAG-Tok RAG-Seq 10 20 30 40 50 K Retrieved Docs 40 50 60 70 80 NQ Answer Recall @ K RAG-Tok RAG-Seq Fixed DPR BM25 10 20 30 40 50 K Retrieved Docs "
+        }
+      ],
+      "chunks_returned": 10,
+      "expected_source": "rag.pdf",
+      "first_match_rank": 2,
+      "hits": {
+        "1": false,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "reciprocal_rank": 0.5
+    },
+    {
+      "question": "During RAG training, which components are fine-tuned, and which document-side component and index are kept fixed?",
+      "type": "single",
+      "expected_sources": [
+        "rag.pdf"
+      ],
+      "id": "R4",
+      "latency_ms": 117.45730000075127,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c66",
+          "chunk_index": 66,
+          "score": 0.5771,
+          "distance": 0.4229358434677124,
+          "page": null,
+          "text_preview": "RAG-Token at the expense of Bleu-1, but the effect is less pronounced for RAG-Sequence. 10 20 30 40 50 K Retrieved Docs 39 40 41 42 43 44 NQ Exact Match RAG-Tok RAG-Seq 10 20 30 40 50 K Retrieved Docs 40 50 60 70 80 NQ Answer Recall @ K RAG-Tok RAG-Seq Fixed DPR BM25 10 20 30 40 50 K Retrieved Docs "
+        },
+        {
+          "rank": 2,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c58",
+          "chunk_index": 58,
+          "score": 0.5588,
+          "distance": 0.4411841034889221,
+          "page": null,
+          "text_preview": "total ngrams generated by different models. Table 5 shows that RAG-Sequence’s generations are more diverse than RAG-Token’s, and both are signiﬁcantly more diverse than BART without needing any diversity-promoting decoding. Retrieval Ablations A key feature of RAG is learning to retrieve relevant in"
+        },
+        {
+          "rank": 3,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c65",
+          "chunk_index": 65,
+          "score": 0.5287,
+          "distance": 0.4713324308395386,
+          "page": null,
+          "text_preview": "documents, and we do not observe signiﬁcant differences in performance between them. We have the ﬂexibility to adjust the number of retrieved documents at test time, which can affect performance and runtime. Figure 3 (left) shows that retrieving more documents at test time monotonically improves Ope"
+        },
+        {
+          "rank": 4,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c51",
+          "chunk_index": 51,
+          "score": 0.5273,
+          "distance": 0.4726649522781372,
+          "page": null,
+          "text_preview": "4.4 Fact Veriﬁcation Table 2 shows our results on FEVER. For 3-way classiﬁcation, RAG scores are within 4.3% of state-of-the-art models, which are complex pipeline systems with domain-speciﬁc architectures and substantial engineering, trained using intermediate retrieval supervision, which RAG does "
+        },
+        {
+          "rank": 5,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c64",
+          "chunk_index": 64,
+          "score": 0.4964,
+          "distance": 0.5036312937736511,
+          "page": null,
+          "text_preview": "53.4 15.3 21.5 57.2 47.5 to query our NQ RAG model with each index. RAG answers 70% correctly using the 2016 index for 2016 world leaders and 68% using the 2018 index for 2018 world leaders. Accuracy with mismatched indices is low (12% with the 2018 index and 2016 leaders, 4% with the 2016 index and"
+        },
+        {
+          "rank": 6,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c81",
+          "chunk_index": 81,
+          "score": 0.4913,
+          "distance": 0.508681058883667,
+          "page": null,
+          "text_preview": "paper, as well as HuggingFace for their help in open-sourcing code to run RAG models. The authors would also like to thank Kyunghyun Cho and Sewon Min for productive discussions and advice. Funding Disclosure EP thanks supports from the NSF Graduate Research Fellowship. PL is supported by the FAIR P"
+        },
+        {
+          "rank": 7,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c76",
+          "chunk_index": 76,
+          "score": 0.4813,
+          "distance": 0.5187337398529053,
+          "page": null,
+          "text_preview": "found that people prefer RAG’s generation over purely parametric BART, ﬁnding RAG more factual and speciﬁc. We conducted an thorough investigation of the learned retrieval component, validating its effectiveness, and we illustrated how the retrieval index can be hot-swapped to update the model witho"
+        },
+        {
+          "rank": 8,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c53",
+          "chunk_index": 53,
+          "score": 0.4779,
+          "distance": 0.522077739238739,
+          "page": null,
+          "text_preview": "Doc 3 Doc 4 Doc 5 Figure 2: RAG-Token document posterior p(zi|x, yi, y−i) for each generated token for input “Hem- ingway\" for Jeopardy generation with 5 retrieved documents. The posterior for document 1 is high when generating “A Farewell to Arms\" and for document 2 when generating “The Sun Also Ri"
+        },
+        {
+          "rank": 9,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c63",
+          "chunk_index": 63,
+          "score": 0.4758,
+          "distance": 0.5242435932159424,
+          "page": null,
+          "text_preview": "NQ TQA WQ CT Jeopardy-QGen MSMarco FVR-3 FVR-2 Exact Match B-1 QB-1 R-L B-1 Label Accuracy RAG-Token-BM25 29.7 41.5 32.1 33.1 17.5 22.3 55.5 48.4 75.1 91.6 RAG-Sequence-BM25 31.8 44.1 36.6 33.8 11.1 19.5 56.5 46.9 RAG-Token-Frozen 37.8 50.1 37.1 51.1 16.7 21.7 55.9 49.4 72.9 89.4 RAG-Sequence-Frozen"
+        },
+        {
+          "rank": 10,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c15",
+          "chunk_index": 15,
+          "score": 0.4519,
+          "distance": 0.5480542778968811,
+          "page": null,
+          "text_preview": "1Code to run experiments with RAG has been open-sourced as part of the HuggingFace Transform- ers Library [66] and can be found at https://github.com/huggingface/transformers/blob/master/ examples/rag/. An interactive demo of RAG models can be found at https://huggingface.co/rag/ 2"
+        }
+      ],
+      "chunks_returned": 10,
+      "expected_source": "rag.pdf",
+      "first_match_rank": 1,
+      "hits": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "What does the FEVER fact-verification task ask a model to classify, and what evidence-related challenge does the paper highlight?",
+      "type": "single",
+      "expected_sources": [
+        "rag.pdf"
+      ],
+      "id": "R5",
+      "latency_ms": 108.56650000005175,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c38",
+          "chunk_index": 38,
+          "score": 0.7079,
+          "distance": 0.29214227199554443,
+          "page": null,
+          "text_preview": "evidence from Wikipedia relating to the claim and then reasoning over this evidence to classify whether the claim is true, false, or unveriﬁable from Wikipedia alone. FEVER is a retrieval problem coupled with an challenging entailment reasoning task. It also provides an appropriate testbed for explo"
+        },
+        {
+          "rank": 2,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c39",
+          "chunk_index": 39,
+          "score": 0.5559,
+          "distance": 0.44414836168289185,
+          "page": null,
+          "text_preview": "claim-class pairs. Crucially, unlike most other approaches to FEVER, we do not use supervision on retrieved evidence. In many real-world applications, retrieval supervision signals aren’t available, and models that do not require such supervision will be applicable to a wider range of tasks. We expl"
+        },
+        {
+          "rank": 3,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c56",
+          "chunk_index": 56,
+          "score": 0.5367,
+          "distance": 0.4633011817932129,
+          "page": null,
+          "text_preview": "For 2-way classiﬁcation, we compare against Thorne and Vlachos [57], who train RoBERTa [35] to classify the claim as true or false given the gold evidence sentence. RAG achieves an accuracy within 2.7% of this model, despite being supplied with only the claim and retrieving its own evidence. We also"
+        },
+        {
+          "rank": 4,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c44",
+          "chunk_index": 44,
+          "score": 0.5361,
+          "distance": 0.4639185667037964,
+          "page": null,
+          "text_preview": "MS-MARCO SotA is [4], FEVER-3 is [68] and FEVER-2 is [57] *Uses gold context/evidence. Best model without gold access underlined. Model Jeopardy MSMARCO FVR3 FVR2 B-1 QB-1 R-L B-1 Label Acc. SotA - - 49.8* 49.9* 76.8 92.2* BART 15.1 19.7 38.2 41.6 64.0 81.1 RAG-Tok. 17.3 22.2 40.1 41.5 72.5 89.5 RAG"
+        },
+        {
+          "rank": 5,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c62",
+          "chunk_index": 62,
+          "score": 0.4961,
+          "distance": 0.5039113759994507,
+          "page": null,
+          "text_preview": "Table 4: Human assessments for the Jeopardy Question Generation Task. Factuality Speciﬁcity BART better 7.1% 16.8% RAG better 42.7% 37.4% Both good 11.7% 11.8% Both poor 17.7% 6.9% No majority 20.8% 20.1% Table 5: Ratio of distinct to total tri-grams for generation tasks. MSMARCO Jeopardy QGen Gold "
+        },
+        {
+          "rank": 6,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c121",
+          "chunk_index": 121,
+          "score": 0.4563,
+          "distance": 0.5436854958534241,
+          "page": null,
+          "text_preview": "[55] Sainbayar Sukhbaatar, Arthur Szlam, Jason Weston, and Rob Fergus. End-to-end memory net- works. In C. Cortes, N. D. Lawrence, D. D. Lee, M. Sugiyama, and R. Garnett, editors, Advances in Neural Information Processing Systems 28, pages 2440–2448. Curran Associates, Inc., 2015. URL http://papers."
+        },
+        {
+          "rank": 7,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c37",
+          "chunk_index": 37,
+          "score": 0.4559,
+          "distance": 0.5441280603408813,
+          "page": null,
+          "text_preview": "best practice and use pairwise comparative evaluation [34]. Evaluators are shown an answer and two generated questions, one from BART and one from RAG. They are then asked to pick one of four options—quuestion A is better, question B is better, both are good, or neither is good. 3.4 Fact Veriﬁcation"
+        },
+        {
+          "rank": 8,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c51",
+          "chunk_index": 51,
+          "score": 0.4545,
+          "distance": 0.5455354452133179,
+          "page": null,
+          "text_preview": "4.4 Fact Veriﬁcation Table 2 shows our results on FEVER. For 3-way classiﬁcation, RAG scores are within 4.3% of state-of-the-art models, which are complex pipeline systems with domain-speciﬁc architectures and substantial engineering, trained using intermediate retrieval supervision, which RAG does "
+        },
+        {
+          "rank": 9,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c59",
+          "chunk_index": 59,
+          "score": 0.3901,
+          "distance": 0.6099452376365662,
+          "page": null,
+          "text_preview": "during training. As shown in Table 6, learned retrieval improves results for all tasks. We compare RAG’s dense retriever to a word overlap-based BM25 retriever [53]. Here, we replace RAG’s retriever with a ﬁxed BM25 system, and use BM25 retrieval scores as logits when calculating p(z|x). Table 6 sho"
+        },
+        {
+          "rank": 10,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c114",
+          "chunk_index": 114,
+          "score": 0.3527,
+          "distance": 0.6473163366317749,
+          "page": null,
+          "text_preview": "of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics (Demonstrations), pages 48–53, Minneapolis, Minnesota, June 2019. Association for Computational Linguistics. doi: 10.18653/v1/N19-4009. URL https://www.aclweb. org/anthology/N19-4009. [46] Ethan Per"
+        }
+      ],
+      "chunks_returned": 10,
+      "expected_source": "rag.pdf",
+      "first_match_rank": 1,
+      "hits": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "What is the main finding of Lost in the Middle about the position of relevant information in a long input context?",
+      "type": "single",
+      "expected_sources": [
+        "lost in memory.pdf"
+      ],
+      "id": "L1",
+      "latency_ms": 124.93240000003425,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c55",
+          "chunk_index": 55,
+          "score": 0.6141,
+          "distance": 0.38586413860321045,
+          "page": null,
+          "text_preview": "Figure 7: The effect of changing the input context length and the position of relevant information on key-value retrieval performance. Lower positions are closer to the start of the input context. Although some models show perfect accuracy on this synthetic task (e.g., Claude-1.3 and Claude-1.3 (100"
+        },
+        {
+          "rank": 2,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c5",
+          "chunk_index": 5,
+          "score": 0.5986,
+          "distance": 0.40140485763549805,
+          "page": null,
+          "text_preview": "(in this case, the position of the passage that answers an input question) within the language model’s input con- text results in a U-shaped performance curve—models are better at using relevant information that occurs at the very beginning (primacy bias) or end of its input context (recency bias), "
+        },
+        {
+          "rank": 3,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c1",
+          "chunk_index": 1,
+          "score": 0.593,
+          "distance": 0.4069703221321106,
+          "page": null,
+          "text_preview": "identifying relevant information in their in- put contexts: multi-document question an- swering and key-value retrieval. We ﬁnd that performance can degrade signiﬁcantly when changing the position of relevant informa- tion, indicating that current language models do not robustly make use of informat"
+        },
+        {
+          "rank": 4,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c4",
+          "chunk_index": 4,
+          "score": 0.5922,
+          "distance": 0.4077949523925781,
+          "page": null,
+          "text_preview": "long documents (e.g., legal or scientiﬁc documents, conversation histories, etc.) or when language mod- els are augmented with external information (e.g., *Work partially completed as an intern at Samaya AI. 1st 5th 10th 15th 20th Position of Document with the Answer 55 60 65 70 75 Accuracy 20 Total"
+        },
+        {
+          "rank": 5,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c11",
+          "chunk_index": 11,
+          "score": 0.5543,
+          "distance": 0.4457075595855713,
+          "page": null,
+          "text_preview": "length by changing the number of documents in the input context (akin to retrieving more or less documents in retrieval-augmented generation), and (ii) control the position of the relevant information within the input context by changing the order of the documents to place the relevant document at t"
+        },
+        {
+          "rank": 6,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c12",
+          "chunk_index": 12,
+          "score": 0.5163,
+          "distance": 0.4837307333946228,
+          "page": null,
+          "text_preview": "language models do not robustly access and use information in long input contexts. Furthermore, we observe a distinctive U-shaped performance curve (Figure 1); language model performance is highest when relevant information occurs at the very beginning (primacy bias) or end of its in- put context (r"
+        },
+        {
+          "rank": 7,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c56",
+          "chunk_index": 56,
+          "score": 0.5145,
+          "distance": 0.48554277420043945,
+          "page": null,
+          "text_preview": "models must retrieve from the middle of the input context. placed at the start of the input context, LongChat- 13B (16K) tends to generate code to retrieve the key, rather than outputting the value directly. 4 Why Are Language Models Not Robust to Changes in the Position of Relevant Information? Our"
+        },
+        {
+          "rank": 8,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c22",
+          "chunk_index": 22,
+          "score": 0.5126,
+          "distance": 0.48742878437042236,
+          "page": null,
+          "text_preview": "trolled changes to the length of the input context and the position of the relevant information and measure changes in task performance. 2.1 Experimental Setup In the multi-document question answering task, the model inputs are (i) a question to answer and (ii) k documents (e.g., passages from Wikip"
+        },
+        {
+          "rank": 9,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c94",
+          "chunk_index": 94,
+          "score": 0.504,
+          "distance": 0.49597662687301636,
+          "page": null,
+          "text_preview": "Proceedings of the 1988 ACM SIGMOD international conference on Management of data, pp. 109–116, 1988. Ofir Press, Noah A Smith, and Mike Lewis. Train short, test long: Attention with linear biases enables input length extrapolation. arXiv preprint arXiv:2108.12409, 2021. Ori Ram, Yoav Levine, Itay D"
+        },
+        {
+          "rank": 10,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c87",
+          "chunk_index": 87,
+          "score": 0.5039,
+          "distance": 0.49614691734313965,
+          "page": null,
+          "text_preview": "tokens, an empirical ﬁnding consistent with the theory of Sharan et al. (2018), who showed that sequence distributions with bounded mutual infor- mation necessarily lead to marginal average predic- tion beneﬁts from increasingly long context. Qin et al. (2023) analyze how efﬁcient Transformers perfo"
+        }
+      ],
+      "chunks_returned": 10,
+      "expected_source": "lost in memory.pdf",
+      "first_match_rank": 1,
+      "hits": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "How is the paper's multi-document question-answering experiment constructed, and how do the researchers control the position of the answer-bearing document?",
+      "type": "single",
+      "expected_sources": [
+        "lost in memory.pdf"
+      ],
+      "id": "L2",
+      "latency_ms": 135.41870000062772,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c39",
+          "chunk_index": 39,
+          "score": 0.6187,
+          "distance": 0.38131415843963623,
+          "page": null,
+          "text_preview": "20, and 30 total documents. Figure 5 presents multi- document question answering performance when varying the position of relevant information within the input context. To contextualize model perfor- mance, we also evaluate on the closed-book and oracle settings (Table 1). In the closed-book setting"
+        },
+        {
+          "rank": 2,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c117",
+          "chunk_index": 117,
+          "score": 0.6126,
+          "distance": 0.3873955011367798,
+          "page": null,
+          "text_preview": "experiments on the full questions collection (Fig- ure 12). 1st 5th 10th 15th 20th Position of Document with the Answer 60 65 70 75 Accuracy 20 Total Retrieved Documents (~4K tokens, unambiguous questions) claude-1.3 claude-1.3-100k gpt-3.5-turbo-0613 gpt-3.5-turbo-16k-0613 mpt-30b-instruct longchat"
+        },
+        {
+          "rank": 3,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c22",
+          "chunk_index": 22,
+          "score": 0.6097,
+          "distance": 0.3903278708457947,
+          "page": null,
+          "text_preview": "trolled changes to the length of the input context and the position of the relevant information and measure changes in task performance. 2.1 Experimental Setup In the multi-document question answering task, the model inputs are (i) a question to answer and (ii) k documents (e.g., passages from Wikip"
+        },
+        {
+          "rank": 4,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c42",
+          "chunk_index": 42,
+          "score": 0.6021,
+          "distance": 0.3978692293167114,
+          "page": null,
+          "text_preview": "48.2% 76.4% Table 1: Closed-book and oracle accuracy of language models on the multi-document question answering task. shaped performance curve—models are often much better at using relevant information that occurs at the very beginning (primacy bias) and very end of contexts (recency bias), and suf"
+        },
+        {
+          "rank": 5,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c29",
+          "chunk_index": 29,
+          "score": 0.5931,
+          "distance": 0.40685057640075684,
+          "page": null,
+          "text_preview": "Document [3](Title: Scientist) and pursued through a unique method, was essentially in place. Ramón y Cajal won the Nobel Prize in 1906 for his remarkable... Question: who got the first nobel prize in physics Answer: Input Context Wilhelm Conrad Röntgen Desired Answer Figure 2: Example of the multi-"
+        },
+        {
+          "rank": 6,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c31",
+          "chunk_index": 31,
+          "score": 0.5779,
+          "distance": 0.4220665693283081,
+          "page": null,
+          "text_preview": "tion within the input context for the multi-document question answering example presented in Figure 2. Re- ordering the documents in the input context does not affect the desired output. Our experimental setup is similar to the needle- in-a-haystack experiments of Ivgi et al. (2023), who compare que"
+        },
+        {
+          "rank": 7,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c30",
+          "chunk_index": 30,
+          "score": 0.5566,
+          "distance": 0.4433746337890625,
+          "page": null,
+          "text_preview": "Write a high-quality answer for the given question using only the provided search results (some of which might be irrelevant). Document [1](Title: List of Nobel laureates in Physics) ... Document [2](Title: Asian Americans in science and technology) ... Document [3](Title: Scientist) ... Question: w"
+        },
+        {
+          "rank": 8,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c13",
+          "chunk_index": 13,
+          "score": 0.5546,
+          "distance": 0.44536852836608887,
+          "page": null,
+          "text_preview": "mation is placed in the middle of its input con- text, GPT-3.5-Turbo’s performance on the multi- document question task is lower than its perfor- mance when predicting without any documents (i.e., the closed-book setting; 56.1%). Furthermore, we ﬁnd that models often have identical performance to th"
+        },
+        {
+          "rank": 9,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c120",
+          "chunk_index": 120,
+          "score": 0.5459,
+          "distance": 0.4540668725967407,
+          "page": null,
+          "text_preview": "be useful than those at the end). To validate that our conclusions are not simply a byproduct of this bias, we run experiments with the modiﬁed instruction “Write a high-quality answer for the given ques- tion using only the provided search results (some of which might be irrelevant). The search res"
+        },
+        {
+          "rank": 10,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c136",
+          "chunk_index": 136,
+          "score": 0.5448,
+          "distance": 0.45521223545074463,
+          "page": null,
+          "text_preview": "G Full Multi-Document Question Answering Results This section tabulates model performance when evaluated on the multi-document QA task with varying numbers of documents (Figure 5). “Index n” indicates performance when the document with the answer occurs at position n + 1, where lower indices are clo"
+        }
+      ],
+      "chunks_returned": 10,
+      "expected_source": "lost in memory.pdf",
+      "first_match_rank": 1,
+      "hits": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "What is the synthetic key-value retrieval task in Lost in the Middle, and why does it use randomly generated UUIDs?",
+      "type": "single",
+      "expected_sources": [
+        "lost in memory.pdf"
+      ],
+      "id": "L3",
+      "latency_ms": 138.21829999960755,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c70",
+          "chunk_index": 70,
+          "score": 0.6501,
+          "distance": 0.34988313913345337,
+          "page": null,
+          "text_preview": "KV task, the authors generated a synthetic dataset of key- value pairs, where each key and value is a 128-bit UUID (universally unique identifier). The agent is then given a key, and asked to return the associated value for the key. We create a version of the KV task, nested KV retrieval, 7"
+        },
+        {
+          "rank": 2,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c69",
+          "chunk_index": 69,
+          "score": 0.6107,
+          "distance": 0.38926899433135986,
+          "page": null,
+          "text_preview": "being omitted grows, as shown in Figure 5. MemGPT has significantly degraded performance using GPT-3.5, due to its limited function calling capabilities, and performs best using GPT-4. 3.2.2. NESTED KEY-VALUE RETRIEVAL (KV). We introduce a new task based on the synthetic Key-Value retrieval proposed"
+        },
+        {
+          "rank": 3,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c67",
+          "chunk_index": 67,
+          "score": 0.5688,
+          "distance": 0.4312279224395752,
+          "page": null,
+          "text_preview": "task (UUIDs shortened for readability). In this particular exam- ple, the key-value pair has two nesting levels: 831..ea5 → 5b8..4c3 →f37...617. The MemGPT agent returns the fi- nal answer when a query for the final value (f37...617) only returns one result, indicating that it is not also a key. tri"
+        },
+        {
+          "rank": 4,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c48",
+          "chunk_index": 48,
+          "score": 0.5076,
+          "distance": 0.4924490451812744,
+          "page": null,
+          "text_preview": "retrieve matching tokens from an input context. 3.1 Experimental Setup In our synthetic key-value retrieval task, the inputs are (i) a string-serialized JSON object with k key- value pairs, where each of the keys and values are unique, randomly-generated UUIDs and (ii) a key within the aforementione"
+        },
+        {
+          "rank": 5,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c71",
+          "chunk_index": 71,
+          "score": 0.4973,
+          "distance": 0.5026700496673584,
+          "page": null,
+          "text_preview": "MemGPT: Towards LLMs as Operating Systems where values themselves may be keys, thus requiring the agent to perform a multi-hop lookup. In our setup, we fix the total number of UUIDs pairs to 140, corresponding to roughly 8k tokens (the context length of our GPT-4 base- line). We vary the total numbe"
+        },
+        {
+          "rank": 6,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c49",
+          "chunk_index": 49,
+          "score": 0.4867,
+          "distance": 0.5132808685302734,
+          "page": null,
+          "text_preview": "and k −1 irrelevant “distractor” key-value pairs. Figure 6 provides an example input context and its corresponding desired output. We again measure accuracy by evaluating whether the correct value appears in the predicted output. Our synthetic key-value retrieval task shares sim- ilar goals with the"
+        },
+        {
+          "rank": 7,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c66",
+          "chunk_index": 66,
+          "score": 0.4396,
+          "distance": 0.5604438185691833,
+          "page": null,
+          "text_preview": "Find the value for key 831…ea5 f37…617 archival_storage.search(“831...ea5”) archival_storage.search(“5b8...4c3”) Showing 1 of 1 results (page 1/1): “Key: 831…ea5, Value: 5b8…4c3” System Alert: Archive Storage Upload Complete Showing 1 of 1 results (page 1/1): “Key: 5b8…4c3, Value: f37…617” archival_"
+        },
+        {
+          "rank": 8,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c46",
+          "chunk_index": 46,
+          "score": 0.4241,
+          "distance": 0.5759317874908447,
+          "page": null,
+          "text_preview": "Key: \"9f4a92b9-5f69-4725-ba1e-403f08dea695\" Corresponding value: Input Context 703a7ce5-f17f-4e6d-b895-5836ba5ec71c Desired Output Figure 6: Example of the key-value retrieval task, with an input context and the desired model output. Given a key, the goal is to return the associated value. All keys "
+        },
+        {
+          "rank": 9,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c117",
+          "chunk_index": 117,
+          "score": 0.4108,
+          "distance": 0.5892037153244019,
+          "page": null,
+          "text_preview": "archival memory, so remember to keep searching if you can’t find the answer. DO NOT STOP SEARCHING UNTIL YOU VERIFY THAT THE VALUE IS NOT A KEY. Do not stop making nested lookups until this condition is met. Baselines were instructed with the following prompt: Below is a JSON object containing key-v"
+        },
+        {
+          "rank": 10,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c15",
+          "chunk_index": 15,
+          "score": 0.4051,
+          "distance": 0.5948567390441895,
+          "page": null,
+          "text_preview": "speciﬁc key. Similar to the multi-document QA task, the key-value retrieval task admits controlled changes to the input context length (adding more key-value pairs) and the position of relevant in- formation. Although some models perform the synthetic key-value retrieval task perfectly, other models"
+        }
+      ],
+      "chunks_returned": 10,
+      "expected_source": "lost in memory.pdf",
+      "first_match_rank": 4,
+      "hits": {
+        "1": false,
+        "3": false,
+        "5": true,
+        "10": true
+      },
+      "reciprocal_rank": 0.25
+    },
+    {
+      "question": "What effect did query-aware contextualization have on synthetic key-value retrieval compared with multi-document question answering?",
+      "type": "single",
+      "expected_sources": [
+        "lost in memory.pdf"
+      ],
+      "id": "L4",
+      "latency_ms": 113.9233999992939,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c68",
+          "chunk_index": 68,
+          "score": 0.8219,
+          "distance": 0.17806804180145264,
+          "page": null,
+          "text_preview": "query-aware contextualization achieves perfect per- formance when evaluated with 300 key-value pairs. In contrast, without query-aware contextualiza- tion, the worst-case performance is 45.6% (Fig- ure 7). Despite the signiﬁcant impact on key- value retrieval performance, query-aware contextu- aliza"
+        },
+        {
+          "rank": 2,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c61",
+          "chunk_index": 61,
+          "score": 0.709,
+          "distance": 0.2910314202308655,
+          "page": null,
+          "text_preview": "in a greater performance degradation when placing relevant information in the middle of the input con- text. We hypothesize that encoder-decoder models may make better use of their context windows be- cause their bidirectional encoder allows processing each document in the context of future document"
+        },
+        {
+          "rank": 3,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c17",
+          "chunk_index": 17,
+          "score": 0.6873,
+          "distance": 0.3127286434173584,
+          "page": null,
+          "text_preview": "ing, we observe a U-shaped performance curve (§4.1). • Query-aware contextualization (placing the query before and after the documents or key- value pairs) enables near-perfect performance on the synthetic key-value task, but minimally changes trends in multi-document QA (§4.2). • Even base language"
+        },
+        {
+          "rank": 4,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c47",
+          "chunk_index": 47,
+          "score": 0.6793,
+          "distance": 0.32066261768341064,
+          "page": null,
+          "text_preview": "essarily better than their non-extended counterparts at using their input context. 3 How Well Can Language Models Retrieve From Input Contexts? Given that language models struggle to retrieve and use information from the middle of their input contexts in the multi-document question answering task, t"
+        },
+        {
+          "rank": 5,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c14",
+          "chunk_index": 14,
+          "score": 0.6758,
+          "distance": 0.3242213726043701,
+          "page": null,
+          "text_preview": "and use relevant information in the multi-document question answering task, to what extent can lan- guage models even retrieve from their input con- texts? We study this question with a synthetic key- value retrieval task, which is designed to be a mini- mal testbed for the basic ability to retrieve"
+        },
+        {
+          "rank": 6,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c15",
+          "chunk_index": 15,
+          "score": 0.645,
+          "distance": 0.3550196886062622,
+          "page": null,
+          "text_preview": "speciﬁc key. Similar to the multi-document QA task, the key-value retrieval task admits controlled changes to the input context length (adding more key-value pairs) and the position of relevant in- formation. Although some models perform the synthetic key-value retrieval task perfectly, other models"
+        },
+        {
+          "rank": 7,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c67",
+          "chunk_index": 67,
+          "score": 0.6335,
+          "distance": 0.3665328025817871,
+          "page": null,
+          "text_preview": "§4.1) use a bidirectional encoder to contextualize input contexts—can we use this observation to im- prove decoder-only models by placing the query be- fore and after the data, enabling query-aware con- textualization of documents (or key-value pairs)? We ﬁnd that query-aware contextualization dra- "
+        },
+        {
+          "rank": 8,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c10",
+          "chunk_index": 10,
+          "score": 0.6311,
+          "distance": 0.3688761591911316,
+          "page": null,
+          "text_preview": "affected by the position of the relevant information in the input context. We ﬁrst experiment with multi-document ques- tion answering, which requires models to reason over provided documents to ﬁnd relevant informa- tion and use it to answer a given question; this task mimics the retrieval-augmente"
+        },
+        {
+          "rank": 9,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c1",
+          "chunk_index": 1,
+          "score": 0.6193,
+          "distance": 0.38068705797195435,
+          "page": null,
+          "text_preview": "identifying relevant information in their in- put contexts: multi-document question an- swering and key-value retrieval. We ﬁnd that performance can degrade signiﬁcantly when changing the position of relevant informa- tion, indicating that current language models do not robustly make use of informat"
+        },
+        {
+          "rank": 10,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c39",
+          "chunk_index": 39,
+          "score": 0.6158,
+          "distance": 0.3842085599899292,
+          "page": null,
+          "text_preview": "20, and 30 total documents. Figure 5 presents multi- document question answering performance when varying the position of relevant information within the input context. To contextualize model perfor- mance, we also evaluate on the closed-book and oracle settings (Table 1). In the closed-book setting"
+        }
+      ],
+      "chunks_returned": 10,
+      "expected_source": "lost in memory.pdf",
+      "first_match_rank": 1,
+      "hits": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "What did the paper find when the number of retrieved documents increased from 20 to 50 in its open-domain QA case study?",
+      "type": "single",
+      "expected_sources": [
+        "lost in memory.pdf"
+      ],
+      "id": "L5",
+      "latency_ms": 130.89800000034302,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c19",
+          "chunk_index": 19,
+          "score": 0.5966,
+          "distance": 0.4034467935562134,
+          "page": null,
+          "text_preview": "one document that answers the question, none or many of the top k documents may contain the an- swer in the open-domain QA setting. When re- trieving from Wikipedia to answer queries from NaturalQuestions-Open, we ﬁnd that model perfor- mance saturates long before retriever recall satu- rates, indic"
+        },
+        {
+          "rank": 2,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c65",
+          "chunk_index": 65,
+          "score": 0.5603,
+          "distance": 0.4396951198577881,
+          "page": null,
+          "text_preview": "documents, and we do not observe signiﬁcant differences in performance between them. We have the ﬂexibility to adjust the number of retrieved documents at test time, which can affect performance and runtime. Figure 3 (left) shows that retrieving more documents at test time monotonically improves Ope"
+        },
+        {
+          "rank": 3,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c80",
+          "chunk_index": 80,
+          "score": 0.5471,
+          "distance": 0.4528700113296509,
+          "page": null,
+          "text_preview": "5 10 20 30 40 50 Number of Retrieved Docs 50 60 70 80 90 Metric claude-1.3 claude-1.3-100k gpt-3.5-turbo-0613 gpt-3.5-turbo-16k-0613 mpt-30b-instruct longchat-13b-16k contriever recall Figure 11: Retriever recall and model performance as a function of the number of retrieved documents. Model perform"
+        },
+        {
+          "rank": 4,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c129",
+          "chunk_index": 129,
+          "score": 0.5377,
+          "distance": 0.46233755350112915,
+          "page": null,
+          "text_preview": "see that additional ﬁne-tuning dramatically im- proves performance on the multi-document QA task. The 7B models with and without additional ﬁne-tuning show minimal primacy bias, and are largely recency-biased. The 13B base model has a dramatic primacy and recency bias—there is a 20-point accuracy di"
+        },
+        {
+          "rank": 5,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c130",
+          "chunk_index": 130,
+          "score": 0.5061,
+          "distance": 0.49388623237609863,
+          "page": null,
+          "text_preview": "remains signiﬁcant. However, the 70B models with and without additional ﬁne-tuning have largely similar trends (showing both primacy and recency bias), and additional ﬁne-tuning minimally changes the positional bias severity. 1st 5th 10th 15th 20th Position of Document with the Answer 20 30 40 50 60"
+        },
+        {
+          "rank": 6,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c131",
+          "chunk_index": 131,
+          "score": 0.4851,
+          "distance": 0.514917254447937,
+          "page": null,
+          "text_preview": "Llama-2-70b-hf Figure 16: Multi-document QA performance (20 total documents) of Llama-2 models of varying sizes (7B, 13B, 70B parameters), with and without additional su- pervised ﬁne-tuning and reinforcement learning from human feedback (“-chat-” models)."
+        },
+        {
+          "rank": 7,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c41",
+          "chunk_index": 41,
+          "score": 0.4651,
+          "distance": 0.5348585247993469,
+          "page": null,
+          "text_preview": "document QA experiments, ﬁnding similar results and trends as other models (though GPT-4 has higher absolute perfor- mance). Evaluating GPT-4 on the full multi-document QA and key-value retrieval experiments would cost upwards of $6000. See Appendix D for GPT-4 results and discussion. Model Closed-B"
+        },
+        {
+          "rank": 8,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c71",
+          "chunk_index": 71,
+          "score": 0.4569,
+          "distance": 0.5430933237075806,
+          "page": null,
+          "text_preview": "1st 5th 10th 15th 20th Position of Document with the Answer 44 46 48 50 52 54 56 Accuracy 20 Total Retrieved Documents (~4K tokens) mpt-30b mpt-30b-instruct Figure 10: Multi-document QA performance of MPT- 30B-Instruct compared against its base model (i.e., be- fore instruction ﬁne-tuning) MPT-30B. "
+        },
+        {
+          "rank": 9,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c136",
+          "chunk_index": 136,
+          "score": 0.4566,
+          "distance": 0.5433897376060486,
+          "page": null,
+          "text_preview": "G Full Multi-Document Question Answering Results This section tabulates model performance when evaluated on the multi-document QA task with varying numbers of documents (Figure 5). “Index n” indicates performance when the document with the answer occurs at position n + 1, where lower indices are clo"
+        },
+        {
+          "rank": 10,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c55",
+          "chunk_index": 55,
+          "score": 0.4559,
+          "distance": 0.544147789478302,
+          "page": null,
+          "text_preview": "et al., 2023a) also raises doubts about the utility of simply scaling contexts, since they find uneven attention distribu- tions in large context models (the model is more capable of recalling information at the beginning or end of its con- text window, vs tokens in the middle). To enable reasoning "
+        }
+      ],
+      "chunks_returned": 10,
+      "expected_source": "lost in memory.pdf",
+      "first_match_rank": 1,
+      "hits": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "How do MemGPT and Lost in the Middle characterize the challenge of working with long context, and what different response or implication does each paper offer?",
+      "type": "multi",
+      "expected_sources": [
+        "memgpt.pdf",
+        "lost in memory.pdf"
+      ],
+      "id": "X1",
+      "latency_ms": 114.48840000048222,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c26",
+          "chunk_index": 26,
+          "score": 0.6405,
+          "distance": 0.3594500422477722,
+          "page": null,
+          "text_preview": "MemGPT orchestrates data movement between main con- text and external context via function calls that are gener- ated by the LLM processor. Memory edits and retrieval are entirely self-directed: MemGPT autonomously updates and searches through its own memory based on the cur- rent context. For insta"
+        },
+        {
+          "rank": 2,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c16",
+          "chunk_index": 16,
+          "score": 0.6337,
+          "distance": 0.3663198947906494,
+          "page": null,
+          "text_preview": "Figure 2. MemGPT (left) can search out-of-context data to bring relevant information into the current context window. must always be explicitly moved into main context in order for it to be passed to the LLM processor during inference. MemGPT provides function calls that the LLM processor to manage "
+        },
+        {
+          "rank": 3,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c34",
+          "chunk_index": 34,
+          "score": 0.6201,
+          "distance": 0.3799375891685486,
+          "page": null,
+          "text_preview": "execution). If this flag is not present (a yield), MemGPT will not run the LLM processor until the next external event trigger (e.g. a user message or scheduled interrupt). 3. Experiments We assess MemGPT in two long-context domains: con- versational agents and document analysis. For conversa- tiona"
+        },
+        {
+          "rank": 4,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c68",
+          "chunk_index": 68,
+          "score": 0.6082,
+          "distance": 0.39180612564086914,
+          "page": null,
+          "text_preview": "calls via pagination), we observe that MemGPT will often stop paging through retriever results before exhausting the retriever database. To evaluate the fixed-context baselines against MemGPT past their default context lengths, we truncate the document segments returned by the retriever to fix the s"
+        },
+        {
+          "rank": 5,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c13",
+          "chunk_index": 13,
+          "score": 0.604,
+          "distance": 0.3959527015686035,
+          "page": null,
+          "text_preview": "mains where the performance of existing LLMs is severely limited by finite context: document analysis, where the length of standard text files can quickly exceed the input ca- pacity of modern LLMs, and conversational agents, where LLMs bound by limited conversation windows lack context awareness, p"
+        },
+        {
+          "rank": 6,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c80",
+          "chunk_index": 80,
+          "score": 0.6006,
+          "distance": 0.3994482755661011,
+          "page": null,
+          "text_preview": "context windows of large language models. By designing a memory hierarchy and control flow analogous to traditional OSes, MemGPT provides the illusion of larger context re- sources for LLMs. This OS-inspired approach was eval- uated in two domains where existing LLM performance is constrained by fin"
+        },
+        {
+          "rank": 7,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c41",
+          "chunk_index": 41,
+          "score": 0.6003,
+          "distance": 0.3996984362602234,
+          "page": null,
+          "text_preview": "35.3% 0.359 + MemGPT 93.4% 0.827 responses. Referencing prior conversations makes dialogue more natural and engaging. We therefore assess our proposed system, MemGPT, on these two criteria: (1) Does MemGPT leverage its memory to improve conversation consistency? Can it remember rel- evant facts, pre"
+        },
+        {
+          "rank": 8,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c75",
+          "chunk_index": 75,
+          "score": 0.592,
+          "distance": 0.4079934358596802,
+          "page": null,
+          "text_preview": "proximations (Wang et al., 2020), and neural memory (Lee et al., 2019). Another line of work aims to extend context windows beyond the length they were original trained for, their training size, such as Press et al. (2021); Chen et al. (2023). MemGPT builds upon these improvements in con- text lengt"
+        },
+        {
+          "rank": 9,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c51",
+          "chunk_index": 51,
+          "score": 0.5875,
+          "distance": 0.4124767780303955,
+          "page": null,
+          "text_preview": "MemGPT: Towards LLMs as Operating Systems 0 25 50 75 100 125 150 175 200 Documents Retrieved 0.1 0.2 0.3 0.4 0.5 0.6 0.7 Accuracy GPT-4 GPT-3.5 Turbo GPT-4 Turbo MemGPT (GPT-4, GPT-4 Turbo) MemGPT (GPT-3.5) Figure 5. Document QA task performance. MemGPT’s perfor- mance is unaffected by increased con"
+        },
+        {
+          "rank": 10,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c23",
+          "chunk_index": 23,
+          "score": 0.5814,
+          "distance": 0.4185882806777954,
+          "page": null,
+          "text_preview": "in its output; function chaining is what allows MemGPT to perform multi-step retrieval to answer user queries. the queue to reinsert them into the LLM’s context window. The queue manager is also responsible for controlling con- text overflow via a queue eviction policy. When the prompt tokens exceed"
+        }
+      ],
+      "chunks_returned": 10,
+      "matched_sources": [
+        "memgpt.pdf"
+      ],
+      "source_coverage": 0.5,
+      "full_coverage": false,
+      "unexpected_source_share": 0.0
+    },
+    {
+      "question": "How does the external memory used by the original RAG architecture differ from the external context and storage hierarchy used by MemGPT?",
+      "type": "multi",
+      "expected_sources": [
+        "rag.pdf",
+        "memgpt.pdf"
+      ],
+      "id": "X2",
+      "latency_ms": 139.69749999978376,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c11",
+          "chunk_index": 11,
+          "score": 0.6907,
+          "distance": 0.3092547059059143,
+          "page": null,
+          "text_preview": "being more memory resources than are actually available in physical (i.e., main) memory by the OS paging over- flow data to disk and retrieving data (via a page fault) back into memory when accessed by applications. To provide a similar illusion of longer context length (analogous to vir- tual memor"
+        },
+        {
+          "rank": 2,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c26",
+          "chunk_index": 26,
+          "score": 0.6673,
+          "distance": 0.3326742649078369,
+          "page": null,
+          "text_preview": "MemGPT orchestrates data movement between main con- text and external context via function calls that are gener- ated by the LLM processor. Memory edits and retrieval are entirely self-directed: MemGPT autonomously updates and searches through its own memory based on the cur- rent context. For insta"
+        },
+        {
+          "rank": 3,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c14",
+          "chunk_index": 14,
+          "score": 0.6664,
+          "distance": 0.3336319923400879,
+          "page": null,
+          "text_preview": "perform existing LLM-based approaches. 2. MemGPT (MemoryGPT) MemGPT’s OS-inspired multi-level memory architecture delineates between two primary memory types: main con- text (analogous to main memory/physical memory/RAM) and external context (analogous to disk memory/disk stor- age). Main context co"
+        },
+        {
+          "rank": 4,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c75",
+          "chunk_index": 75,
+          "score": 0.6635,
+          "distance": 0.3364804983139038,
+          "page": null,
+          "text_preview": "proximations (Wang et al., 2020), and neural memory (Lee et al., 2019). Another line of work aims to extend context windows beyond the length they were original trained for, their training size, such as Press et al. (2021); Chen et al. (2023). MemGPT builds upon these improvements in con- text lengt"
+        },
+        {
+          "rank": 5,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c21",
+          "chunk_index": 21,
+          "score": 0.6552,
+          "distance": 0.34483373165130615,
+          "page": null,
+          "text_preview": "MemGPT: Towards LLMs as Operating Systems System Instructions Working Context Output Buﬀer Read-Only (static) MemGPT System Prompt Read-Write Write via Functions Read-Write Write via Queue Manager LLM Finite Context Window (e.g. 8k tokens) FIFO Queue Recall Storage Read via Functions Write via Queue"
+        },
+        {
+          "rank": 6,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c16",
+          "chunk_index": 16,
+          "score": 0.6338,
+          "distance": 0.3662399649620056,
+          "page": null,
+          "text_preview": "Figure 2. MemGPT (left) can search out-of-context data to bring relevant information into the current context window. must always be explicitly moved into main context in order for it to be passed to the LLM processor during inference. MemGPT provides function calls that the LLM processor to manage "
+        },
+        {
+          "rank": 7,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c63",
+          "chunk_index": 63,
+          "score": 0.6246,
+          "distance": 0.3754454255104065,
+          "page": null,
+          "text_preview": "The fixed-context baselines performance is capped roughly at the performance of the retriever, as they use the informa- tion that is presented in their context window (e.g. if the embedding search retriever fails to surface the gold arti- cle using the provided question, the fixed-context baselines "
+        },
+        {
+          "rank": 8,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c12",
+          "chunk_index": 12,
+          "score": 0.6175,
+          "distance": 0.3824918270111084,
+          "page": null,
+          "text_preview": "LLM to retrieve relevant historical data missing from what is placed in-context, and also evict less relevant data from context and into external storage systems. Figure 3 illus- trates the components of MemGPT. The combined use of a memory-hierarchy, OS functions and event-based control flow allow "
+        },
+        {
+          "rank": 9,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c10",
+          "chunk_index": 10,
+          "score": 0.6114,
+          "distance": 0.38859331607818604,
+          "page": null,
+          "text_preview": "MemGPT: Towards LLMs as Operating Systems working_context.append(“Birthday is February 7”) Oh wow, happy birthday! 🎂 fun my bf james baked me a birthday cake How was your day today? February 7 working_context.append(“Boyfriend named James”) System Alert: Memory Pressure Figure 1. MemGPT (left) write"
+        },
+        {
+          "rank": 10,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c27",
+          "chunk_index": 27,
+          "score": 0.5954,
+          "distance": 0.4045773148536682,
+          "page": null,
+          "text_preview": "ing of its current objectives and responsibilities (as shown in Figure 3). We implement self-directed editing and re- trieval by providing explicit instructions within the system instructions that guide the LLM on how to interact with the MemGPT memory systems. These instructions com- prise two main"
+        }
+      ],
+      "chunks_returned": 10,
+      "matched_sources": [
+        "memgpt.pdf"
+      ],
+      "source_coverage": 0.5,
+      "full_coverage": false,
+      "unexpected_source_share": 0.0
+    },
+    {
+      "question": "How do the RAG paper and Lost in the Middle paper differ in what they investigate about retrieving documents and using retrieved context?",
+      "type": "multi",
+      "expected_sources": [
+        "rag.pdf",
+        "lost in memory.pdf"
+      ],
+      "id": "X3",
+      "latency_ms": 140.59909999923548,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c65",
+          "chunk_index": 65,
+          "score": 0.5965,
+          "distance": 0.4035378694534302,
+          "page": null,
+          "text_preview": "documents, and we do not observe signiﬁcant differences in performance between them. We have the ﬂexibility to adjust the number of retrieved documents at test time, which can affect performance and runtime. Figure 3 (left) shows that retrieving more documents at test time monotonically improves Ope"
+        },
+        {
+          "rank": 2,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c66",
+          "chunk_index": 66,
+          "score": 0.5776,
+          "distance": 0.42241573333740234,
+          "page": null,
+          "text_preview": "RAG-Token at the expense of Bleu-1, but the effect is less pronounced for RAG-Sequence. 10 20 30 40 50 K Retrieved Docs 39 40 41 42 43 44 NQ Exact Match RAG-Tok RAG-Seq 10 20 30 40 50 K Retrieved Docs 40 50 60 70 80 NQ Answer Recall @ K RAG-Tok RAG-Seq Fixed DPR BM25 10 20 30 40 50 K Retrieved Docs "
+        },
+        {
+          "rank": 3,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c14",
+          "chunk_index": 14,
+          "score": 0.5258,
+          "distance": 0.47423040866851807,
+          "page": null,
+          "text_preview": "the non-parametric memory can be replaced to update the models’ knowledge as the world changes.1 2 Methods We explore RAG models, which use the input sequence x to retrieve text documents z and use them as additional context when generating the target sequence y. As shown in Figure 1, our models lev"
+        },
+        {
+          "rank": 4,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c63",
+          "chunk_index": 63,
+          "score": 0.5138,
+          "distance": 0.4862217307090759,
+          "page": null,
+          "text_preview": "The fixed-context baselines performance is capped roughly at the performance of the retriever, as they use the informa- tion that is presented in their context window (e.g. if the embedding search retriever fails to surface the gold arti- cle using the provided question, the fixed-context baselines "
+        },
+        {
+          "rank": 5,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c53",
+          "chunk_index": 53,
+          "score": 0.5107,
+          "distance": 0.4892929196357727,
+          "page": null,
+          "text_preview": "Doc 3 Doc 4 Doc 5 Figure 2: RAG-Token document posterior p(zi|x, yi, y−i) for each generated token for input “Hem- ingway\" for Jeopardy generation with 5 retrieved documents. The posterior for document 1 is high when generating “A Farewell to Arms\" and for document 2 when generating “The Sun Also Ri"
+        },
+        {
+          "rank": 6,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c48",
+          "chunk_index": 48,
+          "score": 0.5102,
+          "distance": 0.4898146986961365,
+          "page": null,
+          "text_preview": "be more speciﬁc by a large margin. Table 3 shows typical generations from each model. Jeopardy questions often contain two separate pieces of information, and RAG-Token may perform best because it can generate responses that combine content from several documents. Figure 2 shows an example. When gen"
+        },
+        {
+          "rank": 7,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c58",
+          "chunk_index": 58,
+          "score": 0.5087,
+          "distance": 0.4913155436515808,
+          "page": null,
+          "text_preview": "total ngrams generated by different models. Table 5 shows that RAG-Sequence’s generations are more diverse than RAG-Token’s, and both are signiﬁcantly more diverse than BART without needing any diversity-promoting decoding. Retrieval Ablations A key feature of RAG is learning to retrieve relevant in"
+        },
+        {
+          "rank": 8,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c76",
+          "chunk_index": 76,
+          "score": 0.5016,
+          "distance": 0.4983730912208557,
+          "page": null,
+          "text_preview": "found that people prefer RAG’s generation over purely parametric BART, ﬁnding RAG more factual and speciﬁc. We conducted an thorough investigation of the learned retrieval component, validating its effectiveness, and we illustrated how the retrieval index can be hot-swapped to update the model witho"
+        },
+        {
+          "rank": 9,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c68",
+          "chunk_index": 68,
+          "score": 0.4951,
+          "distance": 0.5048627853393555,
+          "page": null,
+          "text_preview": "calls via pagination), we observe that MemGPT will often stop paging through retriever results before exhausting the retriever database. To evaluate the fixed-context baselines against MemGPT past their default context lengths, we truncate the document segments returned by the retriever to fix the s"
+        },
+        {
+          "rank": 10,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c80",
+          "chunk_index": 80,
+          "score": 0.4909,
+          "distance": 0.509066104888916,
+          "page": null,
+          "text_preview": "5 10 20 30 40 50 Number of Retrieved Docs 50 60 70 80 90 Metric claude-1.3 claude-1.3-100k gpt-3.5-turbo-0613 gpt-3.5-turbo-16k-0613 mpt-30b-instruct longchat-13b-16k contriever recall Figure 11: Retriever recall and model performance as a function of the number of retrieved documents. Model perform"
+        }
+      ],
+      "chunks_returned": 10,
+      "matched_sources": [
+        "rag.pdf",
+        "lost in memory.pdf"
+      ],
+      "source_coverage": 1.0,
+      "full_coverage": true,
+      "unexpected_source_share": 0.2
+    },
+    {
+      "question": "Compare how MemGPT and RAG decide which external information is brought into the language model's context.",
+      "type": "multi",
+      "expected_sources": [
+        "memgpt.pdf",
+        "rag.pdf"
+      ],
+      "id": "X4",
+      "latency_ms": 152.42960000068706,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c26",
+          "chunk_index": 26,
+          "score": 0.6287,
+          "distance": 0.37127596139907837,
+          "page": null,
+          "text_preview": "MemGPT orchestrates data movement between main con- text and external context via function calls that are gener- ated by the LLM processor. Memory edits and retrieval are entirely self-directed: MemGPT autonomously updates and searches through its own memory based on the cur- rent context. For insta"
+        },
+        {
+          "rank": 2,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c80",
+          "chunk_index": 80,
+          "score": 0.5814,
+          "distance": 0.41863423585891724,
+          "page": null,
+          "text_preview": "context windows of large language models. By designing a memory hierarchy and control flow analogous to traditional OSes, MemGPT provides the illusion of larger context re- sources for LLMs. This OS-inspired approach was eval- uated in two domains where existing LLM performance is constrained by fin"
+        },
+        {
+          "rank": 3,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c117",
+          "chunk_index": 117,
+          "score": 0.578,
+          "distance": 0.4219658374786377,
+          "page": null,
+          "text_preview": "Miller, and Sebastian Riedel. How context affects language models’ factual predictions. In Automated Knowledge Base Construction, 2020. URL https://openreview.net/forum? id=025X0zPfn. [49] Alec Radford, Karthik Narasimhan, Tim Salimans, and Ilya Sutskever. Im- proving Language Understanding by Gener"
+        },
+        {
+          "rank": 4,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c57",
+          "chunk_index": 57,
+          "score": 0.5737,
+          "distance": 0.4262726306915283,
+          "page": null,
+          "text_preview": "signiﬁcantly when changing the position of rele- vant information. To better understand why, we per- form some preliminary investigations into the role of model architecture (decoder-only vs. encoder- decoder), query-aware contextualization, and in- struction ﬁne-tuning. 4.1 Effect of Model Architec"
+        },
+        {
+          "rank": 5,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c102",
+          "chunk_index": 102,
+          "score": 0.5708,
+          "distance": 0.42924606800079346,
+          "page": null,
+          "text_preview": "Schwartz, Noah Smith, and Lingpeng Kong. 2021. Random feature attention. In Proc. of ICLR. Fabio Petroni, Patrick Lewis, Aleksandra Piktus, Tim Rocktäschel, Yuxiang Wu, Alexander H Miller, and Sebastian Riedel. 2020. How context affects language models’ factual predictions. In Proc. of AKBC. Michael"
+        },
+        {
+          "rank": 6,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c2",
+          "chunk_index": 2,
+          "score": 0.5684,
+          "distance": 0.4315696358680725,
+          "page": null,
+          "text_preview": "analysis, where MemGPT is able to analyze large documents that far exceed the underly- ing LLM’s context window, and multi-session chat, where MemGPT can create conversational agents that remember, reflect, and evolve dynam- ically through long-term interactions with their users. We release MemGPT c"
+        },
+        {
+          "rank": 7,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c14",
+          "chunk_index": 14,
+          "score": 0.5662,
+          "distance": 0.4338294267654419,
+          "page": null,
+          "text_preview": "the non-parametric memory can be replaced to update the models’ knowledge as the world changes.1 2 Methods We explore RAG models, which use the input sequence x to retrieve text documents z and use them as additional context when generating the target sequence y. As shown in Figure 1, our models lev"
+        },
+        {
+          "rank": 8,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c89",
+          "chunk_index": 89,
+          "score": 0.566,
+          "distance": 0.4340437650680542,
+          "page": null,
+          "text_preview": "ory. Observing a serial-position-like effect in lan- guage models is perhaps surprising, since the self- attention mechanisms underlying Transformer lan- guage models is technically equally capable of re- trieving any token from their contexts. 7 Conclusion We empirically study how language models u"
+        },
+        {
+          "rank": 9,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c16",
+          "chunk_index": 16,
+          "score": 0.5649,
+          "distance": 0.4350595474243164,
+          "page": null,
+          "text_preview": "Figure 2. MemGPT (left) can search out-of-context data to bring relevant information into the current context window. must always be explicitly moved into main context in order for it to be passed to the LLM processor during inference. MemGPT provides function calls that the LLM processor to manage "
+        },
+        {
+          "rank": 10,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c2",
+          "chunk_index": 2,
+          "score": 0.5613,
+          "distance": 0.438678503036499,
+          "page": null,
+          "text_preview": "degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models. Our analysis provides a better understanding of how language models use their input context and provides new evaluation protocols for future long-context language models. 1 "
+        }
+      ],
+      "chunks_returned": 10,
+      "matched_sources": [
+        "memgpt.pdf",
+        "rag.pdf"
+      ],
+      "source_coverage": 1.0,
+      "full_coverage": true,
+      "unexpected_source_share": 0.4
+    },
+    {
+      "question": "What do the RAG and Lost in the Middle papers report about the effect of increasing the number of retrieved documents, and why should their findings not be treated as a direct contradiction?",
+      "type": "multi",
+      "expected_sources": [
+        "rag.pdf",
+        "lost in memory.pdf"
+      ],
+      "id": "X5",
+      "latency_ms": 100.28150000016467,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c65",
+          "chunk_index": 65,
+          "score": 0.606,
+          "distance": 0.3940010666847229,
+          "page": null,
+          "text_preview": "documents, and we do not observe signiﬁcant differences in performance between them. We have the ﬂexibility to adjust the number of retrieved documents at test time, which can affect performance and runtime. Figure 3 (left) shows that retrieving more documents at test time monotonically improves Ope"
+        },
+        {
+          "rank": 2,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c66",
+          "chunk_index": 66,
+          "score": 0.5494,
+          "distance": 0.4506024718284607,
+          "page": null,
+          "text_preview": "RAG-Token at the expense of Bleu-1, but the effect is less pronounced for RAG-Sequence. 10 20 30 40 50 K Retrieved Docs 39 40 41 42 43 44 NQ Exact Match RAG-Tok RAG-Seq 10 20 30 40 50 K Retrieved Docs 40 50 60 70 80 NQ Answer Recall @ K RAG-Tok RAG-Seq Fixed DPR BM25 10 20 30 40 50 K Retrieved Docs "
+        },
+        {
+          "rank": 3,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c80",
+          "chunk_index": 80,
+          "score": 0.5111,
+          "distance": 0.4889066815376282,
+          "page": null,
+          "text_preview": "5 10 20 30 40 50 Number of Retrieved Docs 50 60 70 80 90 Metric claude-1.3 claude-1.3-100k gpt-3.5-turbo-0613 gpt-3.5-turbo-16k-0613 mpt-30b-instruct longchat-13b-16k contriever recall Figure 11: Retriever recall and model performance as a function of the number of retrieved documents. Model perform"
+        },
+        {
+          "rank": 4,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c48",
+          "chunk_index": 48,
+          "score": 0.4882,
+          "distance": 0.5118044018745422,
+          "page": null,
+          "text_preview": "be more speciﬁc by a large margin. Table 3 shows typical generations from each model. Jeopardy questions often contain two separate pieces of information, and RAG-Token may perform best because it can generate responses that combine content from several documents. Figure 2 shows an example. When gen"
+        },
+        {
+          "rank": 5,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c57",
+          "chunk_index": 57,
+          "score": 0.4878,
+          "distance": 0.5122163891792297,
+          "page": null,
+          "text_preview": "by RAG and gold evidence annotations. We ﬁnd that the top retrieved document is from a gold article in 71% of cases, and a gold article is present in the top 10 retrieved articles in 90% of cases. 4.5 Additional Results Generation Diversity Section 4.3 shows that RAG models are more factual and spec"
+        },
+        {
+          "rank": 6,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c56",
+          "chunk_index": 56,
+          "score": 0.4735,
+          "distance": 0.5265283584594727,
+          "page": null,
+          "text_preview": "For 2-way classiﬁcation, we compare against Thorne and Vlachos [57], who train RoBERTa [35] to classify the claim as true or false given the gold evidence sentence. RAG achieves an accuracy within 2.7% of this model, despite being supplied with only the claim and retrieving its own evidence. We also"
+        },
+        {
+          "rank": 7,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c53",
+          "chunk_index": 53,
+          "score": 0.466,
+          "distance": 0.5339517593383789,
+          "page": null,
+          "text_preview": "Doc 3 Doc 4 Doc 5 Figure 2: RAG-Token document posterior p(zi|x, yi, y−i) for each generated token for input “Hem- ingway\" for Jeopardy generation with 5 retrieved documents. The posterior for document 1 is high when generating “A Farewell to Arms\" and for document 2 when generating “The Sun Also Ri"
+        },
+        {
+          "rank": 8,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c64",
+          "chunk_index": 64,
+          "score": 0.4623,
+          "distance": 0.5376784801483154,
+          "page": null,
+          "text_preview": "53.4 15.3 21.5 57.2 47.5 to query our NQ RAG model with each index. RAG answers 70% correctly using the 2016 index for 2016 world leaders and 68% using the 2018 index for 2018 world leaders. Accuracy with mismatched indices is low (12% with the 2018 index and 2016 leaders, 4% with the 2016 index and"
+        },
+        {
+          "rank": 9,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c19",
+          "chunk_index": 19,
+          "score": 0.4446,
+          "distance": 0.5554248094558716,
+          "page": null,
+          "text_preview": "one document that answers the question, none or many of the top k documents may contain the an- swer in the open-domain QA setting. When re- trieving from Wikipedia to answer queries from NaturalQuestions-Open, we ﬁnd that model perfor- mance saturates long before retriever recall satu- rates, indic"
+        },
+        {
+          "rank": 10,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c130",
+          "chunk_index": 130,
+          "score": 0.4377,
+          "distance": 0.5623121857643127,
+          "page": null,
+          "text_preview": "remains signiﬁcant. However, the 70B models with and without additional ﬁne-tuning have largely similar trends (showing both primacy and recency bias), and additional ﬁne-tuning minimally changes the positional bias severity. 1st 5th 10th 15th 20th Position of Document with the Answer 20 30 40 50 60"
+        }
+      ],
+      "chunks_returned": 10,
+      "matched_sources": [
+        "rag.pdf",
+        "lost in memory.pdf"
+      ],
+      "source_coverage": 1.0,
+      "full_coverage": true,
+      "unexpected_source_share": 0.0
+    },
+    {
+      "question": "What complementary limitations of simply relying on a larger context window are discussed by MemGPT and Lost in the Middle?",
+      "type": "multi",
+      "expected_sources": [
+        "memgpt.pdf",
+        "lost in memory.pdf"
+      ],
+      "id": "X6",
+      "latency_ms": 118.49340000026132,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c16",
+          "chunk_index": 16,
+          "score": 0.7221,
+          "distance": 0.27788347005844116,
+          "page": null,
+          "text_preview": "Figure 2. MemGPT (left) can search out-of-context data to bring relevant information into the current context window. must always be explicitly moved into main context in order for it to be passed to the LLM processor during inference. MemGPT provides function calls that the LLM processor to manage "
+        },
+        {
+          "rank": 2,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c75",
+          "chunk_index": 75,
+          "score": 0.68,
+          "distance": 0.31998109817504883,
+          "page": null,
+          "text_preview": "proximations (Wang et al., 2020), and neural memory (Lee et al., 2019). Another line of work aims to extend context windows beyond the length they were original trained for, their training size, such as Press et al. (2021); Chen et al. (2023). MemGPT builds upon these improvements in con- text lengt"
+        },
+        {
+          "rank": 3,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c13",
+          "chunk_index": 13,
+          "score": 0.6654,
+          "distance": 0.3346482515335083,
+          "page": null,
+          "text_preview": "mains where the performance of existing LLMs is severely limited by finite context: document analysis, where the length of standard text files can quickly exceed the input ca- pacity of modern LLMs, and conversational agents, where LLMs bound by limited conversation windows lack context awareness, p"
+        },
+        {
+          "rank": 4,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c63",
+          "chunk_index": 63,
+          "score": 0.662,
+          "distance": 0.3380192518234253,
+          "page": null,
+          "text_preview": "The fixed-context baselines performance is capped roughly at the performance of the retriever, as they use the informa- tion that is presented in their context window (e.g. if the embedding search retriever fails to surface the gold arti- cle using the provided question, the fixed-context baselines "
+        },
+        {
+          "rank": 5,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c12",
+          "chunk_index": 12,
+          "score": 0.6567,
+          "distance": 0.34330904483795166,
+          "page": null,
+          "text_preview": "LLM to retrieve relevant historical data missing from what is placed in-context, and also evict less relevant data from context and into external storage systems. Figure 3 illus- trates the components of MemGPT. The combined use of a memory-hierarchy, OS functions and event-based control flow allow "
+        },
+        {
+          "rank": 6,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c68",
+          "chunk_index": 68,
+          "score": 0.6533,
+          "distance": 0.346676766872406,
+          "page": null,
+          "text_preview": "calls via pagination), we observe that MemGPT will often stop paging through retriever results before exhausting the retriever database. To evaluate the fixed-context baselines against MemGPT past their default context lengths, we truncate the document segments returned by the retriever to fix the s"
+        },
+        {
+          "rank": 7,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c80",
+          "chunk_index": 80,
+          "score": 0.6467,
+          "distance": 0.3532916307449341,
+          "page": null,
+          "text_preview": "context windows of large language models. By designing a memory hierarchy and control flow analogous to traditional OSes, MemGPT provides the illusion of larger context re- sources for LLMs. This OS-inspired approach was eval- uated in two domains where existing LLM performance is constrained by fin"
+        },
+        {
+          "rank": 8,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c11",
+          "chunk_index": 11,
+          "score": 0.6433,
+          "distance": 0.3567487597465515,
+          "page": null,
+          "text_preview": "being more memory resources than are actually available in physical (i.e., main) memory by the OS paging over- flow data to disk and retrieving data (via a page fault) back into memory when accessed by applications. To provide a similar illusion of longer context length (analogous to vir- tual memor"
+        },
+        {
+          "rank": 9,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c26",
+          "chunk_index": 26,
+          "score": 0.6416,
+          "distance": 0.358406126499176,
+          "page": null,
+          "text_preview": "MemGPT orchestrates data movement between main con- text and external context via function calls that are gener- ated by the LLM processor. Memory edits and retrieval are entirely self-directed: MemGPT autonomously updates and searches through its own memory based on the cur- rent context. For insta"
+        },
+        {
+          "rank": 10,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c34",
+          "chunk_index": 34,
+          "score": 0.6392,
+          "distance": 0.36078596115112305,
+          "page": null,
+          "text_preview": "execution). If this flag is not present (a yield), MemGPT will not run the LLM processor until the next external event trigger (e.g. a user message or scheduled interrupt). 3. Experiments We assess MemGPT in two long-context domains: con- versational agents and document analysis. For conversa- tiona"
+        }
+      ],
+      "chunks_returned": 10,
+      "matched_sources": [
+        "memgpt.pdf"
+      ],
+      "source_coverage": 0.5,
+      "full_coverage": false,
+      "unexpected_source_share": 0.0
+    },
+    {
+      "question": "Compare the kinds of retrieval or memory tasks used to evaluate MemGPT, the original RAG model, and Lost in the Middle.",
+      "type": "multi",
+      "expected_sources": [
+        "memgpt.pdf",
+        "rag.pdf",
+        "lost in memory.pdf"
+      ],
+      "id": "X7",
+      "latency_ms": 132.66770000063843,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c48",
+          "chunk_index": 48,
+          "score": 0.6149,
+          "distance": 0.3851439356803894,
+          "page": null,
+          "text_preview": "ent underlying LLMs, and compare against using the base LLM without MemGPT as a baseline. The baselines are able to see a lossy summarization of the past five conver- sations to mimic an extended recursive summarization pro- cedure, while MemGPT instead has access to the full con- versation history "
+        },
+        {
+          "rank": 2,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c58",
+          "chunk_index": 58,
+          "score": 0.5961,
+          "distance": 0.4038739800453186,
+          "page": null,
+          "text_preview": "total ngrams generated by different models. Table 5 shows that RAG-Sequence’s generations are more diverse than RAG-Token’s, and both are signiﬁcantly more diverse than BART without needing any diversity-promoting decoding. Retrieval Ablations A key feature of RAG is learning to retrieve relevant in"
+        },
+        {
+          "rank": 3,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c66",
+          "chunk_index": 66,
+          "score": 0.581,
+          "distance": 0.4189678430557251,
+          "page": null,
+          "text_preview": "RAG-Token at the expense of Bleu-1, but the effect is less pronounced for RAG-Sequence. 10 20 30 40 50 K Retrieved Docs 39 40 41 42 43 44 NQ Exact Match RAG-Tok RAG-Seq 10 20 30 40 50 K Retrieved Docs 40 50 60 70 80 NQ Answer Recall @ K RAG-Tok RAG-Seq Fixed DPR BM25 10 20 30 40 50 K Retrieved Docs "
+        },
+        {
+          "rank": 4,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c26",
+          "chunk_index": 26,
+          "score": 0.5773,
+          "distance": 0.4227372407913208,
+          "page": null,
+          "text_preview": "MemGPT orchestrates data movement between main con- text and external context via function calls that are gener- ated by the LLM processor. Memory edits and retrieval are entirely self-directed: MemGPT autonomously updates and searches through its own memory based on the cur- rent context. For insta"
+        },
+        {
+          "rank": 5,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c47",
+          "chunk_index": 47,
+          "score": 0.5642,
+          "distance": 0.4358287453651428,
+          "page": null,
+          "text_preview": "with human evaluators (Zheng et al., 2023)). In prac- tice, we notice that the generated responses (from both MemGPT and the baselines) were generally more verbose than the gold responses. We use the ROUGE-L recall (R) metric to account for the verbosity of the generated agent replies compared to th"
+        },
+        {
+          "rank": 6,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c75",
+          "chunk_index": 75,
+          "score": 0.5469,
+          "distance": 0.4530850648880005,
+          "page": null,
+          "text_preview": "proximations (Wang et al., 2020), and neural memory (Lee et al., 2019). Another line of work aims to extend context windows beyond the length they were original trained for, their training size, such as Press et al. (2021); Chen et al. (2023). MemGPT builds upon these improvements in con- text lengt"
+        },
+        {
+          "rank": 7,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c41",
+          "chunk_index": 41,
+          "score": 0.5457,
+          "distance": 0.45427411794662476,
+          "page": null,
+          "text_preview": "35.3% 0.359 + MemGPT 93.4% 0.827 responses. Referencing prior conversations makes dialogue more natural and engaging. We therefore assess our proposed system, MemGPT, on these two criteria: (1) Does MemGPT leverage its memory to improve conversation consistency? Can it remember rel- evant facts, pre"
+        },
+        {
+          "rank": 8,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c40",
+          "chunk_index": 40,
+          "score": 0.5393,
+          "distance": 0.46071916818618774,
+          "page": null,
+          "text_preview": "MemGPT: Towards LLMs as Operating Systems Table 2. Deep memory retrieval (DMR) performance. In this task, the agent is asked a specific question about a topic discussed in a prior conversation (sessions 1–5). The agent’s response is scored against the gold answer. MemGPT significantly outper- forms "
+        },
+        {
+          "rank": 9,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c63",
+          "chunk_index": 63,
+          "score": 0.5352,
+          "distance": 0.4648245573043823,
+          "page": null,
+          "text_preview": "The fixed-context baselines performance is capped roughly at the performance of the retriever, as they use the informa- tion that is presented in their context window (e.g. if the embedding search retriever fails to surface the gold arti- cle using the provided question, the fixed-context baselines "
+        },
+        {
+          "rank": 10,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c52",
+          "chunk_index": 52,
+          "score": 0.5324,
+          "distance": 0.4676209092140198,
+          "page": null,
+          "text_preview": "Running MemGPT with GPT-4 and GPT-4 Turbo have equivalent results on this task. first response in the following session. We report the CSIM scores of MemGPT’s openers in Table 3. We test several variations of MemGPT using different base LLMs. MemGPT utilizes memory to increase engagement: As seen in"
+        }
+      ],
+      "chunks_returned": 10,
+      "matched_sources": [
+        "memgpt.pdf",
+        "rag.pdf"
+      ],
+      "source_coverage": 0.6666666666666666,
+      "full_coverage": false,
+      "unexpected_source_share": 0.0
+    },
+    {
+      "question": "Do MemGPT and Lost in the Middle claim that increasing a model's context window by itself guarantees reliable use of all information? Explain each paper's position.",
+      "type": "multi",
+      "expected_sources": [
+        "memgpt.pdf",
+        "lost in memory.pdf"
+      ],
+      "id": "T1",
+      "note": "trap",
+      "latency_ms": 129.52510000013717,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c16",
+          "chunk_index": 16,
+          "score": 0.691,
+          "distance": 0.30896031856536865,
+          "page": null,
+          "text_preview": "Figure 2. MemGPT (left) can search out-of-context data to bring relevant information into the current context window. must always be explicitly moved into main context in order for it to be passed to the LLM processor during inference. MemGPT provides function calls that the LLM processor to manage "
+        },
+        {
+          "rank": 2,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c68",
+          "chunk_index": 68,
+          "score": 0.6381,
+          "distance": 0.3618866205215454,
+          "page": null,
+          "text_preview": "calls via pagination), we observe that MemGPT will often stop paging through retriever results before exhausting the retriever database. To evaluate the fixed-context baselines against MemGPT past their default context lengths, we truncate the document segments returned by the retriever to fix the s"
+        },
+        {
+          "rank": 3,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c63",
+          "chunk_index": 63,
+          "score": 0.6333,
+          "distance": 0.366705060005188,
+          "page": null,
+          "text_preview": "The fixed-context baselines performance is capped roughly at the performance of the retriever, as they use the informa- tion that is presented in their context window (e.g. if the embedding search retriever fails to surface the gold arti- cle using the provided question, the fixed-context baselines "
+        },
+        {
+          "rank": 4,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c12",
+          "chunk_index": 12,
+          "score": 0.63,
+          "distance": 0.370013952255249,
+          "page": null,
+          "text_preview": "LLM to retrieve relevant historical data missing from what is placed in-context, and also evict less relevant data from context and into external storage systems. Figure 3 illus- trates the components of MemGPT. The combined use of a memory-hierarchy, OS functions and event-based control flow allow "
+        },
+        {
+          "rank": 5,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c80",
+          "chunk_index": 80,
+          "score": 0.6275,
+          "distance": 0.3724828362464905,
+          "page": null,
+          "text_preview": "context windows of large language models. By designing a memory hierarchy and control flow analogous to traditional OSes, MemGPT provides the illusion of larger context re- sources for LLMs. This OS-inspired approach was eval- uated in two domains where existing LLM performance is constrained by fin"
+        },
+        {
+          "rank": 6,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c26",
+          "chunk_index": 26,
+          "score": 0.6231,
+          "distance": 0.37690025568008423,
+          "page": null,
+          "text_preview": "MemGPT orchestrates data movement between main con- text and external context via function calls that are gener- ated by the LLM processor. Memory edits and retrieval are entirely self-directed: MemGPT autonomously updates and searches through its own memory based on the cur- rent context. For insta"
+        },
+        {
+          "rank": 7,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c34",
+          "chunk_index": 34,
+          "score": 0.6207,
+          "distance": 0.3792724609375,
+          "page": null,
+          "text_preview": "execution). If this flag is not present (a yield), MemGPT will not run the LLM processor until the next external event trigger (e.g. a user message or scheduled interrupt). 3. Experiments We assess MemGPT in two long-context domains: con- versational agents and document analysis. For conversa- tiona"
+        },
+        {
+          "rank": 8,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c75",
+          "chunk_index": 75,
+          "score": 0.6131,
+          "distance": 0.3868675231933594,
+          "page": null,
+          "text_preview": "proximations (Wang et al., 2020), and neural memory (Lee et al., 2019). Another line of work aims to extend context windows beyond the length they were original trained for, their training size, such as Press et al. (2021); Chen et al. (2023). MemGPT builds upon these improvements in con- text lengt"
+        },
+        {
+          "rank": 9,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c13",
+          "chunk_index": 13,
+          "score": 0.5928,
+          "distance": 0.40723633766174316,
+          "page": null,
+          "text_preview": "mains where the performance of existing LLMs is severely limited by finite context: document analysis, where the length of standard text files can quickly exceed the input ca- pacity of modern LLMs, and conversational agents, where LLMs bound by limited conversation windows lack context awareness, p"
+        },
+        {
+          "rank": 10,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c23",
+          "chunk_index": 23,
+          "score": 0.5833,
+          "distance": 0.4166702628135681,
+          "page": null,
+          "text_preview": "in its output; function chaining is what allows MemGPT to perform multi-step retrieval to answer user queries. the queue to reinsert them into the LLM’s context window. The queue manager is also responsible for controlling con- text overflow via a queue eviction policy. When the prompt tokens exceed"
+        }
+      ],
+      "chunks_returned": 10,
+      "matched_sources": [
+        "memgpt.pdf"
+      ],
+      "source_coverage": 0.5,
+      "full_coverage": false,
+      "unexpected_source_share": 0.0
+    },
+    {
+      "question": "Do the RAG and MemGPT papers both describe ways to supplement a language model with information stored outside its model parameters or immediate prompt context? Explain how their approaches differ.",
+      "type": "multi",
+      "expected_sources": [
+        "rag.pdf",
+        "memgpt.pdf"
+      ],
+      "id": "T2",
+      "note": "trap",
+      "latency_ms": 139.00379999995494,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "memgpt.pdf",
+          "chunk_id": "caf6a5e8-ca59-4432-8b28-c8c656e63232_c16",
+          "chunk_index": 16,
+          "score": 0.5994,
+          "distance": 0.4005599021911621,
+          "page": null,
+          "text_preview": "Figure 2. MemGPT (left) can search out-of-context data to bring relevant information into the current context window. must always be explicitly moved into main context in order for it to be passed to the LLM processor during inference. MemGPT provides function calls that the LLM processor to manage "
+        },
+        {
+          "rank": 2,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c117",
+          "chunk_index": 117,
+          "score": 0.583,
+          "distance": 0.4169837236404419,
+          "page": null,
+          "text_preview": "Miller, and Sebastian Riedel. How context affects language models’ factual predictions. In Automated Knowledge Base Construction, 2020. URL https://openreview.net/forum? id=025X0zPfn. [49] Alec Radford, Karthik Narasimhan, Tim Salimans, and Ilya Sutskever. Im- proving Language Understanding by Gener"
+        },
+        {
+          "rank": 3,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c2",
+          "chunk_index": 2,
+          "score": 0.5762,
+          "distance": 0.4237878918647766,
+          "page": null,
+          "text_preview": "degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models. Our analysis provides a better understanding of how language models use their input context and provides new evaluation protocols for future long-context language models. 1 "
+        },
+        {
+          "rank": 4,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c84",
+          "chunk_index": 84,
+          "score": 0.5728,
+          "distance": 0.42720139026641846,
+          "page": null,
+          "text_preview": "ing&autoregressive language model for context-conditioned generation. ArXiv, abs/2004.07159, 2020. URL https://arxiv.org/abs/2004.07159. [5] Danqi Chen, Adam Fisch, Jason Weston, and Antoine Bordes. Reading Wikipedia to Answer Open-Domain Questions. In Proceedings of the 55th Annual Meeting of the A"
+        },
+        {
+          "rank": 5,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c14",
+          "chunk_index": 14,
+          "score": 0.5722,
+          "distance": 0.4278297424316406,
+          "page": null,
+          "text_preview": "the non-parametric memory can be replaced to update the models’ knowledge as the world changes.1 2 Methods We explore RAG models, which use the input sequence x to retrieve text documents z and use them as additional context when generating the target sequence y. As shown in Figure 1, our models lev"
+        },
+        {
+          "rank": 6,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c0",
+          "chunk_index": 0,
+          "score": 0.5613,
+          "distance": 0.4387264847755432,
+          "page": null,
+          "text_preview": "Lost in the Middle: How Language Models Use Long Contexts Nelson F. Liu1∗ Kevin Lin2 John Hewitt1 Ashwin Paranjape3 Michele Bevilacqua3 Fabio Petroni3 Percy Liang1 1Stanford University 2University of California, Berkeley 3Samaya AI nfliu@cs.stanford.edu Abstract While recent language models have the"
+        },
+        {
+          "rank": 7,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c91",
+          "chunk_index": 91,
+          "score": 0.5538,
+          "distance": 0.4462013244628906,
+          "page": null,
+          "text_preview": "ﬁnding that the performance of language model readers saturates far before retriever recall. Our results and analysis provide a better understanding of how language models use their input context and provides new evaluation protocols for future long-context models. Acknowledgments We would like to t"
+        },
+        {
+          "rank": 8,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c90",
+          "chunk_index": 90,
+          "score": 0.5488,
+          "distance": 0.4512237310409546,
+          "page": null,
+          "text_preview": "models struggle to robustly access and use infor- mation in long input contexts. In particular, per- formance is often lowest when models must use information in the middle of long input contexts. We conduct a preliminary investigation of the role of (i) model architecture, (ii) query-aware contextu"
+        },
+        {
+          "rank": 9,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c119",
+          "chunk_index": 119,
+          "score": 0.5477,
+          "distance": 0.4522854685783386,
+          "page": null,
+          "text_preview": "[52] Adam Roberts, Colin Raffel, and Noam Shazeer. How much knowledge can you pack into the parameters of a language model? arXiv e-prints, 2020. URL https://arxiv.org/abs/ 2002.08910. [53] Stephen Robertson and Hugo Zaragoza. The probabilistic relevance framework: Bm25 and beyond. Found. Trends Inf"
+        },
+        {
+          "rank": 10,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c3",
+          "chunk_index": 3,
+          "score": 0.5476,
+          "distance": 0.45238733291625977,
+          "page": null,
+          "text_preview": "interfaces, search and summarization, and collabo- rative writing (Shuster et al., 2022; Thoppilan et al., 2022; Lee et al., 2022, inter alia). These models perform downstream tasks primarily via prompting: all relevant task speciﬁcation and data to process is formatted as a textual input context, a"
+        }
+      ],
+      "chunks_returned": 10,
+      "matched_sources": [
+        "rag.pdf",
+        "memgpt.pdf"
+      ],
+      "source_coverage": 1.0,
+      "full_coverage": true,
+      "unexpected_source_share": 0.5
+    },
+    {
+      "question": "Do RAG and Lost in the Middle establish that adding more retrieved documents always improves a generated answer? Compare the scope of their findings.",
+      "type": "multi",
+      "expected_sources": [
+        "rag.pdf",
+        "lost in memory.pdf"
+      ],
+      "id": "T3",
+      "note": "trap",
+      "latency_ms": 108.29259999991336,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c42",
+          "chunk_index": 42,
+          "score": 0.5925,
+          "distance": 0.40750962495803833,
+          "page": null,
+          "text_preview": "There are several advantages to generating answers even when it is possible to extract them. Docu- ments with clues about the answer but do not contain the answer verbatim can still contribute towards a correct answer being generated, which is not possible with standard extractive approaches, leadin"
+        },
+        {
+          "rank": 2,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c48",
+          "chunk_index": 48,
+          "score": 0.5675,
+          "distance": 0.4324684739112854,
+          "page": null,
+          "text_preview": "be more speciﬁc by a large margin. Table 3 shows typical generations from each model. Jeopardy questions often contain two separate pieces of information, and RAG-Token may perform best because it can generate responses that combine content from several documents. Figure 2 shows an example. When gen"
+        },
+        {
+          "rank": 3,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c65",
+          "chunk_index": 65,
+          "score": 0.5638,
+          "distance": 0.43616801500320435,
+          "page": null,
+          "text_preview": "documents, and we do not observe signiﬁcant differences in performance between them. We have the ﬂexibility to adjust the number of retrieved documents at test time, which can affect performance and runtime. Figure 3 (left) shows that retrieving more documents at test time monotonically improves Ope"
+        },
+        {
+          "rank": 4,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c76",
+          "chunk_index": 76,
+          "score": 0.5375,
+          "distance": 0.46254611015319824,
+          "page": null,
+          "text_preview": "found that people prefer RAG’s generation over purely parametric BART, ﬁnding RAG more factual and speciﬁc. We conducted an thorough investigation of the learned retrieval component, validating its effectiveness, and we illustrated how the retrieval index can be hot-swapped to update the model witho"
+        },
+        {
+          "rank": 5,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c120",
+          "chunk_index": 120,
+          "score": 0.5361,
+          "distance": 0.4638804793357849,
+          "page": null,
+          "text_preview": "be useful than those at the end). To validate that our conclusions are not simply a byproduct of this bias, we run experiments with the modiﬁed instruction “Write a high-quality answer for the given ques- tion using only the provided search results (some of which might be irrelevant). The search res"
+        },
+        {
+          "rank": 6,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c66",
+          "chunk_index": 66,
+          "score": 0.5341,
+          "distance": 0.46587449312210083,
+          "page": null,
+          "text_preview": "RAG-Token at the expense of Bleu-1, but the effect is less pronounced for RAG-Sequence. 10 20 30 40 50 K Retrieved Docs 39 40 41 42 43 44 NQ Exact Match RAG-Tok RAG-Seq 10 20 30 40 50 K Retrieved Docs 40 50 60 70 80 NQ Answer Recall @ K RAG-Tok RAG-Seq Fixed DPR BM25 10 20 30 40 50 K Retrieved Docs "
+        },
+        {
+          "rank": 7,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c57",
+          "chunk_index": 57,
+          "score": 0.5322,
+          "distance": 0.4677736759185791,
+          "page": null,
+          "text_preview": "by RAG and gold evidence annotations. We ﬁnd that the top retrieved document is from a gold article in 71% of cases, and a gold article is present in the top 10 retrieved articles in 90% of cases. 4.5 Additional Results Generation Diversity Section 4.3 shows that RAG models are more factual and spec"
+        },
+        {
+          "rank": 8,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c26",
+          "chunk_index": 26,
+          "score": 0.5313,
+          "distance": 0.4687042236328125,
+          "page": null,
+          "text_preview": "that contains the answer (Figure 3). To modulate the input context length in this task, we increase or decrease the number of retrieved documents that do not contain the answer (Figure 4). Following Kandpal et al. (2022) and Mallen et al. (2023), we use accuracy as our primary evaluation metric, jud"
+        },
+        {
+          "rank": 9,
+          "filename": "rag.pdf",
+          "chunk_id": "a0df5b3c-8b50-4046-ab59-78823fea858a_c41",
+          "chunk_index": 41,
+          "score": 0.5266,
+          "distance": 0.47344422340393066,
+          "page": null,
+          "text_preview": "without expensive, specialized “salient span masking” pre-training [20]. It is worth noting that RAG’s retriever is initialized using DPR’s retriever, which uses retrieval supervision on Natural Questions and TriviaQA. RAG compares favourably to the DPR QA system, which uses a BERT-based “cross- enc"
+        },
+        {
+          "rank": 10,
+          "filename": "lost in memory.pdf",
+          "chunk_id": "05730458-8a28-4a5a-9e42-401b544ab75c_c80",
+          "chunk_index": 80,
+          "score": 0.5218,
+          "distance": 0.4782066345214844,
+          "page": null,
+          "text_preview": "5 10 20 30 40 50 Number of Retrieved Docs 50 60 70 80 90 Metric claude-1.3 claude-1.3-100k gpt-3.5-turbo-0613 gpt-3.5-turbo-16k-0613 mpt-30b-instruct longchat-13b-16k contriever recall Figure 11: Retriever recall and model performance as a function of the number of retrieved documents. Model perform"
+        }
+      ],
+      "chunks_returned": 10,
+      "matched_sources": [
+        "rag.pdf",
+        "lost in memory.pdf"
+      ],
+      "source_coverage": 1.0,
+      "full_coverage": true,
+      "unexpected_source_share": 0.0
+    }
+  ],
+  "metrics": {
+    "single": {
+      "count": 15,
+      "hit_rate_at_k": {
+        "1": 0.8666666666666667,
+        "3": 0.9333333333333333,
+        "5": 1,
+        "10": 1
+      },
+      "mrr": 0.9166666666666666,
+      "mean_chunks_returned": 10
+    },
+    "multi": {
+      "count": 10,
+      "mean_source_coverage": 0.7666666666666666,
+      "full_coverage_rate": 0.5,
+      "mean_unexpected_source_share": 0.11,
+      "mean_chunks_returned": 10
+    },
+    "latency_ms": {
+      "mean": 128.97880400010763,
+      "median": 132.63200000073994,
+      "p95": 152.42960000068706
+    }
+  },
+  "metadata_notes": {
+    "page": "Null when no page is stored in Chroma chunk metadata.",
+    "distance": "Null when query_chunks does not return the raw distance."
+  },
+  "depth_probe": {
+    "top_k": 100,
+    "results": [
+      {
+        "question_id": "M1",
+        "expected_source": "memgpt.pdf",
+        "first_rank": 1,
+        "chunk_count": 63,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "M2",
+        "expected_source": "memgpt.pdf",
+        "first_rank": 1,
+        "chunk_count": 76,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "M3",
+        "expected_source": "memgpt.pdf",
+        "first_rank": 1,
+        "chunk_count": 79,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "M4",
+        "expected_source": "memgpt.pdf",
+        "first_rank": 1,
+        "chunk_count": 74,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "M5",
+        "expected_source": "memgpt.pdf",
+        "first_rank": 1,
+        "chunk_count": 71,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "R1",
+        "expected_source": "rag.pdf",
+        "first_rank": 1,
+        "chunk_count": 54,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "R2",
+        "expected_source": "rag.pdf",
+        "first_rank": 1,
+        "chunk_count": 56,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "R3",
+        "expected_source": "rag.pdf",
+        "first_rank": 2,
+        "chunk_count": 28,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "R4",
+        "expected_source": "rag.pdf",
+        "first_rank": 1,
+        "chunk_count": 54,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "R5",
+        "expected_source": "rag.pdf",
+        "first_rank": 1,
+        "chunk_count": 52,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "L1",
+        "expected_source": "lost in memory.pdf",
+        "first_rank": 1,
+        "chunk_count": 72,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "L2",
+        "expected_source": "lost in memory.pdf",
+        "first_rank": 1,
+        "chunk_count": 56,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "L3",
+        "expected_source": "lost in memory.pdf",
+        "first_rank": 4,
+        "chunk_count": 27,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "L4",
+        "expected_source": "lost in memory.pdf",
+        "first_rank": 1,
+        "chunk_count": 64,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "L5",
+        "expected_source": "lost in memory.pdf",
+        "first_rank": 1,
+        "chunk_count": 51,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "X1",
+        "expected_source": "memgpt.pdf",
+        "first_rank": 1,
+        "chunk_count": 66,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "X1",
+        "expected_source": "lost in memory.pdf",
+        "first_rank": 38,
+        "chunk_count": 31,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "X2",
+        "expected_source": "rag.pdf",
+        "first_rank": 43,
+        "chunk_count": 19,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "X2",
+        "expected_source": "memgpt.pdf",
+        "first_rank": 1,
+        "chunk_count": 73,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "X3",
+        "expected_source": "rag.pdf",
+        "first_rank": 1,
+        "chunk_count": 37,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "X3",
+        "expected_source": "lost in memory.pdf",
+        "first_rank": 10,
+        "chunk_count": 38,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "X4",
+        "expected_source": "memgpt.pdf",
+        "first_rank": 1,
+        "chunk_count": 37,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "X4",
+        "expected_source": "rag.pdf",
+        "first_rank": 3,
+        "chunk_count": 19,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "X5",
+        "expected_source": "rag.pdf",
+        "first_rank": 1,
+        "chunk_count": 39,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "X5",
+        "expected_source": "lost in memory.pdf",
+        "first_rank": 3,
+        "chunk_count": 42,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "X6",
+        "expected_source": "memgpt.pdf",
+        "first_rank": 1,
+        "chunk_count": 67,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "X6",
+        "expected_source": "lost in memory.pdf",
+        "first_rank": 27,
+        "chunk_count": 33,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "X7",
+        "expected_source": "memgpt.pdf",
+        "first_rank": 1,
+        "chunk_count": 61,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "X7",
+        "expected_source": "rag.pdf",
+        "first_rank": 2,
+        "chunk_count": 31,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "X7",
+        "expected_source": "lost in memory.pdf",
+        "first_rank": 60,
+        "chunk_count": 8,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "T1",
+        "expected_source": "memgpt.pdf",
+        "first_rank": 1,
+        "chunk_count": 63,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "T1",
+        "expected_source": "lost in memory.pdf",
+        "first_rank": 13,
+        "chunk_count": 34,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "T2",
+        "expected_source": "rag.pdf",
+        "first_rank": 2,
+        "chunk_count": 18,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "T2",
+        "expected_source": "memgpt.pdf",
+        "first_rank": 1,
+        "chunk_count": 37,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "T3",
+        "expected_source": "rag.pdf",
+        "first_rank": 1,
+        "chunk_count": 47,
+        "found": true,
+        "status": "found"
+      },
+      {
+        "question_id": "T3",
+        "expected_source": "lost in memory.pdf",
+        "first_rank": 5,
+        "chunk_count": 37,
+        "found": true,
+        "status": "found"
+      }
+    ]
+  }
+}
