@@ -1,278 +1,146 @@
-# 🧠 Persistent Research Memory Agent
+# Research Memory Agent
 
-**An agentic research tool that builds long-term semantic memory across papers, articles, and notes — remembering what it's read and connecting ideas across sources over time.**
+Researchers can struggle to check which paper supports a claim in a synthesized answer.
 
-Built to explore persistent memory architecture, cross-document reasoning, and retrieval design for AI research tools that go beyond a single chat session.
+Upload papers, ask questions, and get cited answers across documents.
 
-![Python](https://img.shields.io/badge/Python-3.11-blue)
-![Streamlit](https://img.shields.io/badge/Streamlit-1.35+-red)
-![ChromaDB](https://img.shields.io/badge/ChromaDB-persistent-orange)
-![Status](https://img.shields.io/badge/status-active-brightgreen)
-![License](https://img.shields.io/badge/license-MIT-green)
+The prompts ask for a citation after each evidence-based claim. Match the citation number to an expandable source to see its text, filename, and PDF page when available.
 
+This repository contains the Streamlit app, retrieval and citation evaluators, and tests for ingestion, retrieval routing, and citation handling.
 
----
+On a 25-question, three-paper evaluation, oracle-selected document retrieval achieved 100% multi-source citation coverage (10/10), compared with 50% (5/10) for global retrieval. This is an oracle-assisted result, not autonomous retrieval performance.
 
-## Table of Contents
+## How it works
 
-- [What it does](#what-it-does)
-- [Key features](#-key-features)
-- [Demo](#demo)
-- [Architecture](#architecture)
-- [Why this project](#why-this-project)
-- [Tech stack](#tech-stack)
-- [Getting started](#getting-started)
-- [Example queries](#-example-queries)
-- [Recommended demo papers](#-recommended-demo-papers)
-- [Engineering decisions & known limitations](#engineering-decisions--known-limitations)
-- [Project structure](#project-structure)
-- [Roadmap](#roadmap)
-- [License](#license)
-
----
-
-## What it does
-
-Upload research papers, articles, or notes, and the agent doesn't just answer questions about the current batch — it **remembers everything across sessions** and reasons across all of it:
-
-1. **Ingest** — parse and chunk uploaded PDFs, embed them, and store them persistently
-2. **Retrieve** — pull the most relevant chunks across *every* document ever uploaded, not just the current session
-3. **Reason** — synthesize an answer grounded in that retrieved context via Groq/LLaMA
-4. **Connect** — surface recurring concepts and relationships across papers via a knowledge graph
-5. **Contradict** — flag where two sources actually disagree, not just where they differ in topic
-6. **Track** — log every ingestion and query on a timeline, so the memory's growth is inspectable, not a black box
-
-Unlike a single-session PDF chatbot, this is meant to behave like a research assistant that gets more useful the longer you use it.
-
----
-
-## ✨ Key Features
-
-- 🧠 **Persistent semantic memory** — a vector store (ChromaDB) that survives across sessions, not scoped to one conversation
-- 🔗 **Cross-document reasoning** — retrieval spans everything ingested, so answers can draw on papers uploaded days apart
-- ⚠️ **Graded contradiction detection** — a dedicated reasoning mode that classifies relationships between sources as Agreement, Different Approach, Tension, or Contradiction, rather than a binary yes/no flag
-- 🕸️ **Interactive knowledge graph** — NetworkX + PyVis visualization of concepts and how they connect across documents
-- 🕒 **Timeline-based memory tracking** — every upload and query is logged, so what the agent "knows" and when it learned it is transparent
-- ⚡ **Lightweight embedding pipeline** — ONNX Runtime instead of PyTorch, deliberately chosen to keep the memory footprint small enough for free-tier hosting
-- 🎯 **Three research modes** — Answer Questions, Connect Ideas, Contradiction Analysis
-
----
-
-## Demo
-
-🔗 **[Try it live](https://research-memory-agent.streamlit.app/)**
-
-
-### 🧠 Application Overview
-
-<p align="center">
-  <img src="assets/screenshots/1.png" width="100%" alt="Research Memory Agent application overview">
-</p>
-
-Upload research papers, articles, or notes and ingest them into persistent semantic memory for cross-document retrieval and reasoning.
-
----
-
-### 🔍 Query Memory & Memory Synthesis
-
-<table>
-<tr>
-<td align="center" width="50%">
-
-**Query Across Research Memory**
-
-<img src="assets/screenshots/3.png" width="100%" alt="Query research memory">
-
-</td>
-<td align="center" width="50%">
-
-**Cross-Document Memory Synthesis**
-
-<img src="assets/screenshots/4.png" width="100%" alt="Cross-document memory synthesis">
-
-</td>
-</tr>
-</table>
-
-Ask questions across all stored research and generate synthesized answers grounded in retrieved chunks from multiple documents.
-
----
-
-### 🕸️ Knowledge Graph
-
-<p align="center">
-  <img src="assets/screenshots/5.png" width="90%" alt="Research knowledge graph">
-</p>
-
-Extracted concepts are connected across documents to reveal relationships and recurring ideas in the research memory.
-
----
-
-### 🕒 Memory Timeline
-
-<p align="center">
-  <img src="assets/screenshots/7.png" width="90%" alt="Research memory timeline">
-</p>
-
-Uploads, queries, connections, and contradiction analyses are recorded chronologically, making the growth of the agent's memory inspectable.
-
----
-
-## Architecture
-
-```
-Upload (PDF)
-      │
-      ▼
-Text extraction (PyMuPDF)
-      │
-      ▼
-Chunking (LangChain text splitters)
-      │
-      ▼
-Embedding (ONNX MiniLM-L6-v2, via ChromaDB)
-      │
-      ▼
-Persistent vector store (ChromaDB)  ──────►  Registry + Timeline (JSON)
-      │
-      ▼
-Query → retrieval across ALL stored documents → Groq/(gpt-oss-120b) reasoning
-      │
-      ▼
-Answer + Knowledge Graph (spaCy concept extraction → NetworkX/PyVis) + Contradiction flags
+```text
+PDF upload → page-aware text extraction → chunks within each page
+           → ONNX embeddings → local ChromaDB
+Question   → global or filename-filtered retrieval → numbered passages
+           → Groq answer → citation validation → expandable sources
 ```
 
-Every uploaded document is parsed, split into overlapping chunks, embedded, and stored persistently — retrieval at query time isn't scoped to "this session," it pulls from everything the agent has ever ingested. A lightweight spaCy NLP pass extracts key entities and noun phrases per chunk to power the knowledge graph and cross-document concept-overlap detection.
+Answer searches the whole collection. Connect and Contradict search the chosen filenames with per-document quotas when enough files are selected. Otherwise they warn and fall back to global search. TXT and Markdown use the text splitter without page attribution. The citation validator checks whether a reference such as `[n]` points to a retrieved chunk. [Retrieval router](utils/retrieval_router.py) · [Query engine](utils/query_engine.py)
 
----
+## Evaluation
 
-## Why this project
+One person wrote and labeled **25 questions over three papers**: **15 single-source, seven multi-source, and three trap questions**. The traps also require multiple sources. The tables report results on this benchmark. General RAG accuracy is **not recorded**. [Question counts](eval/results/20261206T082253.252227Z_citation-validity.json) · [Corpus count](eval/results/20261206T054304.862514Z_baseline-v2-pages.json)
 
-This isn't a PDF-chat wrapper around a single prompt — it's an exercise in the parts of "memory" that are easy to fake and hard to actually build:
+### Filename and page retrieval
 
-- **Persistence as an architectural constraint, not a buzzword.** The vector store, registry, and timeline are all designed around a configurable `DATA_DIR`, so the same code runs against local disk in development and a mounted persistent volume in production — the persistence claim is backed by a real config path, not just marketing copy.
-- **Memory footprint as a design decision.** The embedding pipeline deliberately uses ChromaDB's built-in ONNX Runtime embedding function instead of `sentence-transformers`/PyTorch — cutting hundreds of MB of RAM usage so the app can actually run on memory-constrained free-tier hosting, not just in a well-resourced dev environment.
-- **Reasoning beyond retrieval.** Contradiction detection and concept-connection are explicit modes, not just "chat with your PDF" — the goal is synthesis across sources, not lookup within one.
-- **Honest tradeoffs.** Free-tier hosting means storage is ephemeral unless a persistent disk or hosted vector store is attached — this is documented below rather than glossed over.
+Both scoring runs on the page-aware store saved identical retrieved rows. Filename Hit@k checks for the expected file within the cutoff. Page Hit@k also requires an expected page on that file. MRR averages the inverse rank of the first match, with misses contributing zero.
 
----
+| Metric | [Original labels](eval/results/20261206T054304.862514Z_baseline-v2-pages.json) | [Reviewed labels](eval/results/20261206T063644.550477Z_pages-reviewed-labels.json) |
+|---|---:|---:|
+| Filename Hit@1 / @3 / @5 / @10 | 86.7% / 93.3% / 100% / 100% | 86.7% / 93.3% / 100% / 100% |
+| Filename MRR | 0.9167 | 0.9167 |
+| Page Hit@1 / @3 / @5 / @10 | 40.0% / 80.0% / 86.7% / 86.7% | 60.0% / 86.7% / 93.3% / 93.3% |
+| Page MRR | 0.5944 | 0.7389 |
 
-## Tech stack
+The author inspected retrieval results and expanded labels only for misses. The higher page scores reflect those label changes. Retrieval rankings stayed the same. [Annotation review](docs/engineering-journal/04-page-level-evaluation.md)
 
-| Layer | Choice | Why |
-|---|---|---|
-| UI | [Streamlit](https://streamlit.io/) | Fast iteration on a research-tool interface |
-| Vector store | [ChromaDB](https://www.trychroma.com/) (persistent client) | Simple, file-backed persistent vector storage |
-| Embeddings | ONNX MiniLM-L6-v2 (via ChromaDB) | Same model quality as `sentence-transformers`, without the PyTorch memory overhead |
-| LLM inference | [Groq](https://groq.com/) (openai/gpt-oss-120b) | Fast, free-tier inference for reasoning over retrieved context |
-| PDF parsing | [PyMuPDF](https://pymupdf.readthedocs.io/) | Reliable text extraction |
-| Chunking | LangChain text splitters | Recursive character-based chunking with overlap |
-| NLP / concept extraction | [spaCy](https://spacy.io/) (`en_core_web_sm`) | Entity and noun-phrase extraction for the knowledge graph |
-| Knowledge graph | NetworkX + PyVis | Interactive graph rendering |
+### Multi-source retrieval coverage
 
----
+Mean coverage averages the fraction of expected filenames retrieved per question. Full coverage requires every expected filename. **Oracle-selected** means the evaluator supplies the correct documents, simulating a user choosing them.
 
-## Getting started
+| Strategy | Mean coverage | Full coverage | Report |
+|---|---:|---:|---|
+| Global top 10 | 76.7% | 50.0% | [Baseline](eval/results/20261205T163547.629058Z_baseline.json) |
+| Grouped, pool 100, up to 4 documents and 3 chunks per document | 100% | 100% | [Grouped](eval/results/20261205T163621.639364Z_grouped.json) |
+| Grouped, pool 100, up to 2 documents and 4 chunks per document | 91.7% | 80.0% | [Grouped with tighter cap](eval/results/20261205T170634.345757Z_grouped_2docs.json) |
+| Oracle-selected documents, up to 4 chunks per file | 100% | 100% | [Selected retrieval](eval/results/20261205T172048.157837Z_selected-verified.json) |
 
-```bash
+The global top-100 probe found **all 36 expected question–source pairs**. For the five questions with a top-10 source miss, the missing sources first appeared at ranks **38 (X1), 43 (X2), 27 (X6), 60 (X7), and 13 (T1)**. With all expected sources in the pool and room for every indexed paper, full grouped coverage on this corpus follows from the selection rule. [Depth probe](eval/results/20261205T164312.903076Z_depth.json) · [Grouped analysis](docs/engineering-journal/02-retrieval-diagnostics-and-grouped-retrieval.md)
+
+### Citation validity
+
+Both runs used the Answer prompt. Oracle selection filtered retrieval for multi-source questions and traps. Single-source questions used global retrieval in both runs.
+
+| Metric | [Global](eval/results/20261206T082253.252227Z_citation-validity.json) | [Oracle-selected](eval/results/20261206T083058.869684Z_citation-validity.json) |
+|---|---:|---:|
+| Answered / attempted | 25/25 | 25/25 |
+| All citation numbers valid | 100% | 100% |
+| Answers without citations | 0% | 0% |
+| Cited at least one expected source | 100% | 100% |
+| Cited an expected source and page | 14/15 (93.3%) | 14/15 (93.3%) |
+| Cited every expected source on multi-source questions, including traps | 5/10 (50%) | 10/10 (100%) |
+
+## Findings
+
+- **One paper dominated comparison results.** MemGPT occupied all 10 slots on X1, X2, X6, and T1. MemGPT chunk indexes 26 and 75 each recurred in all five comparison misses. These are examples of recurring or *hub* chunks in this dataset. [Baseline diagnostic](eval/results/20261205T155208.900225Z_baseline-diagnostic.json)
+- **Page and cross-paper ranking misses.** R4 expected RAG page 4, which was absent from the top 10. The first four results came from pages 8, 7, 8, and 6. For L3, MemGPT occupied ranks 1–3 before the first expected Lost in the Middle chunk at rank 4. For R3, a MemGPT chunk ranked first and the first expected RAG chunk ranked second. [Reviewed page report](eval/results/20261206T063644.550477Z_pages-reviewed-labels.json)
+- **Grouped selection can exclude a relevant paper.** On Q18 (X3), the two-document cap admitted RAG and MemGPT. In the global baseline, MemGPT first appeared at rank 4 and Lost in the Middle at rank 10. The depth probe found 38 chunks from Lost in the Middle, but the grouped rule admits documents by first appearance. [Two-document run](eval/results/20261205T170634.345757Z_grouped_2docs.json) · [Global baseline](eval/results/20261205T163547.629058Z_baseline.json) · [Depth probe](eval/results/20261205T164312.903076Z_depth.json)
+
+## Limitations
+
+- The benchmark has 25 questions, three papers, and one annotator. Page labels were revised after the author inspected misses. Oracle selection measures citation coverage with the correct documents supplied.
+- Valid citation numbers can accompany claims stronger than the cited text. In the author's manual checks, a citation about reader performance saturating before retriever recall was used to claim diminishing returns from adding distractors. Another answer shortened a phrase to “analogous to RAM” inside quotation marks. The validator does not check claim support or validate quoted wording. [Manual observations](docs/engineering-journal/06-document-selection-for-comparison-modes.md)
+- Per-document quotas can admit low-relevance passages, including figure labels and references. The concept panel uses exact matching after normalization and can miss related concepts phrased differently. [Concept matching](utils/reasoning.py) · [Manual observations](docs/engineering-journal/06-document-selection-for-comparison-modes.md)
+- Latency comes from noisy local runs. Production latency is **not recorded**. Streamlit Community Cloud does not guarantee persistence of local files, including uploads and Chroma data. [Streamlit storage documentation](https://docs.streamlit.io/develop/concepts/connections/connecting-to-data)
+
+## Run it
+
+From PowerShell, clone the repository and install the application and test dependencies.
+
+```powershell
 git clone https://github.com/aayushi-sing/research_memory_agent.git
 cd research_memory_agent
 python -m venv venv
-venv\Scripts\activate        # Windows
-# source venv/bin/activate   # macOS/Linux
-
-pip install -r requirements.txt
-python -m spacy download en_core_web_sm
+.\venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt -r requirements-dev.txt
 ```
 
-Create a `.env` file in the project root:
-```
-GROQ_API_KEY=your_groq_api_key_here
-```
+On macOS or Linux, activate with `source venv/bin/activate`. [`requirements.txt`](requirements.txt) installs the spaCy `en_core_web_sm` wheel used by the concept panel. If the model is missing, run `python -m spacy download en_core_web_sm`.
 
-Run the app:
-```bash
+For the app, set `GROQ_API_KEY` in the environment or in a local `.env` file. Streamlit secrets override it when present. `DATA_DIR` defaults to the current directory. Set it to a writable directory to place uploads, Chroma data, the registry, and timeline there.
+
+```powershell
 streamlit run app.py
+python -m pytest
 ```
 
----
+### Reindex and evaluate
 
-## 💡 Example Queries
+Place the benchmark PDFs under `test-store-baseline/uploads` using the filenames listed in [the questions file](eval/questions.json). Supply a different source folder if the PDFs are stored elsewhere. Reindexing refuses an output directory that already contains `chroma_db`. Both retrieval commands below use the newly indexed store and require no Groq key.
 
-**Answer**
-- What is the main contribution of these papers?
-- What are the key limitations discussed across the papers?
-
-**Connect Ideas**
-- What recurring themes appear across all uploaded papers?
-- How are retrieval systems connected to long-term memory architectures?
-
-**Contradict**
-- Which papers disagree about handling long-term memory?
-- What contradictions exist between retrieval-based memory and long-context approaches?
-
----
-
-## 🚀 Recommended Demo Papers
-
-Upload a few of these together to see cross-document reasoning in action:
-
-- *MemGPT*
-- *Retrieval-Augmented Generation (RAG)*
-- *Lost in the Middle*
-
----
-
-## Engineering decisions & known limitations
-
-Documented deliberately rather than hidden:
-
-- **Storage persistence depends on the hosting environment.** The app reads a configurable `DATA_DIR` (in `utils/memory_store.py` and `utils/timeline.py`), defaulting to local disk for development. On most free-tier hosts (Streamlit Community Cloud, Render free tier), storage resets on restart/inactivity unless a persistent volume or hosted vector store is attached — this is an intentional tradeoff for a zero-cost demo deployment, with the config already in place to point at real persistent storage if deployed on infrastructure that supports it.
-- **Memory-constrained embedding choice.** Early iterations used `sentence-transformers`, which pulls in PyTorch and pushed memory usage well past free-tier limits (512MB on Render), causing OOM crashes under real use. Switching to ChromaDB's ONNX-based embedding function removed that dependency entirely with no change to embedding quality, since it's the same underlying model.
-- **Single-process, not distributed.** ChromaDB runs embedded in-process via `PersistentClient`, which is simple and dependency-free but not designed for concurrent multi-instance deployments — fine for a single-user research tool, a real constraint if this needed to scale to many simultaneous users.
-- **spaCy's `en_core_web_sm` is small by design.** It trades some entity-recognition accuracy for a much smaller footprint than larger spaCy models — a deliberate choice given the memory constraints above.
-- **Person-name filtering is heuristic, not perfect.** Concept extraction explicitly excludes `PERSON` entities so author names don't appear in the knowledge graph. Because `en_core_web_sm` occasionally mislabels surnames as `ORG` (especially near citations like "Vaswani et al."), a small number of names can still slip through despite the filter. This is a known accuracy tradeoff of using a small spaCy model rather than a bug in the filtering logic itself.
-- **"Key Concepts Detected" reflects only the current query's retrieved chunks, not the full memory.** Shared-concept matching runs on the ~10 chunks retrieved for a given query, so it can report no cross-document concepts even when the LLM's synthesized answer draws a real connection across sources elsewhere in memory. The two signals are complementary, not contradictory — the panel is a narrower, more literal check than the LLM's reasoning.
-- **Contradiction/Connect retrieval is relevance-ranked, not per-document guaranteed.** Retrieval selects the top-k most relevant chunks across all memory, which means a query touching three uploaded documents can end up analyzing only two of them if the third's chunks don't rank highly enough. This is most noticeable in Contradict/Connect mode, where the intent is usually to compare *all* uploaded sources.
-
----
-
-## Project structure
-
-```
-research_memory_agent/
-├── app.py                   # Streamlit UI and orchestration
-├── requirements.txt
-├── Dockerfile                # Container build (for Docker-based hosts)
-├── utils/
-│   ├── pdf_loader.py         # PDF text extraction (PyMuPDF)
-│   ├── chunker.py            # Text chunking with metadata
-│   ├── embeddings.py         # ONNX embedding function
-│   ├── memory_store.py       # ChromaDB persistent client + registry
-│   ├── query_engine.py       # Retrieval + Groq/LLaMA reasoning
-│   ├── reasoning.py          # spaCy-based concept/entity extraction
-│   ├── graph_builder.py      # NetworkX/PyVis knowledge graph rendering
-│   └── timeline.py           # Ingestion/query event log
-└── assets/                   # Screenshots / demo GIF for this README
+```powershell
+& .\venv\Scripts\python.exe .\scripts\reindex.py .\test-store-baseline\uploads --data-dir ./test-store-v2
+& .\venv\Scripts\python.exe -X utf8 .\eval\run_eval.py --data-dir ./test-store-v2 --questions .\eval\questions_v1.json --strategy global --label baseline-v2-pages
+& .\venv\Scripts\python.exe -X utf8 .\eval\run_eval.py --data-dir ./test-store-v2 --questions .\eval\questions.json --strategy global --label pages-reviewed-labels
 ```
 
----
+Export `GROQ_API_KEY` into the shell for the citation evaluator. The CLI does not load `.env`. These commands use the settings recorded in the saved citation reports and send retrieved passages to Groq.
 
-## Roadmap
+```powershell
+& .\venv\Scripts\python.exe -X utf8 .\eval\citation_eval.py --data-dir ./test-store-v2 --questions .\eval\questions.json --strategy global --sleep 3
+& .\venv\Scripts\python.exe -X utf8 .\eval\citation_eval.py --data-dir ./test-store-v2 --questions .\eval\questions.json --strategy selected --sleep 3
+```
 
-- [ ] Swap local ChromaDB for a hosted vector store (e.g. Chroma Cloud) for true cross-deploy persistence on any host
-- [ ] Move registry/timeline metadata to a hosted database instead of local JSON
-- [ ] Category- or source-aware contradiction scoring (confidence levels, not just flags)
-- [ ] Batch upload optimizations for larger document sets
-- [ ] Add automated eval harness for retrieval quality and contradiction-detection accuracy
-- [ ] Guarantee minimum per-document representation in retrieval for Connect/Contradict modes, so multi-document queries can't silently drop a source
-- [ ] Improve cross-document concept matching beyond exact normalized-string matching (fuzzy/semantic similarity), so "Key Concepts Detected" better reflects the connections the LLM already finds
+Both evaluators write JSON under `eval/results/`. The [retrieval diagnostics journal](docs/engineering-journal/02-retrieval-diagnostics-and-grouped-retrieval.md) records the grouped and depth-probe commands.
 
----
+## Project layout
 
-## License
+| Path | Role |
+|---|---|
+| [`app.py`](app.py) | Streamlit upload, query, and source display |
+| [`utils/`](utils/) | Extraction, chunking, embeddings, storage, retrieval routing, and generation |
+| [`scripts/reindex.py`](scripts/reindex.py) | Build a fresh page-aware store |
+| [`eval/`](eval/) | Question sets, evaluators, and saved reports |
+| [`tests/`](tests/) | Unit tests |
+| [`docs/engineering-journal/`](docs/engineering-journal/) | Design history, measurements, and manual observations |
 
-This project is licensed under the [MIT License](LICENSE).
+## Source reports
 
----
+| Report in `eval/results/` | Figures sourced from it |
+|---|---|
+| [`20261206T054304.862514Z_baseline-v2-pages.json`](eval/results/20261206T054304.862514Z_baseline-v2-pages.json) | Corpus count and original-label filename and page scores |
+| [`20261206T063644.550477Z_pages-reviewed-labels.json`](eval/results/20261206T063644.550477Z_pages-reviewed-labels.json) | Reviewed-label scores and the R4, L3, and R3 ranks and pages |
+| [`20261205T163547.629058Z_baseline.json`](eval/results/20261205T163547.629058Z_baseline.json) | Global retrieval depth and coverage, and X3's first MemGPT and Lost in the Middle ranks |
+| [`20261205T163621.639364Z_grouped.json`](eval/results/20261205T163621.639364Z_grouped.json) | Grouped pool, caps, and coverage |
+| [`20261205T170634.345757Z_grouped_2docs.json`](eval/results/20261205T170634.345757Z_grouped_2docs.json) | Tighter grouped caps, coverage, and X3 selection |
+| [`20261205T164312.903076Z_depth.json`](eval/results/20261205T164312.903076Z_depth.json) | Probe depth, expected pairs found, missing-source ranks, and X3's Lost in the Middle chunk count |
+| [`20261205T172048.157837Z_selected-verified.json`](eval/results/20261205T172048.157837Z_selected-verified.json) | Oracle-selected retrieval quota and coverage |
+| [`20261205T155208.900225Z_baseline-diagnostic.json`](eval/results/20261205T155208.900225Z_baseline-diagnostic.json) | MemGPT result counts, recurring chunk indexes, and number of misses |
+| [`20261206T082253.252227Z_citation-validity.json`](eval/results/20261206T082253.252227Z_citation-validity.json) | Dataset split, global citation metrics, and pacing |
+| [`20261206T083058.869684Z_citation-validity.json`](eval/results/20261206T083058.869684Z_citation-validity.json) | Oracle-selected citation metrics and pacing |
 
+[MIT License](LICENSE)
