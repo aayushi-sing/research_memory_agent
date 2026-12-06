@@ -9,7 +9,7 @@ import chromadb
 import json
 import warnings
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import List, Dict, Optional
 
 from utils.embeddings import get_embedding_function
@@ -22,6 +22,11 @@ REGISTRY_FILE = f"{DATA_DIR}/registry.json"
 COLLECTION    = "research_memory"
 # Chroma metadata values cannot be None. Older records may omit page entirely.
 NO_PAGE = -1
+
+
+def _utc_timestamp() -> str:
+    # Keep the existing naive UTC ISO format used by registry and timeline readers.
+    return datetime.now(timezone.utc).replace(tzinfo=None).isoformat()
 
 # ── Singletons ──────────────────────────────────────────────────────
 
@@ -75,7 +80,7 @@ def add_document(doc_id: str, chunks: List[Dict]) -> int:
             "filename":    c["filename"],
             "chunk_index": c["chunk_index"],
             "page":        c.get("page") if c.get("page") is not None else NO_PAGE,
-            "uploaded_at": datetime.utcnow().isoformat(),
+            "uploaded_at": _utc_timestamp(),
         }
         for c in chunks
     ]
@@ -93,7 +98,7 @@ def register_document(doc_id: str, filename: str, chunks: int, preview: str):
         "doc_id":      doc_id,
         "filename":    filename,
         "chunks":      chunks,
-        "uploaded_at": datetime.utcnow().isoformat(),
+        "uploaded_at": _utc_timestamp(),
         "preview":     preview[:400],
     })
     _save_registry(reg)

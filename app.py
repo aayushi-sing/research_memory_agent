@@ -21,7 +21,7 @@ from utils.memory_store  import (
     add_document, register_document, delete_document,
     query_chunks, load_registry, total_chunks,
 )
-from utils.query_engine  import run_query
+from utils.query_engine  import run_query, source_label
 from utils.reasoning     import extract_concepts_from_chunks, find_shared_concepts
 from utils.graph_builder import build_graph, render_graph_html, graph_stats
 from utils.timeline      import build_timeline_from_registry, render_timeline_html, log_event
@@ -350,14 +350,28 @@ with tab_query:
             st.error("No relevant memory found. Try uploading more documents.")
             st.stop()
 
-        answer = run_query(query, chunks, mode)
+        result = run_query(query, chunks, mode)
+        if result.error:
+            st.error(result.error)
+            st.stop()
         log_event(mode, f"{icon} {query[:60]}", f"{len(chunks)} chunks retrieved")
 
         st.markdown("---")
 
         # ── Answer ────────────────────────────────────────────────────
         st.markdown(f"### {icon} Memory Synthesis")
-        st.markdown(f"<div class='mem-card'>{answer}</div>", unsafe_allow_html=True)
+        st.markdown(f"<div class='mem-card'>{result.answer}</div>", unsafe_allow_html=True)
+
+        if result.citations.invalid:
+            numbers = ", ".join(str(number) for number in sorted(result.citations.invalid))
+            st.warning(f"Citation numbers outside the source list: {numbers}.")
+        elif result.citations.no_citations:
+            st.warning("The answer contains no numbered citations.")
+
+        st.markdown("### Sources")
+        for source in result.sources:
+            with st.expander(source_label(source)):
+                st.text(source["text"])
 
         # Source badges
         source_chips = " ".join(
