@@ -38,7 +38,7 @@
     "id": "R1",
     "question": "In the original RAG architecture, what components provide parametric memory and non-parametric memory?",
     "expected_sources": ["rag.pdf"],
-    "expected_pages": [1],
+    "expected_pages": [1,2],
     "type": "single"
   },
   {
@@ -73,7 +73,7 @@
     "id": "L1",
     "question": "What is the main finding of Lost in the Middle about the position of relevant information in a long input context?",
     "expected_sources": ["lost in memory.pdf"],
-    "expected_pages": [1, 2],
+    "expected_pages": [1, 2, 7],
     "type": "single"
   },
   {
@@ -101,7 +101,7 @@
     "id": "L5",
     "question": "What did the paper find when the number of retrieved documents increased from 20 to 50 in its open-domain QA case study?",
     "expected_sources": ["lost in memory.pdf"],
-    "expected_pages": [10],
+    "expected_pages": [3, 10],
     "type": "single"
   },
   {

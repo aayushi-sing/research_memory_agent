@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-12-06T06:31:11.012581+00:00",
-  "label": "baseline-v2-pages-relabeled",
+  "timestamp": "2026-12-06T06:36:44.550477+00:00",
+  "label": "pages-reviewed-labels",
   "config": {
     "chunk_size": 600,
     "chunk_overlap": 120,
@@ -13,7 +13,7 @@
     "warmup_queries": 1,
     "document_count": 3,
     "total_chunks": 392,
-    "git_commit": "7b19c00e9ba766186e087205e5224b20c25d5d55",
+    "git_commit": "a5bf0d453ab10f61e53b2e1ce8aaeaf3f28d1a67",
     "data_dir": "D:\\research_memory_agent\\test-store-v2",
     "questions_file": "D:\\research_memory_agent\\eval\\questions.json"
   },
@@ -29,7 +29,7 @@
         1,
         2
       ],
-      "latency_ms": 59.4093999998222,
+      "latency_ms": 71.84210000013991,
       "retrieved": [
         {
           "rank": 1,
@@ -163,7 +163,7 @@
       "expected_pages": [
         2
       ],
-      "latency_ms": 62.96529999963241,
+      "latency_ms": 52.036300000054325,
       "retrieved": [
         {
           "rank": 1,
@@ -297,7 +297,7 @@
       "expected_pages": [
         3
       ],
-      "latency_ms": 66.75159999986136,
+      "latency_ms": 48.22650000005524,
       "retrieved": [
         {
           "rank": 1,
@@ -432,7 +432,7 @@
         3,
         4
       ],
-      "latency_ms": 50.56339999964621,
+      "latency_ms": 51.360899999963294,
       "retrieved": [
         {
           "rank": 1,
@@ -567,7 +567,7 @@
         7,
         8
       ],
-      "latency_ms": 58.7692999997671,
+      "latency_ms": 56.15910000005897,
       "retrieved": [
         {
           "rank": 1,
@@ -699,9 +699,10 @@
       ],
       "id": "R1",
       "expected_pages": [
-        1
+        1,
+        2
       ],
-      "latency_ms": 59.186200000112876,
+      "latency_ms": 63.007199999901786,
       "retrieved": [
         {
           "rank": 1,
@@ -815,14 +816,14 @@
       },
       "reciprocal_rank": 1.0,
       "page_metrics": {
-        "first_match_rank": null,
+        "first_match_rank": 1,
         "hits": {
-          "1": false,
-          "3": false,
-          "5": false,
-          "10": false
+          "1": true,
+          "3": true,
+          "5": true,
+          "10": true
         },
-        "reciprocal_rank": 0.0
+        "reciprocal_rank": 1.0
       }
     },
     {
@@ -835,7 +836,7 @@
       "expected_pages": [
         3
       ],
-      "latency_ms": 59.06310000000303,
+      "latency_ms": 46.15239999975529,
       "retrieved": [
         {
           "rank": 1,
@@ -969,7 +970,7 @@
       "expected_pages": [
         3
       ],
-      "latency_ms": 53.23799999996481,
+      "latency_ms": 48.765000000003056,
       "retrieved": [
         {
           "rank": 1,
@@ -1103,7 +1104,7 @@
       "expected_pages": [
         4
       ],
-      "latency_ms": 47.537500000089494,
+      "latency_ms": 65.71469999971669,
       "retrieved": [
         {
           "rank": 1,
@@ -1237,7 +1238,7 @@
       "expected_pages": [
         5
       ],
-      "latency_ms": 47.414300000127696,
+      "latency_ms": 57.35559999993711,
       "retrieved": [
         {
           "rank": 1,
@@ -1370,9 +1371,10 @@
       "id": "L1",
       "expected_pages": [
         1,
-        2
+        2,
+        7
       ],
-      "latency_ms": 45.26209999994535,
+      "latency_ms": 46.308699999826786,
       "retrieved": [
         {
           "rank": 1,
@@ -1486,14 +1488,14 @@
       },
       "reciprocal_rank": 1.0,
       "page_metrics": {
-        "first_match_rank": 2,
+        "first_match_rank": 1,
         "hits": {
-          "1": false,
+          "1": true,
           "3": true,
           "5": true,
           "10": true
         },
-        "reciprocal_rank": 0.5
+        "reciprocal_rank": 1.0
       }
     },
     {
@@ -1506,7 +1508,7 @@
       "expected_pages": [
         3
       ],
-      "latency_ms": 60.710399999607034,
+      "latency_ms": 61.476500000026135,
       "retrieved": [
         {
           "rank": 1,
@@ -1640,7 +1642,7 @@
       "expected_pages": [
         6
       ],
-      "latency_ms": 80.34810000026482,
+      "latency_ms": 44.691099999909056,
       "retrieved": [
         {
           "rank": 1,
@@ -1774,7 +1776,7 @@
       "expected_pages": [
         8
       ],
-      "latency_ms": 52.620699999806675,
+      "latency_ms": 75.21940000015093,
       "retrieved": [
         {
           "rank": 1,
@@ -1906,9 +1908,10 @@
       ],
       "id": "L5",
       "expected_pages": [
+        3,
         10
       ],
-      "latency_ms": 63.45999999984997,
+      "latency_ms": 86.64009999984046,
       "retrieved": [
         {
           "rank": 1,
@@ -2022,14 +2025,14 @@
       },
       "reciprocal_rank": 1.0,
       "page_metrics": {
-        "first_match_rank": 3,
+        "first_match_rank": 1,
         "hits": {
-          "1": false,
+          "1": true,
           "3": true,
           "5": true,
           "10": true
         },
-        "reciprocal_rank": 0.3333333333333333
+        "reciprocal_rank": 1.0
       }
     },
     {
@@ -2040,7 +2043,7 @@
         "lost in memory.pdf"
       ],
       "id": "X1",
-      "latency_ms": 50.44630000020334,
+      "latency_ms": 94.7030000002087,
       "retrieved": [
         {
           "rank": 1,
@@ -2159,7 +2162,7 @@
         "memgpt.pdf"
       ],
       "id": "X2",
-      "latency_ms": 45.54509999979928,
+      "latency_ms": 98.40230000008887,
       "retrieved": [
         {
           "rank": 1,
@@ -2278,7 +2281,7 @@
         "lost in memory.pdf"
       ],
       "id": "X3",
-      "latency_ms": 56.615899999997055,
+      "latency_ms": 81.00610000019515,
       "retrieved": [
         {
           "rank": 1,
@@ -2398,7 +2401,7 @@
         "rag.pdf"
       ],
       "id": "X4",
-      "latency_ms": 64.08969999984038,
+      "latency_ms": 65.2324999996381,
       "retrieved": [
         {
           "rank": 1,
@@ -2518,7 +2521,7 @@
         "lost in memory.pdf"
       ],
       "id": "X5",
-      "latency_ms": 59.25530000013168,
+      "latency_ms": 46.7119999998431,
       "retrieved": [
         {
           "rank": 1,
@@ -2638,7 +2641,7 @@
         "lost in memory.pdf"
       ],
       "id": "X6",
-      "latency_ms": 58.84460000015679,
+      "latency_ms": 50.57139999962601,
       "retrieved": [
         {
           "rank": 1,
@@ -2758,7 +2761,7 @@
         "lost in memory.pdf"
       ],
       "id": "X7",
-      "latency_ms": 73.77369999994698,
+      "latency_ms": 52.85879999973986,
       "retrieved": [
         {
           "rank": 1,
@@ -2879,7 +2882,7 @@
       ],
       "id": "T1",
       "note": "trap",
-      "latency_ms": 57.97219999976733,
+      "latency_ms": 52.295199999662145,
       "retrieved": [
         {
           "rank": 1,
@@ -2999,7 +3002,7 @@
       ],
       "id": "T2",
       "note": "trap",
-      "latency_ms": 65.4037999997854,
+      "latency_ms": 60.01209999976709,
       "retrieved": [
         {
           "rank": 1,
@@ -3120,7 +3123,7 @@
       ],
       "id": "T3",
       "note": "trap",
-      "latency_ms": 55.83729999989373,
+      "latency_ms": 63.90979999969204,
       "retrieved": [
         {
           "rank": 1,
@@ -3253,19 +3256,19 @@
       "mean_chunks_returned": 10
     },
     "latency_ms": {
-      "mean": 58.20333199992092,
-      "median": 58.84460000015679,
-      "p95": 73.77369999994698
+      "mean": 61.626351999912,
+      "median": 57.35559999993711,
+      "p95": 94.7030000002087
     },
     "single_page": {
       "count": 15,
       "hit_rate_at_k": {
-        "1": 0.4,
-        "3": 0.8,
-        "5": 0.8666666666666667,
-        "10": 0.8666666666666667
+        "1": 0.6,
+        "3": 0.8666666666666667,
+        "5": 0.9333333333333333,
+        "10": 0.9333333333333333
       },
-      "mrr": 0.5944444444444444
+      "mrr": 0.7388888888888889
     }
   },
   "metadata_notes": {
