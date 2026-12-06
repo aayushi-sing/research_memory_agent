@@ -1,0 +1,92 @@
+Single-source questions (15)
+  #  Rank   Hit@1   Hit@3   Hit@5  Hit@10         ms  Expected source | Question
+  1     1     hit     hit     hit     hit      45.78  memgpt.pdf | What limitation of conventional language models is MemGPT designed to address, and what operating-system concept inspires its solution?
+  2     1     hit     hit     hit     hit      47.60  memgpt.pdf | What are the three sections of MemGPT's main context, and what is the purpose of the working context?
+  3     1     hit     hit     hit     hit      47.22  memgpt.pdf | What happens when MemGPT's prompt reaches its warning-token threshold and then its flush-token threshold?
+  4     1     hit     hit     hit     hit      56.79  memgpt.pdf | How does MemGPT use function calls and function chaining to retrieve information that is outside the current context window?
+  5     1     hit     hit     hit     hit      51.42  memgpt.pdf | What does MemGPT's nested key-value retrieval task test, and how did MemGPT with GPT-4 perform as nesting depth increased?
+  6     1     hit     hit     hit     hit      55.90  rag.pdf | In the original RAG architecture, what components provide parametric memory and non-parametric memory?
+  7     1     hit     hit     hit     hit      54.43  rag.pdf | What is the key difference between RAG-Sequence and RAG-Token in how retrieved documents contribute to generating an answer?
+  8     2    miss     hit     hit     hit      58.83  rag.pdf | How does the DPR retriever represent a query and a document, and what search operation is used to select the top-k documents?
+  9     1     hit     hit     hit     hit      51.35  rag.pdf | During RAG training, which components are fine-tuned, and which document-side component and index are kept fixed?
+ 10     1     hit     hit     hit     hit      44.29  rag.pdf | What does the FEVER fact-verification task ask a model to classify, and what evidence-related challenge does the paper highlight?
+ 11     1     hit     hit     hit     hit      44.09  lost in memory.pdf | What is the main finding of Lost in the Middle about the position of relevant information in a long input context?
+ 12     1     hit     hit     hit     hit      51.65  lost in memory.pdf | How is the paper's multi-document question-answering experiment constructed, and how do the researchers control the position of the answer-bearing document?
+ 13     4    miss    miss     hit     hit      49.06  lost in memory.pdf | What is the synthetic key-value retrieval task in Lost in the Middle, and why does it use randomly generated UUIDs?
+ 14     1     hit     hit     hit     hit      58.90  lost in memory.pdf | What effect did query-aware contextualization have on synthetic key-value retrieval compared with multi-document question answering?
+ 15     1     hit     hit     hit     hit      51.63  lost in memory.pdf | What did the paper find when the number of retrieved documents increased from 20 to 50 in its open-domain QA case study?
+Hit rate@1: 86.7%
+Hit rate@3: 93.3%
+Hit rate@5: 100.0%
+Hit rate@10: 100.0%
+MRR: 0.9167
+
+Multi-source questions (10)
+  #  Coverage  Full         ms  Expected sources | Question
+ 16     50.0%    no      51.37  memgpt.pdf, lost in memory.pdf | How do MemGPT and Lost in the Middle characterize the challenge of working with long context, and what different response or implication does each paper offer?
+ 17     50.0%    no      56.29  rag.pdf, memgpt.pdf | How does the external memory used by the original RAG architecture differ from the external context and storage hierarchy used by MemGPT?
+ 18    100.0%   yes      45.81  rag.pdf, lost in memory.pdf | How do the RAG paper and Lost in the Middle paper differ in what they investigate about retrieving documents and using retrieved context?
+ 19    100.0%   yes      72.31  memgpt.pdf, rag.pdf | Compare how MemGPT and RAG decide which external information is brought into the language model's context.
+ 20    100.0%   yes      81.85  rag.pdf, lost in memory.pdf | What do the RAG and Lost in the Middle papers report about the effect of increasing the number of retrieved documents, and why should their findings not be treated as a direct contradiction?
+ 21     50.0%    no      67.37  memgpt.pdf, lost in memory.pdf | What complementary limitations of simply relying on a larger context window are discussed by MemGPT and Lost in the Middle?
+ 22     66.7%    no      79.79  memgpt.pdf, rag.pdf, lost in memory.pdf | Compare the kinds of retrieval or memory tasks used to evaluate MemGPT, the original RAG model, and Lost in the Middle.
+ 23     50.0%    no      54.68  memgpt.pdf, lost in memory.pdf | Do MemGPT and Lost in the Middle claim that increasing a model's context window by itself guarantees reliable use of all information? Explain each paper's position.
+ 24    100.0%   yes      48.33  rag.pdf, memgpt.pdf | Do the RAG and MemGPT papers both describe ways to supplement a language model with information stored outside its model parameters or immediate prompt context? Explain how their approaches differ.
+ 25    100.0%   yes      52.52  rag.pdf, lost in memory.pdf | Do RAG and Lost in the Middle establish that adding more retrieved documents always improves a generated answer? Compare the scope of their findings.
+Mean source coverage: 76.7%
+Full coverage rate: 50.0%
+
+Retrieval latency (25 questions after one untimed warmup): mean 55.17 ms, median 51.65 ms, p95 79.79 ms
+Chunk pages are reported as null when absent from stored metadata.
+
+Questions with missing expected sources
+
+X1. How do MemGPT and Lost in the Middle characterize the challenge of working with long context, and what different response or implication does each paper offer?
+  Expected: memgpt.pdf, lost in memory.pdf
+  Missing: lost in memory.pdf
+  Retrieved: memgpt.pdf (10)
+  memgpt.pdf
+    Rank 1: MemGPT orchestrates data movement between main con- text and external context via function calls that are gener- ated by the LLM processor. Memory edits and retrieval are entirely self-directed: MemGPT autonomously updates and searches through its own memory based on the cur- rent context. For insta
+    Rank 2: Figure 2. MemGPT (left) can search out-of-context data to bring relevant information into the current context window. must always be explicitly moved into main context in order for it to be passed to the LLM processor during inference. MemGPT provides function calls that the LLM processor to manage 
+    Rank 3: execution). If this flag is not present (a yield), MemGPT will not run the LLM processor until the next external event trigger (e.g. a user message or scheduled interrupt). 3. Experiments We assess MemGPT in two long-context domains: con- versational agents and document analysis. For conversa- tiona
+
+X2. How does the external memory used by the original RAG architecture differ from the external context and storage hierarchy used by MemGPT?
+  Expected: rag.pdf, memgpt.pdf
+  Missing: rag.pdf
+  Retrieved: memgpt.pdf (10)
+  memgpt.pdf
+    Rank 1: being more memory resources than are actually available in physical (i.e., main) memory by the OS paging over- flow data to disk and retrieving data (via a page fault) back into memory when accessed by applications. To provide a similar illusion of longer context length (analogous to vir- tual memor
+    Rank 2: MemGPT orchestrates data movement between main con- text and external context via function calls that are gener- ated by the LLM processor. Memory edits and retrieval are entirely self-directed: MemGPT autonomously updates and searches through its own memory based on the cur- rent context. For insta
+    Rank 3: perform existing LLM-based approaches. 2. MemGPT (MemoryGPT) MemGPT’s OS-inspired multi-level memory architecture delineates between two primary memory types: main con- text (analogous to main memory/physical memory/RAM) and external context (analogous to disk memory/disk stor- age). Main context co
+
+X6. What complementary limitations of simply relying on a larger context window are discussed by MemGPT and Lost in the Middle?
+  Expected: memgpt.pdf, lost in memory.pdf
+  Missing: lost in memory.pdf
+  Retrieved: memgpt.pdf (10)
+  memgpt.pdf
+    Rank 1: Figure 2. MemGPT (left) can search out-of-context data to bring relevant information into the current context window. must always be explicitly moved into main context in order for it to be passed to the LLM processor during inference. MemGPT provides function calls that the LLM processor to manage 
+    Rank 2: proximations (Wang et al., 2020), and neural memory (Lee et al., 2019). Another line of work aims to extend context windows beyond the length they were original trained for, their training size, such as Press et al. (2021); Chen et al. (2023). MemGPT builds upon these improvements in con- text lengt
+    Rank 3: mains where the performance of existing LLMs is severely limited by finite context: document analysis, where the length of standard text files can quickly exceed the input ca- pacity of modern LLMs, and conversational agents, where LLMs bound by limited conversation windows lack context awareness, p
+
+X7. Compare the kinds of retrieval or memory tasks used to evaluate MemGPT, the original RAG model, and Lost in the Middle.
+  Expected: memgpt.pdf, rag.pdf, lost in memory.pdf
+  Missing: lost in memory.pdf
+  Retrieved: memgpt.pdf (8), rag.pdf (2)
+  memgpt.pdf
+    Rank 1: ent underlying LLMs, and compare against using the base LLM without MemGPT as a baseline. The baselines are able to see a lossy summarization of the past five conver- sations to mimic an extended recursive summarization pro- cedure, while MemGPT instead has access to the full con- versation history 
+    Rank 4: MemGPT orchestrates data movement between main con- text and external context via function calls that are gener- ated by the LLM processor. Memory edits and retrieval are entirely self-directed: MemGPT autonomously updates and searches through its own memory based on the cur- rent context. For insta
+    Rank 5: with human evaluators (Zheng et al., 2023)). In prac- tice, we notice that the generated responses (from both MemGPT and the baselines) were generally more verbose than the gold responses. We use the ROUGE-L recall (R) metric to account for the verbosity of the generated agent replies compared to th
+  rag.pdf
+    Rank 2: total ngrams generated by different models. Table 5 shows that RAG-Sequence’s generations are more diverse than RAG-Token’s, and both are signiﬁcantly more diverse than BART without needing any diversity-promoting decoding. Retrieval Ablations A key feature of RAG is learning to retrieve relevant in
+    Rank 3: RAG-Token at the expense of Bleu-1, but the effect is less pronounced for RAG-Sequence. 10 20 30 40 50 K Retrieved Docs 39 40 41 42 43 44 NQ Exact Match RAG-Tok RAG-Seq 10 20 30 40 50 K Retrieved Docs 40 50 60 70 80 NQ Answer Recall @ K RAG-Tok RAG-Seq Fixed DPR BM25 10 20 30 40 50 K Retrieved Docs 
+
+T1. Do MemGPT and Lost in the Middle claim that increasing a model's context window by itself guarantees reliable use of all information? Explain each paper's position.
+  Expected: memgpt.pdf, lost in memory.pdf
+  Missing: lost in memory.pdf
+  Retrieved: memgpt.pdf (10)
+  memgpt.pdf
+    Rank 1: Figure 2. MemGPT (left) can search out-of-context data to bring relevant information into the current context window. must always be explicitly moved into main context in order for it to be passed to the LLM processor during inference. MemGPT provides function calls that the LLM processor to manage 
+    Rank 2: calls via pagination), we observe that MemGPT will often stop paging through retriever results before exhausting the retriever database. To evaluate the fixed-context baselines against MemGPT past their default context lengths, we truncate the document segments returned by the retriever to fix the s
+    Rank 3: The fixed-context baselines performance is capped roughly at the performance of the retriever, as they use the informa- tion that is presented in their context window (e.g. if the embedding search retriever fails to surface the gold arti- cle using the provided question, the fixed-context baselines 
+
+Saved D:\research_memory_agent\eval\results\20261205T160030.309748Z_baseline-diagnostic.json

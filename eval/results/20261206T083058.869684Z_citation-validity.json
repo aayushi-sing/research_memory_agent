@@ -1,0 +1,1337 @@
+{
+  "evaluation": "citation validity",
+  "timestamp": "2026-12-06T08:30:58.869684+00:00",
+  "config": {
+    "model": "openai/gpt-oss-120b",
+    "mode": "answer",
+    "strategy": "selected",
+    "sleep_seconds": 3.0,
+    "limit": null,
+    "ids": null,
+    "citations_normalized": false,
+    "top_k": 10,
+    "data_dir": "D:\\research_memory_agent\\test-store-v2",
+    "questions_file": "D:\\research_memory_agent\\eval\\questions.json",
+    "strategy_description": "oracle-selected documents (simulates a user choosing the right documents)"
+  },
+  "metrics": {
+    "attempted": 25,
+    "answered": 25,
+    "failed": 0,
+    "failed_by_reason": {},
+    "page_eligible_answers": 15,
+    "multi_source_answers": 10,
+    "all_citations_valid_share": 1.0,
+    "no_citations_share": 0.0,
+    "cites_expected_source_share": 1.0,
+    "cites_expected_page_share": 0.9333333333333333,
+    "cites_each_expected_source_share": 1.0,
+    "by_type": {
+      "single": {
+        "attempted": 15,
+        "answered": 15,
+        "failed": 0,
+        "failed_by_reason": {},
+        "page_eligible_answers": 15,
+        "multi_source_answers": 0,
+        "all_citations_valid_share": 1.0,
+        "no_citations_share": 0.0,
+        "cites_expected_source_share": 1.0,
+        "cites_expected_page_share": 0.9333333333333333,
+        "cites_each_expected_source_share": null
+      },
+      "multi": {
+        "attempted": 7,
+        "answered": 7,
+        "failed": 0,
+        "failed_by_reason": {},
+        "page_eligible_answers": 0,
+        "multi_source_answers": 7,
+        "all_citations_valid_share": 1.0,
+        "no_citations_share": 0.0,
+        "cites_expected_source_share": 1.0,
+        "cites_expected_page_share": null,
+        "cites_each_expected_source_share": 1.0
+      },
+      "trap": {
+        "attempted": 3,
+        "answered": 3,
+        "failed": 0,
+        "failed_by_reason": {},
+        "page_eligible_answers": 0,
+        "multi_source_answers": 3,
+        "all_citations_valid_share": 1.0,
+        "no_citations_share": 0.0,
+        "cites_expected_source_share": 1.0,
+        "cites_expected_page_share": null,
+        "cites_each_expected_source_share": 1.0
+      }
+    }
+  },
+  "questions": [
+    {
+      "question": "What limitation of conventional language models is MemGPT designed to address, and what operating-system concept inspires its solution?",
+      "type": "single",
+      "expected_sources": [
+        "memgpt.pdf"
+      ],
+      "id": "M1",
+      "expected_pages": [
+        1,
+        2
+      ],
+      "status": "ok",
+      "error_type": null,
+      "error": null,
+      "answer": "MemGPT is built to overcome the **finite‑context limitation** of standard LLMs, which prevents them from processing documents or conversations that exceed the model’s fixed input window [1, 2].  Its remedy draws on an **operating‑system‑style memory hierarchy**—a multi‑level, paging‑like architecture that manages “main” and external context in the same way an OS handles memory [1, 2].  By treating the LLM’s context as a limited “working memory” and moving data in and out of larger storage tiers, MemGPT mimics OS memory‑management to extend effective context length.",
+      "citations_normalized": false,
+      "valid_citations": [
+        1,
+        2
+      ],
+      "invalid_citations": [],
+      "all_citations_valid": true,
+      "no_citations": false,
+      "cited_sources": [
+        {
+          "number": 1,
+          "filename": "memgpt.pdf",
+          "page": 2,
+          "chunk_index": 13
+        },
+        {
+          "number": 2,
+          "filename": "memgpt.pdf",
+          "page": 8,
+          "chunk_index": 80
+        }
+      ],
+      "cites_expected_source": true,
+      "cites_each_expected_source": null,
+      "cites_expected_page": true
+    },
+    {
+      "question": "What are the three sections of MemGPT's main context, and what is the purpose of the working context?",
+      "type": "single",
+      "expected_sources": [
+        "memgpt.pdf"
+      ],
+      "id": "M2",
+      "expected_pages": [
+        2
+      ],
+      "status": "ok",
+      "error_type": null,
+      "error": null,
+      "answer": "MemGPT’s main context (the prompt tokens fed to the LLM) is divided into three contiguous sections: the **system instructions**, the **working context**, and a **FIFO queue** [1, 5].  \n\nThe **working context** is a fixed‑size, read/write block of unstructured text that can only be modified via MemGPT function calls; in conversational use it serves to hold key facts, user preferences, and other important information that the model needs to keep readily accessible [5].  \n\nThus, the three sections are system instructions, working context, and FIFO queue, and the working context’s purpose is to store essential, mutable information for the ongoing interaction.",
+      "citations_normalized": false,
+      "valid_citations": [
+        1,
+        5
+      ],
+      "invalid_citations": [],
+      "all_citations_valid": true,
+      "no_citations": false,
+      "cited_sources": [
+        {
+          "number": 1,
+          "filename": "memgpt.pdf",
+          "page": 2,
+          "chunk_index": 16
+        },
+        {
+          "number": 5,
+          "filename": "memgpt.pdf",
+          "page": 2,
+          "chunk_index": 17
+        }
+      ],
+      "cites_expected_source": true,
+      "cites_each_expected_source": null,
+      "cites_expected_page": true
+    },
+    {
+      "question": "What happens when MemGPT's prompt reaches its warning-token threshold and then its flush-token threshold?",
+      "type": "single",
+      "expected_sources": [
+        "memgpt.pdf"
+      ],
+      "id": "M3",
+      "expected_pages": [
+        3
+      ],
+      "status": "ok",
+      "error_type": null,
+      "error": null,
+      "answer": "When the number of prompt tokens grows past the **warning‑token threshold** (about 70 % of the LLM’s context window), the queue manager inserts a system‑level warning message into the FIFO queue. This “memory‑pressure” warning alerts the LLM so it can invoke MemGPT functions to move important items from the queue into the working context or archival storage before overflow occurs [1].  \n\nIf the prompt tokens continue to grow and reach the **flush‑token threshold** (the full 100 % of the context window), the queue manager performs an actual flush: it evicts a designated portion of the queue (e.g., roughly half the context window) and generates a recursive summary of the evicted messages to preserve the information elsewhere [4].  \n\nThus, the warning threshold triggers a proactive alert, while the flush threshold forces a concrete eviction and summarization of queued content.",
+      "citations_normalized": false,
+      "valid_citations": [
+        1,
+        4
+      ],
+      "invalid_citations": [],
+      "all_citations_valid": true,
+      "no_citations": false,
+      "cited_sources": [
+        {
+          "number": 1,
+          "filename": "memgpt.pdf",
+          "page": 3,
+          "chunk_index": 23
+        },
+        {
+          "number": 4,
+          "filename": "memgpt.pdf",
+          "page": 3,
+          "chunk_index": 24
+        }
+      ],
+      "cites_expected_source": true,
+      "cites_each_expected_source": null,
+      "cites_expected_page": true
+    },
+    {
+      "question": "How does MemGPT use function calls and function chaining to retrieve information that is outside the current context window?",
+      "type": "single",
+      "expected_sources": [
+        "memgpt.pdf"
+      ],
+      "id": "M4",
+      "expected_pages": [
+        3,
+        4
+      ],
+      "status": "ok",
+      "error_type": null,
+      "error": null,
+      "answer": "MemGPT treats the LLM’s finite prompt window as “main memory” and uses **function calls generated by the model’s own output** to read from or write to an external archival store. When the LLM decides that a needed fact lies outside the current prompt, it emits a function‑call token (e.g., a “read” operation); MemGPT parses the call, executes it against the recall storage, and inserts the retrieved text into the main context so the next inference step can attend to it [5, 8].  \n\nTo retrieve information that requires more than one step—such as paging through multiple result pages or aggregating data from several documents—MemGPT employs **function chaining**. The LLM can include a special flag (e.g., `request_heartbeat=true`) that tells MemGPT to execute the function and then immediately resume inference, allowing a second (or third, etc.) function call to be issued without returning control to the user [2, 3, 4]. This sequential execution lets the system “page in” out‑of‑context data piece‑by‑piece until the relevant information is fully incorporated into the prompt window.  \n\nThus, MemGPT’s function calls move data between external storage and the prompt, while function chaining strings together multiple calls to perform multi‑step retrieval, enabling the model to access information beyond its immediate context window.",
+      "citations_normalized": false,
+      "valid_citations": [
+        2,
+        3,
+        4,
+        5,
+        8
+      ],
+      "invalid_citations": [],
+      "all_citations_valid": true,
+      "no_citations": false,
+      "cited_sources": [
+        {
+          "number": 2,
+          "filename": "memgpt.pdf",
+          "page": 4,
+          "chunk_index": 33
+        },
+        {
+          "number": 3,
+          "filename": "memgpt.pdf",
+          "page": 4,
+          "chunk_index": 32
+        },
+        {
+          "number": 4,
+          "filename": "memgpt.pdf",
+          "page": 3,
+          "chunk_index": 23
+        },
+        {
+          "number": 5,
+          "filename": "memgpt.pdf",
+          "page": 3,
+          "chunk_index": 26
+        },
+        {
+          "number": 8,
+          "filename": "memgpt.pdf",
+          "page": 3,
+          "chunk_index": 22
+        }
+      ],
+      "cites_expected_source": true,
+      "cites_each_expected_source": null,
+      "cites_expected_page": true
+    },
+    {
+      "question": "What does MemGPT's nested key-value retrieval task test, and how did MemGPT with GPT-4 perform as nesting depth increased?",
+      "type": "single",
+      "expected_sources": [
+        "memgpt.pdf"
+      ],
+      "id": "M5",
+      "expected_pages": [
+        7,
+        8
+      ],
+      "status": "ok",
+      "error_type": null,
+      "error": null,
+      "answer": "The nested key‑value (KV) retrieval task is a synthetic benchmark in which each value can itself be a key, so the agent must follow a chain of look‑ups across multiple KV pairs to reach the final answer.  It is meant to probe whether MemGPT can “collate information from multiple data sources” and perform multi‑hop retrievals that require repeatedly accessing stored key‑value pairs via function calls [4].  In the experiments the total number of UUID pairs is fixed while the nesting depth is varied from 0 up to 4, meaning 0–4 successive KV look‑ups are needed [5].\n\nWhen the underlying model is GPT‑4, MemGPT’s accuracy does not degrade as the nesting depth increases: it remains high even at the deepest levels, whereas baseline models (including GPT‑4 Turbo) drop to 0 % accuracy by three nesting levels [2].  MemGPT with GPT‑4 is the only approach that consistently solves the task beyond two nesting levels [1].  \n\nThus, the task tests multi‑hop KV retrieval, and MemGPT + GPT‑4 maintains stable performance across increasing nesting depths, unlike other models that quickly fail.",
+      "citations_normalized": false,
+      "valid_citations": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "invalid_citations": [],
+      "all_citations_valid": true,
+      "no_citations": false,
+      "cited_sources": [
+        {
+          "number": 1,
+          "filename": "memgpt.pdf",
+          "page": 7,
+          "chunk_index": 61
+        },
+        {
+          "number": 2,
+          "filename": "memgpt.pdf",
+          "page": 8,
+          "chunk_index": 73
+        },
+        {
+          "number": 4,
+          "filename": "memgpt.pdf",
+          "page": 7,
+          "chunk_index": 69
+        },
+        {
+          "number": 5,
+          "filename": "memgpt.pdf",
+          "page": 8,
+          "chunk_index": 71
+        }
+      ],
+      "cites_expected_source": true,
+      "cites_each_expected_source": null,
+      "cites_expected_page": true
+    },
+    {
+      "question": "In the original RAG architecture, what components provide parametric memory and non-parametric memory?",
+      "type": "single",
+      "expected_sources": [
+        "rag.pdf"
+      ],
+      "id": "R1",
+      "expected_pages": [
+        1,
+        2
+      ],
+      "status": "ok",
+      "error_type": null,
+      "error": null,
+      "answer": "The original RAG model consists of two distinct memory‑providing components:  \n\n* **Parametric memory** – the seq‑to‑seq generator (e.g., BART) whose learned weights store knowledge and produce the output tokens [1].  \n* **Non‑parametric memory** – the retriever (e.g., DPR) that looks up external text passages from a pre‑indexed corpus and supplies them as additional context [1, 4].\n\nThus, the generator supplies the internal, parameter‑based memory, while the retriever supplies the external, document‑based memory.",
+      "citations_normalized": false,
+      "valid_citations": [
+        1,
+        4
+      ],
+      "invalid_citations": [],
+      "all_citations_valid": true,
+      "no_citations": false,
+      "cited_sources": [
+        {
+          "number": 1,
+          "filename": "rag.pdf",
+          "page": 2,
+          "chunk_index": 14
+        },
+        {
+          "number": 4,
+          "filename": "rag.pdf",
+          "page": 2,
+          "chunk_index": 11
+        }
+      ],
+      "cites_expected_source": true,
+      "cites_each_expected_source": null,
+      "cites_expected_page": true
+    },
+    {
+      "question": "What is the key difference between RAG-Sequence and RAG-Token in how retrieved documents contribute to generating an answer?",
+      "type": "single",
+      "expected_sources": [
+        "rag.pdf"
+      ],
+      "id": "R2",
+      "expected_pages": [
+        3
+      ],
+      "status": "ok",
+      "error_type": null,
+      "error": null,
+      "answer": "RAG‑Sequence treats the set of retrieved passages as a **single latent document**: one of the top‑K documents is sampled (or marginalized) and the generator conditions on that same document for the entire output sequence [5].  \n\nRAG‑Token, by contrast, **draws a latent document separately for each output token**: for every token the generator computes a distribution conditioned on each retrieved document, marginalizes over them, and can therefore pull information from different documents token‑by‑token [2, 8].  \n\nThus, RAG‑Sequence relies on one retrieved document to generate the whole answer, whereas RAG‑Token can combine content from multiple retrieved documents within a single answer.",
+      "citations_normalized": false,
+      "valid_citations": [
+        2,
+        5,
+        8
+      ],
+      "invalid_citations": [],
+      "all_citations_valid": true,
+      "no_citations": false,
+      "cited_sources": [
+        {
+          "number": 2,
+          "filename": "rag.pdf",
+          "page": 3,
+          "chunk_index": 19
+        },
+        {
+          "number": 5,
+          "filename": "rag.pdf",
+          "page": 3,
+          "chunk_index": 17
+        },
+        {
+          "number": 8,
+          "filename": "rag.pdf",
+          "page": 3,
+          "chunk_index": 18
+        }
+      ],
+      "cites_expected_source": true,
+      "cites_each_expected_source": null,
+      "cites_expected_page": true
+    },
+    {
+      "question": "How does the DPR retriever represent a query and a document, and what search operation is used to select the top-k documents?",
+      "type": "single",
+      "expected_sources": [
+        "rag.pdf"
+      ],
+      "id": "R3",
+      "expected_pages": [
+        3
+      ],
+      "status": "ok",
+      "error_type": null,
+      "error": null,
+      "answer": "The DPR retriever uses a bi‑encoder architecture in which a **query encoder** (a BERT‑BASE model) maps a query \\(x\\) to a dense vector \\(q(x)\\), and a **document encoder** (also BERT‑BASE) maps each document \\(z\\) to a dense vector \\(d(z)\\) [5].  \n\nTo obtain the top‑\\(k\\) documents for a query, DPR treats the problem as a **Maximum Inner Product Search (MIPS)**: it computes the inner‑product (or equivalently cosine similarity) between \\(q(x)\\) and all \\(d(z)\\) and selects the \\(k\\) documents with the highest scores, which can be approximated in sub‑linear time [2].  \n\nThus, DPR represents queries and documents as BERT‑BASE dense embeddings and uses MIPS to retrieve the highest‑scoring documents.",
+      "citations_normalized": false,
+      "valid_citations": [
+        2,
+        5
+      ],
+      "invalid_citations": [],
+      "all_citations_valid": true,
+      "no_citations": false,
+      "cited_sources": [
+        {
+          "number": 2,
+          "filename": "rag.pdf",
+          "page": 3,
+          "chunk_index": 21
+        },
+        {
+          "number": 5,
+          "filename": "rag.pdf",
+          "page": 3,
+          "chunk_index": 20
+        }
+      ],
+      "cites_expected_source": true,
+      "cites_each_expected_source": null,
+      "cites_expected_page": true
+    },
+    {
+      "question": "During RAG training, which components are fine-tuned, and which document-side component and index are kept fixed?",
+      "type": "single",
+      "expected_sources": [
+        "rag.pdf"
+      ],
+      "id": "R4",
+      "expected_pages": [
+        4
+      ],
+      "status": "ok",
+      "error_type": null,
+      "error": null,
+      "answer": "During RAG training the **parametric generator (the BART model) and the retriever (the DPR model) are jointly fine‑tuned**.  The authors explicitly test a version where the retriever is frozen and show that “learned retrieval improves results for all tasks” [2], indicating that in the standard training the retriever is updated.  The **document‑side component (the document encoder that produces the stored embeddings) and the non‑parametric index of those embeddings are left unchanged**; the paper notes that “the retrieval index can be hot‑swapped to update the model without requiring any retraining” [8] and presents a “Fixed DPR” baseline [1], confirming that the index and its document embeddings are kept fixed while the other parts are trained.  \n\nThus, RAG fine‑tunes the generator and retriever, while the document encoder and its index remain static.",
+      "citations_normalized": false,
+      "valid_citations": [
+        1,
+        2,
+        8
+      ],
+      "invalid_citations": [],
+      "all_citations_valid": true,
+      "no_citations": false,
+      "cited_sources": [
+        {
+          "number": 1,
+          "filename": "rag.pdf",
+          "page": 8,
+          "chunk_index": 66
+        },
+        {
+          "number": 2,
+          "filename": "rag.pdf",
+          "page": 7,
+          "chunk_index": 58
+        },
+        {
+          "number": 8,
+          "filename": "rag.pdf",
+          "page": 9,
+          "chunk_index": 76
+        }
+      ],
+      "cites_expected_source": true,
+      "cites_each_expected_source": null,
+      "cites_expected_page": false
+    },
+    {
+      "question": "What does the FEVER fact-verification task ask a model to classify, and what evidence-related challenge does the paper highlight?",
+      "type": "single",
+      "expected_sources": [
+        "rag.pdf"
+      ],
+      "id": "R5",
+      "expected_pages": [
+        5
+      ],
+      "status": "ok",
+      "error_type": null,
+      "error": null,
+      "answer": "The FEVER fact‑verification benchmark asks a model to decide, for each natural‑language claim, whether Wikipedia provides evidence that **supports** the claim, **refutes** it, or leaves the claim **not enough information** to decide [7].  The paper points out that the task is fundamentally a retrieval problem and that **obtaining the right evidence without any supervision on the retrieved passages is difficult**, since most real‑world settings lack explicit retrieval supervision signals [2].  \n\nThus, FEVER requires three‑way claim classification, and the main evidence‑related challenge highlighted is learning to retrieve useful evidence without supervised guidance.",
+      "citations_normalized": false,
+      "valid_citations": [
+        2,
+        7
+      ],
+      "invalid_citations": [],
+      "all_citations_valid": true,
+      "no_citations": false,
+      "cited_sources": [
+        {
+          "number": 2,
+          "filename": "rag.pdf",
+          "page": 5,
+          "chunk_index": 39
+        },
+        {
+          "number": 7,
+          "filename": "rag.pdf",
+          "page": 5,
+          "chunk_index": 37
+        }
+      ],
+      "cites_expected_source": true,
+      "cites_each_expected_source": null,
+      "cites_expected_page": true
+    },
+    {
+      "question": "What is the main finding of Lost in the Middle about the position of relevant information in a long input context?",
+      "type": "single",
+      "expected_sources": [
+        "lost in memory.pdf"
+      ],
+      "id": "L1",
+      "expected_pages": [
+        1,
+        2,
+        7
+      ],
+      "status": "ok",
+      "error_type": null,
+      "error": null,
+      "answer": "The paper “Lost in the Middle” finds that language‑model performance on tasks that require retrieving a specific piece of information from a long input follows a U‑shaped curve: models are most accurate when the relevant passage is placed at the very beginning (a primacy bias) or at the very end (a recency bias) of the context, and their accuracy drops sharply when the needed information lies in the middle of the input [2, 6]. This pattern shows that current models are not robust at accessing information that is situated centrally within long contexts.",
+      "citations_normalized": false,
+      "valid_citations": [
+        2,
+        6
+      ],
+      "invalid_citations": [],
+      "all_citations_valid": true,
+      "no_citations": false,
+      "cited_sources": [
+        {
+          "number": 2,
+          "filename": "lost in memory.pdf",
+          "page": 1,
+          "chunk_index": 5
+        },
+        {
+          "number": 6,
+          "filename": "lost in memory.pdf",
+          "page": 2,
+          "chunk_index": 12
+        }
+      ],
+      "cites_expected_source": true,
+      "cites_each_expected_source": null,
+      "cites_expected_page": true
+    },
+    {
+      "question": "How is the paper's multi-document question-answering experiment constructed, and how do the researchers control the position of the answer-bearing document?",
+      "type": "single",
+      "expected_sources": [
+        "lost in memory.pdf"
+      ],
+      "id": "L2",
+      "expected_pages": [
+        3
+      ],
+      "status": "ok",
+      "error_type": null,
+      "error": null,
+      "answer": "The multi‑document QA task is built by giving the model a **question** together with a fixed‑size set of **k retrieved passages** (e.g., Wikipedia snippets). Exactly **one passage contains the correct answer** while the remaining *k – 1* passages are “distractors” that do not answer the question [3]. An example input shows the answer‑bearing document highlighted in bold within the concatenated context [5].\n\nTo study how the location of that answer document affects performance, the researchers **explicitly place the answer‑bearing passage at a chosen index in the ordered list of k documents** (e.g., first, fifth, tenth, etc.). They refer to this as “Index n”, where *n + 1* is the position of the answer document in the input sequence [10]. The surrounding distractor documents are either kept in a fixed order or randomly shuffled, and the instruction to the model is altered to note that the search results are ordered randomly, ensuring that any performance change is due to the controlled position rather than content order [6, 9].  \n\nThus, the experiment consists of a question plus a mixture of one answer document and many distractors, with the answer document’s position systematically varied (and distractors optionally randomized) to measure primacy/recency effects.  \n\nThe strongest evidence shows the task definition (question + k documents, one answer) and the explicit indexing of the answer document to control its position [3, 10].",
+      "citations_normalized": false,
+      "valid_citations": [
+        3,
+        5,
+        6,
+        9,
+        10
+      ],
+      "invalid_citations": [],
+      "all_citations_valid": true,
+      "no_citations": false,
+      "cited_sources": [
+        {
+          "number": 3,
+          "filename": "lost in memory.pdf",
+          "page": 3,
+          "chunk_index": 22
+        },
+        {
+          "number": 5,
+          "filename": "lost in memory.pdf",
+          "page": 4,
+          "chunk_index": 29
+        },
+        {
+          "number": 6,
+          "filename": "lost in memory.pdf",
+          "page": 4,
+          "chunk_index": 31
+        },
+        {
+          "number": 9,
+          "filename": "lost in memory.pdf",
+          "page": 14,
+          "chunk_index": 120
+        },
+        {
+          "number": 10,
+          "filename": "lost in memory.pdf",
+          "page": 18,
+          "chunk_index": 136
+        }
+      ],
+      "cites_expected_source": true,
+      "cites_each_expected_source": null,
+      "cites_expected_page": true
+    },
+    {
+      "question": "What is the synthetic key-value retrieval task in Lost in the Middle, and why does it use randomly generated UUIDs?",
+      "type": "single",
+      "expected_sources": [
+        "lost in memory.pdf"
+      ],
+      "id": "L3",
+      "expected_pages": [
+        6
+      ],
+      "status": "ok",
+      "error_type": null,
+      "error": null,
+      "answer": "The synthetic key‑value (KV) retrieval task used in **Lost in the Middle** presents the model with a string‑serialized JSON object that contains *k* unique key‑value pairs.  Each key and each value is a 128‑bit, randomly‑generated UUID, and one of the pairs is designated as the “relevant” one.  The model is also given a query key and must output the value that is paired with that key (with *k – 1* other “distractor” UUID pairs present) [4, 8].  \n\nRandom UUIDs are chosen deliberately so that the input contains no natural‑language semantics; the task is therefore reduced to pure token‑matching and retrieval rather than relying on linguistic cues.  By stripping away language meaning, the benchmark isolates how well a model can locate and return the correct token sequence from the middle of a long context [6].  \n\nThus, the synthetic KV retrieval task is a controlled, token‑level retrieval test that uses random UUIDs to eliminate semantic shortcuts and focus evaluation on raw retrieval ability.",
+      "citations_normalized": false,
+      "valid_citations": [
+        4,
+        6,
+        8
+      ],
+      "invalid_citations": [],
+      "all_citations_valid": true,
+      "no_citations": false,
+      "cited_sources": [
+        {
+          "number": 4,
+          "filename": "lost in memory.pdf",
+          "page": 6,
+          "chunk_index": 48
+        },
+        {
+          "number": 6,
+          "filename": "lost in memory.pdf",
+          "page": 6,
+          "chunk_index": 49
+        },
+        {
+          "number": 8,
+          "filename": "lost in memory.pdf",
+          "page": 6,
+          "chunk_index": 46
+        }
+      ],
+      "cites_expected_source": true,
+      "cites_each_expected_source": null,
+      "cites_expected_page": true
+    },
+    {
+      "question": "What effect did query-aware contextualization have on synthetic key-value retrieval compared with multi-document question answering?",
+      "type": "single",
+      "expected_sources": [
+        "lost in memory.pdf"
+      ],
+      "id": "L4",
+      "expected_pages": [
+        8
+      ],
+      "status": "ok",
+      "error_type": null,
+      "error": null,
+      "answer": "Query‑aware contextualization dramatically boosts performance on the synthetic key‑value retrieval task, raising accuracy to near‑perfect or perfect levels (e.g., 100 % with 300 key‑value pairs) whereas without it the worst‑case accuracy drops to about 45 % [1]. In contrast, the same technique has only a modest impact on the multi‑document question‑answering task: it barely changes overall performance trends, giving a slight gain when the answer appears at the very start of the context and a slight loss in other positions [3]. Thus, query‑aware contextualization is highly beneficial for synthetic key‑value retrieval but yields only minimal, sometimes mixed, effects on multi‑document QA.",
+      "citations_normalized": false,
+      "valid_citations": [
+        1,
+        3
+      ],
+      "invalid_citations": [],
+      "all_citations_valid": true,
+      "no_citations": false,
+      "cited_sources": [
+        {
+          "number": 1,
+          "filename": "lost in memory.pdf",
+          "page": 8,
+          "chunk_index": 68
+        },
+        {
+          "number": 3,
+          "filename": "lost in memory.pdf",
+          "page": 2,
+          "chunk_index": 17
+        }
+      ],
+      "cites_expected_source": true,
+      "cites_each_expected_source": null,
+      "cites_expected_page": true
+    },
+    {
+      "question": "What did the paper find when the number of retrieved documents increased from 20 to 50 in its open-domain QA case study?",
+      "type": "single",
+      "expected_sources": [
+        "lost in memory.pdf"
+      ],
+      "id": "L5",
+      "expected_pages": [
+        3,
+        10
+      ],
+      "status": "ok",
+      "error_type": null,
+      "error": null,
+      "answer": "When the number of retrieved documents was increased from 20 to 50 in the open‑domain QA case study, performance improved only slightly—about a 1 % gain for Claude‑1.3 and roughly a 1.5 % gain for GPT‑3.5‑Turbo—indicating that the models were unable to make effective use of the additional retrieved material [1].",
+      "citations_normalized": false,
+      "valid_citations": [
+        1
+      ],
+      "invalid_citations": [],
+      "all_citations_valid": true,
+      "no_citations": false,
+      "cited_sources": [
+        {
+          "number": 1,
+          "filename": "lost in memory.pdf",
+          "page": 3,
+          "chunk_index": 19
+        }
+      ],
+      "cites_expected_source": true,
+      "cites_each_expected_source": null,
+      "cites_expected_page": true
+    },
+    {
+      "question": "How do MemGPT and Lost in the Middle characterize the challenge of working with long context, and what different response or implication does each paper offer?",
+      "type": "multi",
+      "expected_sources": [
+        "memgpt.pdf",
+        "lost in memory.pdf"
+      ],
+      "id": "X1",
+      "status": "ok",
+      "error_type": null,
+      "error": null,
+      "answer": "MemGPT frames the long‑context problem as a hard limitation of the LLM’s finite prompt window: when a conversation or document exceeds that window the model loses awareness of earlier material, which harms consistency and reasoning [5].  Its response is architectural: an OS‑inspired, multi‑level memory that lets the LLM autonomously move items between a “main” prompt and external storage, paging relevant pieces in and out so that the effective context can be arbitrarily large [6].\n\n“Lost in the Middle” characterizes the same limitation from an empirical standpoint.  The authors find that even when models are given very long inputs, they are strongly recency‑biased, exhibit a serial‑position (U‑shaped) effect, and gain only marginal predictive benefit from distant tokens; in many multi‑document settings performance actually drops below closed‑book baselines [9, 10, 12].  Their implication is that simply enlarging the context window does not guarantee better use of information, and that new mechanisms are needed to retrieve and condition on relevant long‑range content.\n\nThus, MemGPT proposes a concrete memory‑management system to overcome finite context, whereas Lost in the Middle documents the inherent inability of current LMs to exploit long context and argues that architectural changes (beyond longer windows) are required.",
+      "citations_normalized": false,
+      "valid_citations": [
+        5,
+        6,
+        9,
+        10,
+        12
+      ],
+      "invalid_citations": [],
+      "all_citations_valid": true,
+      "no_citations": false,
+      "cited_sources": [
+        {
+          "number": 5,
+          "filename": "memgpt.pdf",
+          "page": 2,
+          "chunk_index": 13
+        },
+        {
+          "number": 6,
+          "filename": "memgpt.pdf",
+          "page": 8,
+          "chunk_index": 80
+        },
+        {
+          "number": 9,
+          "filename": "lost in memory.pdf",
+          "page": 10,
+          "chunk_index": 87
+        },
+        {
+          "number": 10,
+          "filename": "lost in memory.pdf",
+          "page": 10,
+          "chunk_index": 86
+        },
+        {
+          "number": 12,
+          "filename": "lost in memory.pdf",
+          "page": 5,
+          "chunk_index": 43
+        }
+      ],
+      "cites_expected_source": true,
+      "cites_each_expected_source": true,
+      "cites_expected_page": null
+    },
+    {
+      "question": "How does the external memory used by the original RAG architecture differ from the external context and storage hierarchy used by MemGPT?",
+      "type": "multi",
+      "expected_sources": [
+        "rag.pdf",
+        "memgpt.pdf"
+      ],
+      "id": "X2",
+      "status": "ok",
+      "error_type": null,
+      "error": null,
+      "answer": "The original Retrieval‑Augmented Generation (RAG) model treats the “external memory” as a collection of text passages that a retriever fetches on‑the‑fly and feeds to the generator as additional context for each input query [10]. This memory is a flat, non‑parametric store of retrieved documents that the model does not manage itself; the retrieved passages are simply concatenated to the prompt window for generation.\n\nMemGPT, by contrast, distinguishes a **main context** (the LLM’s finite prompt window) from an **external context** that lives outside that window, analogous to disk storage [3]. The system implements a hierarchical storage hierarchy (main context, external context, recall/archival storage) and gives the LLM explicit function calls to move data between tiers, decide when to retrieve or evict items, and maintain its own memory autonomously [2, 5]. Thus, while RAG’s external memory is a static retrieval set used only at inference time, MemGPT’s external context is a managed, multi‑level storage layer that the model controls as part of an “LLM operating system.”  \n\nIn short, RAG’s external memory is a simple retrieved‑document pool, whereas MemGPT’s external context is a hierarchical, LLM‑controlled storage system that supplements the limited prompt window.",
+      "citations_normalized": false,
+      "valid_citations": [
+        2,
+        3,
+        5,
+        10
+      ],
+      "invalid_citations": [],
+      "all_citations_valid": true,
+      "no_citations": false,
+      "cited_sources": [
+        {
+          "number": 2,
+          "filename": "memgpt.pdf",
+          "page": 3,
+          "chunk_index": 26
+        },
+        {
+          "number": 3,
+          "filename": "memgpt.pdf",
+          "page": 2,
+          "chunk_index": 14
+        },
+        {
+          "number": 5,
+          "filename": "memgpt.pdf",
+          "page": 3,
+          "chunk_index": 21
+        },
+        {
+          "number": 10,
+          "filename": "rag.pdf",
+          "page": 2,
+          "chunk_index": 14
+        }
+      ],
+      "cites_expected_source": true,
+      "cites_each_expected_source": true,
+      "cites_expected_page": null
+    },
+    {
+      "question": "How do the RAG paper and Lost in the Middle paper differ in what they investigate about retrieving documents and using retrieved context?",
+      "type": "multi",
+      "expected_sources": [
+        "rag.pdf",
+        "lost in memory.pdf"
+      ],
+      "id": "X3",
+      "status": "ok",
+      "error_type": null,
+      "error": null,
+      "answer": "The RAG paper studies **how to incorporate retrieved passages into a generative model** and how the *quantity* and *integration method* of those passages affect downstream performance.  It introduces RAG‑Sequence and RAG‑Token, shows that retrieving more documents monotonically improves Open‑domain QA for RAG‑Sequence and peaks at about ten documents for RAG‑Token, and demonstrates that learned retrieval (versus a frozen retriever) yields better results across tasks [3, 1].  \n\nIn contrast, the “Lost in the Middle” paper examines **whether current language‑model readers can actually make use of the retrieved context**.  It finds that model performance saturates far before retriever recall does—adding more than ~20 documents yields only marginal gains (≈1 %–1.5 %) and that readers struggle especially when the relevant information lies in the middle of a long input, suggesting a need for better reranking or truncation strategies [10, 7, 8, 11].  \n\nThus, RAG investigates the *benefits and mechanisms* of feeding retrieved documents to a generator, while Lost in the Middle investigates the *limitations* of existing readers in exploiting retrieved context, especially with respect to document quantity and position.",
+      "citations_normalized": false,
+      "valid_citations": [
+        1,
+        3,
+        7,
+        8,
+        10,
+        11
+      ],
+      "invalid_citations": [],
+      "all_citations_valid": true,
+      "no_citations": false,
+      "cited_sources": [
+        {
+          "number": 1,
+          "filename": "rag.pdf",
+          "page": 8,
+          "chunk_index": 65
+        },
+        {
+          "number": 3,
+          "filename": "rag.pdf",
+          "page": 2,
+          "chunk_index": 14
+        },
+        {
+          "number": 7,
+          "filename": "lost in memory.pdf",
+          "page": 10,
+          "chunk_index": 80
+        },
+        {
+          "number": 8,
+          "filename": "lost in memory.pdf",
+          "page": 10,
+          "chunk_index": 81
+        },
+        {
+          "number": 10,
+          "filename": "lost in memory.pdf",
+          "page": 3,
+          "chunk_index": 19
+        },
+        {
+          "number": 11,
+          "filename": "lost in memory.pdf",
+          "page": 1,
+          "chunk_index": 1
+        }
+      ],
+      "cites_expected_source": true,
+      "cites_each_expected_source": true,
+      "cites_expected_page": null
+    },
+    {
+      "question": "Compare how MemGPT and RAG decide which external information is brought into the language model's context.",
+      "type": "multi",
+      "expected_sources": [
+        "memgpt.pdf",
+        "rag.pdf"
+      ],
+      "id": "X4",
+      "status": "ok",
+      "error_type": null,
+      "error": null,
+      "answer": "MemGPT decides what external information to insert by letting the LLM itself issue **function‑call instructions** that edit and query its hierarchical memory.  The model autonomously determines when to move items between the FIFO queue, the working‑context block, and out‑of‑context storage (e.g., when the conversation history grows too long) and explicitly invokes a “retrieve” call to pull relevant data into the main prompt window [1, 6].  \n\nIn contrast, Retrieval‑Augmented Generation (RAG) separates the decision from the generator: a **retriever module** \\(p_{\\theta}(z\\mid x)\\) scores a large external corpus given the current input \\(x\\) and returns the top‑K passages, which are then concatenated to the generator’s context [5].  The choice of passages is learned (or fine‑tuned) so that the retriever selects information that improves downstream performance [12].  \n\nThus, MemGPT’s selection is driven by LLM‑generated control flow and explicit memory‑management calls, whereas RAG relies on a learned retrieval model that automatically ranks external texts based on the input query. The two approaches embody different architectures for bringing outside knowledge into the language model’s context.",
+      "citations_normalized": false,
+      "valid_citations": [
+        1,
+        5,
+        6,
+        12
+      ],
+      "invalid_citations": [],
+      "all_citations_valid": true,
+      "no_citations": false,
+      "cited_sources": [
+        {
+          "number": 1,
+          "filename": "memgpt.pdf",
+          "page": 3,
+          "chunk_index": 26
+        },
+        {
+          "number": 5,
+          "filename": "rag.pdf",
+          "page": 2,
+          "chunk_index": 14
+        },
+        {
+          "number": 6,
+          "filename": "memgpt.pdf",
+          "page": 2,
+          "chunk_index": 16
+        },
+        {
+          "number": 12,
+          "filename": "rag.pdf",
+          "page": 7,
+          "chunk_index": 58
+        }
+      ],
+      "cites_expected_source": true,
+      "cites_each_expected_source": true,
+      "cites_expected_page": null
+    },
+    {
+      "question": "What do the RAG and Lost in the Middle papers report about the effect of increasing the number of retrieved documents, and why should their findings not be treated as a direct contradiction?",
+      "type": "multi",
+      "expected_sources": [
+        "rag.pdf",
+        "lost in memory.pdf"
+      ],
+      "id": "X5",
+      "status": "ok",
+      "error_type": null,
+      "error": null,
+      "answer": "The RAG paper shows that **adding more retrieved passages can still help**: for RAG‑Sequence the exact‑match score on NaturalQuestions keeps rising as the number of retrieved documents grows, while RAG‑Token improves up to about ten documents and then plateaus; the extra passages also raise Rouge‑L (at the cost of Bleu‑1) for RAG‑Token and increase retrieval recall [1, 2].  \n\nIn contrast, the “Lost in the Middle” study finds that **reader performance saturates far earlier than retrieval recall**: when the number of retrieved documents is increased beyond roughly 20, the gain in QA accuracy is only about 1 %–1.5 % for large language models such as GPT‑3.5‑Turbo and Claude‑1.3, even though retriever recall continues to rise [3, 8, 10].  \n\nThese results are not a direct contradiction because the two works evaluate **different model families and integration strategies**. RAG‑Sequence explicitly aggregates information from many passages during generation, whereas the Lost‑in‑the‑Middle experiments examine standard LLM readers that struggle to exploit long contexts, leading to early saturation. Moreover, the metrics (exact‑match/recall vs. Rouge‑L/Bleu‑1 and small accuracy gains) and task settings differ, so the observed trends reflect complementary aspects of how models use additional retrieved text rather than opposing conclusions.  \n\nThus, RAG demonstrates that certain architectures can continue to benefit from more retrieved documents, while Lost in the Middle highlights that many current readers do not, underscoring the importance of model design in leveraging larger retrieval sets.",
+      "citations_normalized": false,
+      "valid_citations": [
+        1,
+        2,
+        3,
+        8,
+        10
+      ],
+      "invalid_citations": [],
+      "all_citations_valid": true,
+      "no_citations": false,
+      "cited_sources": [
+        {
+          "number": 1,
+          "filename": "rag.pdf",
+          "page": 8,
+          "chunk_index": 65
+        },
+        {
+          "number": 2,
+          "filename": "rag.pdf",
+          "page": 8,
+          "chunk_index": 66
+        },
+        {
+          "number": 3,
+          "filename": "lost in memory.pdf",
+          "page": 10,
+          "chunk_index": 80
+        },
+        {
+          "number": 8,
+          "filename": "lost in memory.pdf",
+          "page": 3,
+          "chunk_index": 19
+        },
+        {
+          "number": 10,
+          "filename": "lost in memory.pdf",
+          "page": 10,
+          "chunk_index": 81
+        }
+      ],
+      "cites_expected_source": true,
+      "cites_each_expected_source": true,
+      "cites_expected_page": null
+    },
+    {
+      "question": "What complementary limitations of simply relying on a larger context window are discussed by MemGPT and Lost in the Middle?",
+      "type": "multi",
+      "expected_sources": [
+        "memgpt.pdf",
+        "lost in memory.pdf"
+      ],
+      "id": "X6",
+      "status": "ok",
+      "error_type": null,
+      "error": null,
+      "answer": "Both papers argue that merely widening the LLM’s context window does not solve the core scaling problem, but they highlight different, complementary failure modes.\n\n*MemGPT* notes that a larger static window is still limited by what the model actually sees inside it: if the retriever fails to surface the gold document, a fixed‑size context can never recover that information, and the model’s performance is “capped roughly at the performance of the retriever” [4]. Consequently, MemGPT introduces a hierarchical memory that can issue multiple retrieval calls and move relevant pieces into the active window, because simply enlarging the window does not guarantee that the needed facts will be present [5].\n\n*Lost in the Middle* shows that even when the window is expanded, models often cannot make effective use of all the tokens. Empirically, “current models cannot effectively reason over their entire context window” and performance can drop when the input contains many documents or when the relevant information lies in the middle of the context [7, 11]. The authors describe a trade‑off: more tokens provide more information but also increase the reasoning burden, sometimes decreasing accuracy [10].\n\nTogether, the two works suggest that larger context windows are insufficient because (1) the relevant content may never be retrieved into the window, and (2) even when it is, the model struggles to attend to and reason over the expanded material, especially information positioned away from the prompt’s start. The complementary limitations underscore the need for retrieval‑augmented, hierarchical memory mechanisms rather than raw context‑size increases.",
+      "citations_normalized": false,
+      "valid_citations": [
+        4,
+        5,
+        7,
+        10,
+        11
+      ],
+      "invalid_citations": [],
+      "all_citations_valid": true,
+      "no_citations": false,
+      "cited_sources": [
+        {
+          "number": 4,
+          "filename": "memgpt.pdf",
+          "page": 7,
+          "chunk_index": 63
+        },
+        {
+          "number": 5,
+          "filename": "memgpt.pdf",
+          "page": 2,
+          "chunk_index": 12
+        },
+        {
+          "number": 7,
+          "filename": "lost in memory.pdf",
+          "page": 5,
+          "chunk_index": 43
+        },
+        {
+          "number": 10,
+          "filename": "lost in memory.pdf",
+          "page": 9,
+          "chunk_index": 77
+        },
+        {
+          "number": 11,
+          "filename": "lost in memory.pdf",
+          "page": 15,
+          "chunk_index": 122
+        }
+      ],
+      "cites_expected_source": true,
+      "cites_each_expected_source": true,
+      "cites_expected_page": null
+    },
+    {
+      "question": "Compare the kinds of retrieval or memory tasks used to evaluate MemGPT, the original RAG model, and Lost in the Middle.",
+      "type": "multi",
+      "expected_sources": [
+        "memgpt.pdf",
+        "rag.pdf",
+        "lost in memory.pdf"
+      ],
+      "id": "X7",
+      "status": "ok",
+      "error_type": null,
+      "error": null,
+      "answer": "MemGPT is evaluated on a **conversation‑memory** task: the model must retrieve and use information from the past five dialogue turns, which are stored in an external memory and accessed via paginated search queries. Performance is measured with accuracy and ROUGE‑L recall to capture how well the system maintains coherence across turns [1, 5].\n\nThe original **RAG** model is tested on a suite of **open‑domain retrieval‑augmented tasks**, including Natural Questions (exact‑match and answer‑recall), MS‑MARCO (BLEU‑1 / ROUGE‑L), Jeopardy question generation (factuality and specificity), and the FEVER classification benchmark. Retrieval ablations show that learned retrieval improves results on all of these tasks [2, 3, 7].\n\n**Lost in the Middle** (the “lost in memory” paper) focuses on **multi‑document QA** where the number of retrieved documents is varied. The authors plot retriever recall versus model performance and observe that QA accuracy saturates long before recall does, producing a characteristic U‑shaped curve that highlights the difficulty of using many retrieved passages [9, 12].\n\nThus, MemGPT’s evaluation centers on short‑term conversational recall, RAG’s on a broad set of open‑domain QA and generation benchmarks, and Lost in the Middle on the interaction between retriever recall and multi‑document QA performance. The three papers therefore probe memory and retrieval with distinct task families and metrics.",
+      "citations_normalized": false,
+      "valid_citations": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        9,
+        12
+      ],
+      "invalid_citations": [],
+      "all_citations_valid": true,
+      "no_citations": false,
+      "cited_sources": [
+        {
+          "number": 1,
+          "filename": "memgpt.pdf",
+          "page": 5,
+          "chunk_index": 48
+        },
+        {
+          "number": 2,
+          "filename": "rag.pdf",
+          "page": 7,
+          "chunk_index": 58
+        },
+        {
+          "number": 3,
+          "filename": "rag.pdf",
+          "page": 8,
+          "chunk_index": 66
+        },
+        {
+          "number": 5,
+          "filename": "memgpt.pdf",
+          "page": 5,
+          "chunk_index": 47
+        },
+        {
+          "number": 7,
+          "filename": "rag.pdf",
+          "page": 8,
+          "chunk_index": 62
+        },
+        {
+          "number": 9,
+          "filename": "lost in memory.pdf",
+          "page": 10,
+          "chunk_index": 80
+        },
+        {
+          "number": 12,
+          "filename": "lost in memory.pdf",
+          "page": 9,
+          "chunk_index": 71
+        }
+      ],
+      "cites_expected_source": true,
+      "cites_each_expected_source": true,
+      "cites_expected_page": null
+    },
+    {
+      "question": "Do MemGPT and Lost in the Middle claim that increasing a model's context window by itself guarantees reliable use of all information? Explain each paper's position.",
+      "type": "multi",
+      "expected_sources": [
+        "memgpt.pdf",
+        "lost in memory.pdf"
+      ],
+      "id": "T1",
+      "note": "trap",
+      "status": "ok",
+      "error_type": null,
+      "error": null,
+      "answer": "Both papers argue that a larger context window alone does **not** guarantee that a model will reliably use all of the information it receives.  \n\n* **MemGPT** points out that fixed‑context baselines are limited to whatever text happens to be present in the current prompt; their performance is “capped roughly at the performance of the retriever” because any relevant document that is not in the window can never be seen [3].  MemGPT therefore introduces an external memory hierarchy and explicit retrieval calls so that the system can “scale to larger effective context lengths” despite the finite LLM window [5].  In other words, simply widening the window is insufficient without a mechanism to bring the right pieces into it.  \n\n* **Lost in the Middle** empirically shows that “extended‑context models are not necessarily better at using input context” and that providing more tokens can even hurt accuracy because the model must reason over more content [7, 11].  The authors conclude that “it remains unclear how these extended‑context language models make use of their input contexts” [8], indicating that a bigger window does not automatically yield reliable use of all information.  \n\nThus, both works reject the notion that increasing context size by itself ensures effective utilization of the added information.",
+      "citations_normalized": false,
+      "valid_citations": [
+        3,
+        5,
+        7,
+        8,
+        11
+      ],
+      "invalid_citations": [],
+      "all_citations_valid": true,
+      "no_citations": false,
+      "cited_sources": [
+        {
+          "number": 3,
+          "filename": "memgpt.pdf",
+          "page": 7,
+          "chunk_index": 63
+        },
+        {
+          "number": 5,
+          "filename": "memgpt.pdf",
+          "page": 8,
+          "chunk_index": 80
+        },
+        {
+          "number": 7,
+          "filename": "lost in memory.pdf",
+          "page": 5,
+          "chunk_index": 43
+        },
+        {
+          "number": 8,
+          "filename": "lost in memory.pdf",
+          "page": 2,
+          "chunk_index": 8
+        },
+        {
+          "number": 11,
+          "filename": "lost in memory.pdf",
+          "page": 9,
+          "chunk_index": 77
+        }
+      ],
+      "cites_expected_source": true,
+      "cites_each_expected_source": true,
+      "cites_expected_page": null
+    },
+    {
+      "question": "Do the RAG and MemGPT papers both describe ways to supplement a language model with information stored outside its model parameters or immediate prompt context? Explain how their approaches differ.",
+      "type": "multi",
+      "expected_sources": [
+        "rag.pdf",
+        "memgpt.pdf"
+      ],
+      "id": "T2",
+      "note": "trap",
+      "status": "ok",
+      "error_type": null,
+      "error": null,
+      "answer": "Both papers propose augmenting a language model with information that is not stored in its parameters or the immediate prompt. RAG explicitly retrieves external text passages z for a given input x and feeds those passages as additional context to the generator when producing the output y [4]. MemGPT likewise pulls “out‑of‑context” data into the model’s current context window, moving it from an external memory hierarchy into the main prompt before the LLM processes it [1, 6, 7].\n\nThe approaches differ in architecture and control. RAG separates retrieval and generation: a learned retriever returns the top‑K documents, which are then concatenated to the prompt and processed by a fixed generator — a classic retrieve‑then‑generate pipeline [4, 12]. MemGPT treats the external memory as an operating‑system‑like resource that the LLM itself controls via generated function calls; it autonomously decides when to page memory in or out, edits its own memory, and integrates the retrieved items into the prompt without external orchestration [1, 6, 7].\n\nThus, while both systems supplement the model with outside information, RAG relies on a distinct retriever component that statically supplies documents, whereas MemGPT embeds memory management inside the LLM’s reasoning loop, enabling dynamic, self‑directed paging of external context.",
+      "citations_normalized": false,
+      "valid_citations": [
+        1,
+        4,
+        6,
+        7,
+        12
+      ],
+      "invalid_citations": [],
+      "all_citations_valid": true,
+      "no_citations": false,
+      "cited_sources": [
+        {
+          "number": 1,
+          "filename": "memgpt.pdf",
+          "page": 2,
+          "chunk_index": 16
+        },
+        {
+          "number": 4,
+          "filename": "rag.pdf",
+          "page": 2,
+          "chunk_index": 14
+        },
+        {
+          "number": 6,
+          "filename": "memgpt.pdf",
+          "page": 8,
+          "chunk_index": 80
+        },
+        {
+          "number": 7,
+          "filename": "memgpt.pdf",
+          "page": 3,
+          "chunk_index": 26
+        },
+        {
+          "number": 12,
+          "filename": "rag.pdf",
+          "page": 7,
+          "chunk_index": 53
+        }
+      ],
+      "cites_expected_source": true,
+      "cites_each_expected_source": true,
+      "cites_expected_page": null
+    },
+    {
+      "question": "Do RAG and Lost in the Middle establish that adding more retrieved documents always improves a generated answer? Compare the scope of their findings.",
+      "type": "multi",
+      "expected_sources": [
+        "rag.pdf",
+        "lost in memory.pdf"
+      ],
+      "id": "T3",
+      "note": "trap",
+      "status": "ok",
+      "error_type": null,
+      "error": null,
+      "answer": "Both papers show that adding more retrieved documents does **not** guarantee a continuously better generated answer.\n\n*RAG* evaluates two retrieval‑augmented generators. For **RAG‑Sequence**, performance on the NaturalQuestions open‑domain QA benchmark rises monotonically as more documents are retrieved at test time — the exact‑match score keeps improving up to the largest number examined — whereas **RAG‑Token** improves only up to about ten retrieved documents and then plateaus or declines (e.g., Rouge‑L continues to rise while Bleu‑1 drops) [3]. Thus the benefit of more documents depends on the model variant and the evaluation metric.\n\n*Lost in the Middle* (the “lost in memory” study) varies the number of retrieved passages that include a single answer‑containing document among many distractors. Their results show that model performance **saturates** well before the retriever’s recall does; adding further documents yields little or no gain and even harms the reader’s ability to use the extra information [9, 8]. The authors also randomize distractor order to rule out positional biases, confirming that the lack of improvement is not an artifact of document ordering.\n\n**Scope comparison**: RAG’s findings are limited to open‑domain QA with two specific generation architectures and report metric‑specific trends (monotonic improvement for RAG‑Sequence, a peak at ten docs for RAG‑Token). Lost in the Middle examines a more controlled multi‑document QA setting where exactly one document is relevant, and demonstrates early performance saturation across several LLM back‑ends, highlighting a general difficulty in exploiting many retrieved passages. Both conclude that more retrieved documents are not universally beneficial, but they differ in task setup, model families, and the point at which additional context stops helping.",
+      "citations_normalized": false,
+      "valid_citations": [
+        3,
+        8,
+        9
+      ],
+      "invalid_citations": [],
+      "all_citations_valid": true,
+      "no_citations": false,
+      "cited_sources": [
+        {
+          "number": 3,
+          "filename": "rag.pdf",
+          "page": 8,
+          "chunk_index": 65
+        },
+        {
+          "number": 8,
+          "filename": "lost in memory.pdf",
+          "page": 3,
+          "chunk_index": 26
+        },
+        {
+          "number": 9,
+          "filename": "lost in memory.pdf",
+          "page": 10,
+          "chunk_index": 80
+        }
+      ],
+      "cites_expected_source": true,
+      "cites_each_expected_source": true,
+      "cites_expected_page": null
+    }
+  ]
+}

@@ -1,0 +1,399 @@
+{
+  "evaluation": "citation validity",
+  "timestamp": "2026-12-06T07:06:16.454456+00:00",
+  "config": {
+    "model": "openai/gpt-oss-120b",
+    "mode": "answer",
+    "top_k": 10,
+    "data_dir": "D:\\research_memory_agent\\test-store-v2",
+    "questions_file": "D:\\research_memory_agent\\eval\\questions.json"
+  },
+  "metrics": {
+    "questions": 25,
+    "answers": 3,
+    "failures": 22,
+    "page_eligible_answers": 3,
+    "all_citations_valid_share": 0.6666666666666666,
+    "no_citations_share": 0.3333333333333333,
+    "cites_expected_source_share": 0.6666666666666666,
+    "cites_expected_page_share": 0.6666666666666666
+  },
+  "questions": [
+    {
+      "question": "What limitation of conventional language models is MemGPT designed to address, and what operating-system concept inspires its solution?",
+      "type": "single",
+      "expected_sources": [
+        "memgpt.pdf"
+      ],
+      "id": "M1",
+      "expected_pages": [
+        1,
+        2
+      ],
+      "answer": "MemGPT is built to overcome the **finite‑context limitation** of conventional large language models – the fact that LLMs can only attend to a limited number of tokens (e.g., an 8 k‑token window), which hampers tasks such as long‑document analysis and multi‑session conversation [1].  \nIts solution is inspired by the **operating‑system memory hierarchy** (including paging‑style management of main and external context), using an OS‑like multi‑level memory architecture and control flow to give the illusion of a much larger context for the LLM [2, 9].\n\n## Memory Synthesis  \nMemGPT targets the restricted context window of standard LLMs, and it draws on the OS concept of a hierarchical, paged memory system to extend effective context length.",
+      "error": null,
+      "valid_citations": [
+        1,
+        2,
+        9
+      ],
+      "invalid_citations": [],
+      "all_citations_valid": true,
+      "no_citations": false,
+      "cited_sources": [
+        {
+          "number": 1,
+          "filename": "memgpt.pdf",
+          "page": 2,
+          "chunk_index": 13
+        },
+        {
+          "number": 2,
+          "filename": "memgpt.pdf",
+          "page": 8,
+          "chunk_index": 80
+        },
+        {
+          "number": 9,
+          "filename": "memgpt.pdf",
+          "page": 8,
+          "chunk_index": 82
+        }
+      ],
+      "cites_expected_source": true,
+      "cites_expected_page": true
+    },
+    {
+      "question": "What are the three sections of MemGPT's main context, and what is the purpose of the working context?",
+      "type": "single",
+      "expected_sources": [
+        "memgpt.pdf"
+      ],
+      "id": "M2",
+      "expected_pages": [
+        2
+      ],
+      "answer": "**Three sections of MemGPT’s main context**\n\n1. **System instructions** – a read‑only static block that defines the MemGPT control flow and how its functions should be used.  \n2. **Working context** – a fixed‑size read/write block of unstructured text that can only be modified via MemGPT function calls.  \n3. **FIFO Queue** – a first‑in‑first‑out buffer that holds additional tokens and helps manage context overflow.  \n\nThese three sections are explicitly listed as the contiguous parts of the prompt tokens in MemGPT [1].\n\n**Purpose of the working context**\n\nThe working context serves as a mutable storage area within the main context where the LLM can keep “key facts, preferences, and other important information” during a conversation. It is a fixed‑size read/write region that is updated only through MemGPT’s function calls, allowing the system to maintain and modify essential contextual knowledge as the dialogue progresses [5].\n\n## Memory Synthesis\nMemGPT’s main context is divided into system instructions, a working context, and a FIFO queue. The working context is a writable, fixed‑size block used to store crucial conversational facts and preferences, and it can only be altered via MemGPT’s function calls.",
+      "error": null,
+      "valid_citations": [
+        1,
+        5
+      ],
+      "invalid_citations": [],
+      "all_citations_valid": true,
+      "no_citations": false,
+      "cited_sources": [
+        {
+          "number": 1,
+          "filename": "memgpt.pdf",
+          "page": 2,
+          "chunk_index": 16
+        },
+        {
+          "number": 5,
+          "filename": "memgpt.pdf",
+          "page": 2,
+          "chunk_index": 17
+        }
+      ],
+      "cites_expected_source": true,
+      "cites_expected_page": true
+    },
+    {
+      "question": "What happens when MemGPT's prompt reaches its warning-token threshold and then its flush-token threshold?",
+      "type": "single",
+      "expected_sources": [
+        "memgpt.pdf"
+      ],
+      "id": "M3",
+      "expected_pages": [
+        3
+      ],
+      "answer": "When the number of prompt tokens grows past the **warning‑token threshold** (about 70 % of the LLM’s context window), MemGPT’s queue manager injects a system‑level “memory‑pressure” warning into the prompt. This warning alerts the LLM that a queue eviction is imminent and gives it an opportunity to use MemGPT functions to move important items from the FIFO queue into the working context or archival storage before overflow occurs【1】.\n\nIf the prompt continues to grow and reaches the **flush‑token threshold** (the full context window, ≈ 100 %), the queue manager performs an actual flush: it evicts a defined portion of the FIFO queue (e.g., 50 % of the window), generates a recursive summary of the evicted messages, and frees space in the prompt for new content【4】.\n\n## Memory Synthesis\nMemGPT first issues a “memory pressure” warning when the prompt hits ~70 % of its token limit, allowing the model to preserve key information. If the limit is reached, it automatically flushes part of the FIFO queue, summarizing and evicting older messages to reclaim context space.",
+      "error": null,
+      "valid_citations": [],
+      "invalid_citations": [],
+      "all_citations_valid": false,
+      "no_citations": true,
+      "cited_sources": [],
+      "cites_expected_source": false,
+      "cites_expected_page": false
+    },
+    {
+      "question": "How does MemGPT use function calls and function chaining to retrieve information that is outside the current context window?",
+      "type": "single",
+      "expected_sources": [
+        "memgpt.pdf"
+      ],
+      "id": "M4",
+      "expected_pages": [
+        3,
+        4
+      ],
+      "answer": "",
+      "error": "Groq's rate limit was reached. Wait a moment and try again."
+    },
+    {
+      "question": "What does MemGPT's nested key-value retrieval task test, and how did MemGPT with GPT-4 perform as nesting depth increased?",
+      "type": "single",
+      "expected_sources": [
+        "memgpt.pdf"
+      ],
+      "id": "M5",
+      "expected_pages": [
+        7,
+        8
+      ],
+      "answer": "",
+      "error": "Groq's rate limit was reached. Wait a moment and try again."
+    },
+    {
+      "question": "In the original RAG architecture, what components provide parametric memory and non-parametric memory?",
+      "type": "single",
+      "expected_sources": [
+        "rag.pdf"
+      ],
+      "id": "R1",
+      "expected_pages": [
+        1,
+        2
+      ],
+      "answer": "",
+      "error": "Groq's rate limit was reached. Wait a moment and try again."
+    },
+    {
+      "question": "What is the key difference between RAG-Sequence and RAG-Token in how retrieved documents contribute to generating an answer?",
+      "type": "single",
+      "expected_sources": [
+        "rag.pdf"
+      ],
+      "id": "R2",
+      "expected_pages": [
+        3
+      ],
+      "answer": "",
+      "error": "Groq's rate limit was reached. Wait a moment and try again."
+    },
+    {
+      "question": "How does the DPR retriever represent a query and a document, and what search operation is used to select the top-k documents?",
+      "type": "single",
+      "expected_sources": [
+        "rag.pdf"
+      ],
+      "id": "R3",
+      "expected_pages": [
+        3
+      ],
+      "answer": "",
+      "error": "Groq's rate limit was reached. Wait a moment and try again."
+    },
+    {
+      "question": "During RAG training, which components are fine-tuned, and which document-side component and index are kept fixed?",
+      "type": "single",
+      "expected_sources": [
+        "rag.pdf"
+      ],
+      "id": "R4",
+      "expected_pages": [
+        4
+      ],
+      "answer": "",
+      "error": "Groq's rate limit was reached. Wait a moment and try again."
+    },
+    {
+      "question": "What does the FEVER fact-verification task ask a model to classify, and what evidence-related challenge does the paper highlight?",
+      "type": "single",
+      "expected_sources": [
+        "rag.pdf"
+      ],
+      "id": "R5",
+      "expected_pages": [
+        5
+      ],
+      "answer": "",
+      "error": "Groq's rate limit was reached. Wait a moment and try again."
+    },
+    {
+      "question": "What is the main finding of Lost in the Middle about the position of relevant information in a long input context?",
+      "type": "single",
+      "expected_sources": [
+        "lost in memory.pdf"
+      ],
+      "id": "L1",
+      "expected_pages": [
+        1,
+        2,
+        7
+      ],
+      "answer": "",
+      "error": "Groq's rate limit was reached. Wait a moment and try again."
+    },
+    {
+      "question": "How is the paper's multi-document question-answering experiment constructed, and how do the researchers control the position of the answer-bearing document?",
+      "type": "single",
+      "expected_sources": [
+        "lost in memory.pdf"
+      ],
+      "id": "L2",
+      "expected_pages": [
+        3
+      ],
+      "answer": "",
+      "error": "Groq's rate limit was reached. Wait a moment and try again."
+    },
+    {
+      "question": "What is the synthetic key-value retrieval task in Lost in the Middle, and why does it use randomly generated UUIDs?",
+      "type": "single",
+      "expected_sources": [
+        "lost in memory.pdf"
+      ],
+      "id": "L3",
+      "expected_pages": [
+        6
+      ],
+      "answer": "",
+      "error": "Groq's rate limit was reached. Wait a moment and try again."
+    },
+    {
+      "question": "What effect did query-aware contextualization have on synthetic key-value retrieval compared with multi-document question answering?",
+      "type": "single",
+      "expected_sources": [
+        "lost in memory.pdf"
+      ],
+      "id": "L4",
+      "expected_pages": [
+        8
+      ],
+      "answer": "",
+      "error": "Groq's rate limit was reached. Wait a moment and try again."
+    },
+    {
+      "question": "What did the paper find when the number of retrieved documents increased from 20 to 50 in its open-domain QA case study?",
+      "type": "single",
+      "expected_sources": [
+        "lost in memory.pdf"
+      ],
+      "id": "L5",
+      "expected_pages": [
+        3,
+        10
+      ],
+      "answer": "",
+      "error": "Groq's rate limit was reached. Wait a moment and try again."
+    },
+    {
+      "question": "How do MemGPT and Lost in the Middle characterize the challenge of working with long context, and what different response or implication does each paper offer?",
+      "type": "multi",
+      "expected_sources": [
+        "memgpt.pdf",
+        "lost in memory.pdf"
+      ],
+      "id": "X1",
+      "answer": "",
+      "error": "Groq's rate limit was reached. Wait a moment and try again."
+    },
+    {
+      "question": "How does the external memory used by the original RAG architecture differ from the external context and storage hierarchy used by MemGPT?",
+      "type": "multi",
+      "expected_sources": [
+        "rag.pdf",
+        "memgpt.pdf"
+      ],
+      "id": "X2",
+      "answer": "",
+      "error": "Groq's rate limit was reached. Wait a moment and try again."
+    },
+    {
+      "question": "How do the RAG paper and Lost in the Middle paper differ in what they investigate about retrieving documents and using retrieved context?",
+      "type": "multi",
+      "expected_sources": [
+        "rag.pdf",
+        "lost in memory.pdf"
+      ],
+      "id": "X3",
+      "answer": "",
+      "error": "Groq's rate limit was reached. Wait a moment and try again."
+    },
+    {
+      "question": "Compare how MemGPT and RAG decide which external information is brought into the language model's context.",
+      "type": "multi",
+      "expected_sources": [
+        "memgpt.pdf",
+        "rag.pdf"
+      ],
+      "id": "X4",
+      "answer": "",
+      "error": "Groq's rate limit was reached. Wait a moment and try again."
+    },
+    {
+      "question": "What do the RAG and Lost in the Middle papers report about the effect of increasing the number of retrieved documents, and why should their findings not be treated as a direct contradiction?",
+      "type": "multi",
+      "expected_sources": [
+        "rag.pdf",
+        "lost in memory.pdf"
+      ],
+      "id": "X5",
+      "answer": "",
+      "error": "Groq's rate limit was reached. Wait a moment and try again."
+    },
+    {
+      "question": "What complementary limitations of simply relying on a larger context window are discussed by MemGPT and Lost in the Middle?",
+      "type": "multi",
+      "expected_sources": [
+        "memgpt.pdf",
+        "lost in memory.pdf"
+      ],
+      "id": "X6",
+      "answer": "",
+      "error": "Groq's rate limit was reached. Wait a moment and try again."
+    },
+    {
+      "question": "Compare the kinds of retrieval or memory tasks used to evaluate MemGPT, the original RAG model, and Lost in the Middle.",
+      "type": "multi",
+      "expected_sources": [
+        "memgpt.pdf",
+        "rag.pdf",
+        "lost in memory.pdf"
+      ],
+      "id": "X7",
+      "answer": "",
+      "error": "Groq's rate limit was reached. Wait a moment and try again."
+    },
+    {
+      "question": "Do MemGPT and Lost in the Middle claim that increasing a model's context window by itself guarantees reliable use of all information? Explain each paper's position.",
+      "type": "multi",
+      "expected_sources": [
+        "memgpt.pdf",
+        "lost in memory.pdf"
+      ],
+      "id": "T1",
+      "note": "trap",
+      "answer": "",
+      "error": "Groq's rate limit was reached. Wait a moment and try again."
+    },
+    {
+      "question": "Do the RAG and MemGPT papers both describe ways to supplement a language model with information stored outside its model parameters or immediate prompt context? Explain how their approaches differ.",
+      "type": "multi",
+      "expected_sources": [
+        "rag.pdf",
+        "memgpt.pdf"
+      ],
+      "id": "T2",
+      "note": "trap",
+      "answer": "",
+      "error": "Groq's rate limit was reached. Wait a moment and try again."
+    },
+    {
+      "question": "Do RAG and Lost in the Middle establish that adding more retrieved documents always improves a generated answer? Compare the scope of their findings.",
+      "type": "multi",
+      "expected_sources": [
+        "rag.pdf",
+        "lost in memory.pdf"
+      ],
+      "id": "T3",
+      "note": "trap",
+      "answer": "",
+      "error": "Groq's rate limit was reached. Wait a moment and try again."
+    }
+  ]
+}

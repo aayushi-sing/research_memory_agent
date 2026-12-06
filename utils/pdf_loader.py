@@ -23,12 +23,14 @@ def extract_text(file_path: str) -> str:
         raise ValueError(f"Unsupported file type: {suffix}")
 
 
-def _extract_pdf(path: Path) -> str:
-    text_parts = []
+def extract_pages(path: str | Path) -> list[tuple[int, str]]:
+    """Read PDF text in page order, retaining one-based page numbers."""
     with fitz.open(str(path)) as doc:
-        for page in doc:
-            text_parts.append(page.get_text())
-    text = "\n".join(text_parts).strip()
+        return [(number, page.get_text()) for number, page in enumerate(doc, start=1)]
+
+
+def _extract_pdf(path: Path) -> str:
+    text = "\n".join(text for _, text in extract_pages(path)).strip()
     if not text:
         raise ValueError(f"No text could be extracted from {path.name}. It may be a scanned image PDF.")
     return text

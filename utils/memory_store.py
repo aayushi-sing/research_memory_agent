@@ -7,8 +7,9 @@ Handles adding documents, querying, and deletion.
 import os
 import chromadb
 import json
+import warnings
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import List, Dict, Optional
 
 from utils.embeddings import get_embedding_function
@@ -19,6 +20,13 @@ DATA_DIR      = os.getenv("DATA_DIR", ".")
 CHROMA_PATH   = f"{DATA_DIR}/chroma_db"
 REGISTRY_FILE = f"{DATA_DIR}/registry.json"
 COLLECTION    = "research_memory"
+# Chroma metadata values cannot be None. Older records may omit page entirely.
+NO_PAGE = -1
+
+
+def _utc_timestamp() -> str:
+    # Keep the existing naive UTC ISO format used by registry and timeline readers.
+    return datetime.now(timezone.utc).replace(tzinfo=None).isoformat()
 
 # ── Singletons ──────────────────────────────────────────────────────
 
@@ -71,7 +79,8 @@ def add_document(doc_id: str, chunks: List[Dict]) -> int:
             "doc_id":      c["doc_id"],
             "filename":    c["filename"],
             "chunk_index": c["chunk_index"],
-            "uploaded_at": datetime.utcnow().isoformat(),
+            "page":        c.get("page") if c.get("page") is not None else NO_PAGE,
+            "uploaded_at": _utc_timestamp(),
         }
         for c in chunks
     ]
@@ -89,7 +98,7 @@ def register_document(doc_id: str, filename: str, chunks: int, preview: str):
         "doc_id":      doc_id,
         "filename":    filename,
         "chunks":      chunks,
-        "uploaded_at": datetime.utcnow().isoformat(),
+        "uploaded_at": _utc_timestamp(),
         "preview":     preview[:400],
     })
     _save_registry(reg)
@@ -110,11 +119,16 @@ def delete_document(doc_id: str):
 
 # ── Read / query operations ──────────────────────────────────────────
 
+def _read_page(metadata: Dict) -> Optional[int]:
+    page = metadata.get("page", NO_PAGE)
+    return None if page == NO_PAGE else page
+
+
 def query_chunks(query_text: str, top_k: int = 10) -> List[Dict]:
     """
     Semantic search. Returns list of:
-      {text, filename, doc_id, chunk_index, score}
-    Score is 0-1 (higher = more relevant).
+      {text, filename, doc_id, chunk_index, score, distance, page}
+    Score is 1 minus distance, rounded to four decimal places.
     """
     col = _get_collection()
     n = min(top_k, col.count())
@@ -133,9 +147,65 @@ def query_chunks(query_text: str, top_k: int = 10) -> List[Dict]:
             "doc_id":      m["doc_id"],
             "chunk_index": m["chunk_index"],
             "score":       round(1 - dist, 4),
+            "distance":    dist,
+            "page":        _read_page(m),
         }
         for doc, m, dist in zip(docs, metas, distances)
     ]
+
+
+def query_chunks_grouped(
+    question: str, pool_k: int = 100, max_docs: int = 4, per_doc: int = 3
+) -> List[Dict]:
+    """Limit documents and chunks per document within a globally ranked pool."""
+    if min(pool_k, max_docs, per_doc) <= 0:
+        return []
+
+    selected = []
+    counts = {}
+    for rank, chunk in enumerate(query_chunks(question, top_k=pool_k), start=1):
+        doc_id = chunk["doc_id"]
+        if doc_id not in counts:
+            if len(counts) == max_docs:
+                continue
+            # First appearance is this document's best global rank.
+            counts[doc_id] = 0
+        if counts[doc_id] < per_doc:
+            selected.append({**chunk, "global_rank": rank})
+            counts[doc_id] += 1
+    return selected
+
+
+def query_chunks_for_documents(question, doc_filenames, per_doc=4) -> List[Dict]:
+    """Search each selected filename independently and merge by raw distance."""
+    filenames = list(dict.fromkeys(doc_filenames))
+    if not filenames or per_doc <= 0:
+        return []
+
+    col = _get_collection()
+    chunks = []
+    for filename in filenames:
+        where = {"filename": filename}
+        # Fetch at most per_doc IDs to cap the search for short documents.
+        matches = col.get(where=where, limit=per_doc, include=[])
+        if not matches["ids"]:
+            warnings.warn(f"No indexed chunks found for selected filename {filename!r}.",
+                          stacklevel=2)
+            continue
+        result = col.query(query_texts=[question], n_results=len(matches["ids"]), where=where)
+        for text, metadata, distance in zip(
+            result["documents"][0], result["metadatas"][0], result["distances"][0]
+        ):
+            chunks.append({
+                "text": text,
+                "filename": metadata["filename"],
+                "doc_id": metadata["doc_id"],
+                "chunk_index": metadata["chunk_index"],
+                "score": round(1 - distance, 4),
+                "distance": distance,
+                "page": _read_page(metadata),
+            })
+    return sorted(chunks, key=lambda chunk: chunk["distance"])
 
 
 def total_chunks() -> int:

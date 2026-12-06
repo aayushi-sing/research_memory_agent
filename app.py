@@ -9,17 +9,20 @@ from dotenv import load_dotenv
 
 load_dotenv()  # loads GROQ_API_KEY from .env
 
-if "GROQ_API_KEY" in st.secrets:
-    os.environ["GROQ_API_KEY"] = st.secrets["GROQ_API_KEY"]
+try:
+    if "GROQ_API_KEY" in st.secrets:
+        os.environ["GROQ_API_KEY"] = st.secrets["GROQ_API_KEY"]
+except Exception:
+    pass  # No secrets.toml locally; fall back to .env via load_dotenv()
 
 # ── Util imports ─────────────────────────────────────────────────────
-from utils.pdf_loader    import extract_text
-from utils.chunker       import chunk_with_metadata
+from utils.chunker       import chunk_file_with_metadata
 from utils.memory_store  import (
     add_document, register_document, delete_document,
     query_chunks, load_registry, total_chunks,
 )
-from utils.query_engine  import run_query
+from utils.query_engine  import run_query, source_label
+from utils.retrieval_router import retrieve_for_mode
 from utils.reasoning     import extract_concepts_from_chunks, find_shared_concepts
 from utils.graph_builder import build_graph, render_graph_html, graph_stats
 from utils.timeline      import build_timeline_from_registry, render_timeline_html, log_event
@@ -143,9 +146,8 @@ with st.sidebar:
                     with open(save_path, "wb") as fh:
                         fh.write(f.read())
                     try:
-                        text   = extract_text(save_path)
                         doc_id = str(uuid.uuid4())
-                        chunks = chunk_with_metadata(text, f.name, doc_id)
+                        text, chunks = chunk_file_with_metadata(save_path, f.name, doc_id)
                         add_document(doc_id, chunks)
                         register_document(doc_id, f.name, len(chunks), text)
                         log_event("upload", f"Uploaded: {f.name}", f"{len(chunks)} chunks")
@@ -279,6 +281,21 @@ with tab_query:
         unsafe_allow_html=True,
     )
 
+    selected_filenames = []
+    if mode in ("connect", "contradict"):
+        filenames = list(dict.fromkeys(doc["filename"] for doc in registry))
+        selected_filenames = st.multiselect(
+            "Documents to compare",
+            filenames,
+            default=filenames if len(filenames) <= 4 else [],
+            max_selections=6,
+            help="Select up to 6 documents.",
+        )
+        if len(filenames) > 4 and not selected_filenames:
+            st.caption("Choose at least two documents to compare.")
+        if len(selected_filenames) == 6:
+            st.caption("Maximum of 6 documents selected.")
+
     st.markdown("#### Ask Your Memory")
     placeholders = {
         "answer":     "What is the main argument across these papers?",
@@ -342,21 +359,37 @@ with tab_query:
             render_log(step_i)
             time.sleep(0.22)
 
-        chunks = query_chunks(query, top_k=10)
+        chunks, warning = retrieve_for_mode(mode, query, selected_filenames)
         log_placeholder.empty()
+        if warning:
+            st.warning(warning)
 
         if not chunks:
             st.error("No relevant memory found. Try uploading more documents.")
             st.stop()
 
-        answer = run_query(query, chunks, mode)
+        result = run_query(query, chunks, mode)
+        if result.error:
+            st.error(result.error)
+            st.stop()
         log_event(mode, f"{icon} {query[:60]}", f"{len(chunks)} chunks retrieved")
 
         st.markdown("---")
 
         # ── Answer ────────────────────────────────────────────────────
         st.markdown(f"### {icon} Memory Synthesis")
-        st.markdown(f"<div class='mem-card'>{answer}</div>", unsafe_allow_html=True)
+        st.markdown(f"<div class='mem-card'>{result.answer}</div>", unsafe_allow_html=True)
+
+        if result.citations.invalid:
+            numbers = ", ".join(str(number) for number in sorted(result.citations.invalid))
+            st.warning(f"Citation numbers outside the source list: {numbers}.")
+        elif result.citations.no_citations:
+            st.warning("The answer contains no numbered citations.")
+
+        st.markdown("### Sources")
+        for source in result.sources:
+            with st.expander(source_label(source)):
+                st.text(source["text"])
 
         # Source badges
         source_chips = " ".join(
@@ -398,11 +431,12 @@ with tab_query:
         # ── Retrieved chunks ──────────────────────────────────────────
         with st.expander(f" View {len(chunks)} retrieved memory chunks"):
             for c in chunks:
+                page_label = f" · p. {c['page']}" if c["page"] is not None else ""
                 st.markdown(
                     f"<div class='chunk-card'>"
                     f"<span class='badge-score'>{int(c['score']*100)}%</span>"
                     f"<span class='badge-source'>{c['filename']}</span>"
-                    f" chunk {c['chunk_index']}<br><br>{c['text'][:400]}…"
+                    f"{page_label} chunk {c['chunk_index']}<br><br>{c['text'][:400]}…"
                     f"</div>",
                     unsafe_allow_html=True,
                 )

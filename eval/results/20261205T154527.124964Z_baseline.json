@@ -1,0 +1,1517 @@
+{
+  "timestamp": "2026-12-05T15:45:27.124964+00:00",
+  "label": "baseline",
+  "config": {
+    "chunk_size": 600,
+    "chunk_overlap": 120,
+    "top_k": 10,
+    "document_count": 3,
+    "total_chunks": 392,
+    "git_commit": "73511218ede30422980ee54e4c858ebce919908d",
+    "data_dir": "D:\\research_memory_agent\\test-store",
+    "questions_file": "D:\\research_memory_agent\\eval\\questions.json"
+  },
+  "questions": [
+    {
+      "question": "What limitation of conventional language models is MemGPT designed to address, and what operating-system concept inspires its solution?",
+      "type": "single",
+      "expected_sources": [
+        "memgpt.pdf"
+      ],
+      "id": "M1",
+      "latency_ms": 366.7254000001776,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 2,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 3,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 4,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 5,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 6,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 7,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 8,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 9,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 10,
+          "filename": "memgpt.pdf"
+        }
+      ],
+      "expected_source": "memgpt.pdf",
+      "first_match_rank": 1,
+      "hits": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "What are the three sections of MemGPT's main context, and what is the purpose of the working context?",
+      "type": "single",
+      "expected_sources": [
+        "memgpt.pdf"
+      ],
+      "id": "M2",
+      "latency_ms": 51.830799999606825,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 2,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 3,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 4,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 5,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 6,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 7,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 8,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 9,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 10,
+          "filename": "memgpt.pdf"
+        }
+      ],
+      "expected_source": "memgpt.pdf",
+      "first_match_rank": 1,
+      "hits": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "What happens when MemGPT's prompt reaches its warning-token threshold and then its flush-token threshold?",
+      "type": "single",
+      "expected_sources": [
+        "memgpt.pdf"
+      ],
+      "id": "M3",
+      "latency_ms": 61.47000000009939,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 2,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 3,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 4,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 5,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 6,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 7,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 8,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 9,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 10,
+          "filename": "memgpt.pdf"
+        }
+      ],
+      "expected_source": "memgpt.pdf",
+      "first_match_rank": 1,
+      "hits": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "How does MemGPT use function calls and function chaining to retrieve information that is outside the current context window?",
+      "type": "single",
+      "expected_sources": [
+        "memgpt.pdf"
+      ],
+      "id": "M4",
+      "latency_ms": 65.08729999995921,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 2,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 3,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 4,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 5,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 6,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 7,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 8,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 9,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 10,
+          "filename": "memgpt.pdf"
+        }
+      ],
+      "expected_source": "memgpt.pdf",
+      "first_match_rank": 1,
+      "hits": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "What does MemGPT's nested key-value retrieval task test, and how did MemGPT with GPT-4 perform as nesting depth increased?",
+      "type": "single",
+      "expected_sources": [
+        "memgpt.pdf"
+      ],
+      "id": "M5",
+      "latency_ms": 54.20009999988906,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 2,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 3,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 4,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 5,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 6,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 7,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 8,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 9,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 10,
+          "filename": "memgpt.pdf"
+        }
+      ],
+      "expected_source": "memgpt.pdf",
+      "first_match_rank": 1,
+      "hits": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "In the original RAG architecture, what components provide parametric memory and non-parametric memory?",
+      "type": "single",
+      "expected_sources": [
+        "rag.pdf"
+      ],
+      "id": "R1",
+      "latency_ms": 52.19120000037947,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 2,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 3,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 4,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 5,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 6,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 7,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 8,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 9,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 10,
+          "filename": "rag.pdf"
+        }
+      ],
+      "expected_source": "rag.pdf",
+      "first_match_rank": 1,
+      "hits": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "What is the key difference between RAG-Sequence and RAG-Token in how retrieved documents contribute to generating an answer?",
+      "type": "single",
+      "expected_sources": [
+        "rag.pdf"
+      ],
+      "id": "R2",
+      "latency_ms": 45.442400000411,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 2,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 3,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 4,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 5,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 6,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 7,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 8,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 9,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 10,
+          "filename": "rag.pdf"
+        }
+      ],
+      "expected_source": "rag.pdf",
+      "first_match_rank": 1,
+      "hits": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "How does the DPR retriever represent a query and a document, and what search operation is used to select the top-k documents?",
+      "type": "single",
+      "expected_sources": [
+        "rag.pdf"
+      ],
+      "id": "R3",
+      "latency_ms": 61.00760000026639,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 2,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 3,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 4,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 5,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 6,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 7,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 8,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 9,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 10,
+          "filename": "rag.pdf"
+        }
+      ],
+      "expected_source": "rag.pdf",
+      "first_match_rank": 2,
+      "hits": {
+        "1": false,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "reciprocal_rank": 0.5
+    },
+    {
+      "question": "During RAG training, which components are fine-tuned, and which document-side component and index are kept fixed?",
+      "type": "single",
+      "expected_sources": [
+        "rag.pdf"
+      ],
+      "id": "R4",
+      "latency_ms": 50.606299999799376,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 2,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 3,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 4,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 5,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 6,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 7,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 8,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 9,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 10,
+          "filename": "rag.pdf"
+        }
+      ],
+      "expected_source": "rag.pdf",
+      "first_match_rank": 1,
+      "hits": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "What does the FEVER fact-verification task ask a model to classify, and what evidence-related challenge does the paper highlight?",
+      "type": "single",
+      "expected_sources": [
+        "rag.pdf"
+      ],
+      "id": "R5",
+      "latency_ms": 67.87080000003698,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 2,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 3,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 4,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 5,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 6,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 7,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 8,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 9,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 10,
+          "filename": "rag.pdf"
+        }
+      ],
+      "expected_source": "rag.pdf",
+      "first_match_rank": 1,
+      "hits": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "What is the main finding of Lost in the Middle about the position of relevant information in a long input context?",
+      "type": "single",
+      "expected_sources": [
+        "lost in memory.pdf"
+      ],
+      "id": "L1",
+      "latency_ms": 58.484499999849504,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 2,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 3,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 4,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 5,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 6,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 7,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 8,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 9,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 10,
+          "filename": "lost in memory.pdf"
+        }
+      ],
+      "expected_source": "lost in memory.pdf",
+      "first_match_rank": 1,
+      "hits": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "How is the paper's multi-document question-answering experiment constructed, and how do the researchers control the position of the answer-bearing document?",
+      "type": "single",
+      "expected_sources": [
+        "lost in memory.pdf"
+      ],
+      "id": "L2",
+      "latency_ms": 66.43029999986538,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 2,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 3,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 4,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 5,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 6,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 7,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 8,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 9,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 10,
+          "filename": "lost in memory.pdf"
+        }
+      ],
+      "expected_source": "lost in memory.pdf",
+      "first_match_rank": 1,
+      "hits": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "What is the synthetic key-value retrieval task in Lost in the Middle, and why does it use randomly generated UUIDs?",
+      "type": "single",
+      "expected_sources": [
+        "lost in memory.pdf"
+      ],
+      "id": "L3",
+      "latency_ms": 44.85619999968549,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 2,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 3,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 4,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 5,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 6,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 7,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 8,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 9,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 10,
+          "filename": "lost in memory.pdf"
+        }
+      ],
+      "expected_source": "lost in memory.pdf",
+      "first_match_rank": 4,
+      "hits": {
+        "1": false,
+        "3": false,
+        "5": true,
+        "10": true
+      },
+      "reciprocal_rank": 0.25
+    },
+    {
+      "question": "What effect did query-aware contextualization have on synthetic key-value retrieval compared with multi-document question answering?",
+      "type": "single",
+      "expected_sources": [
+        "lost in memory.pdf"
+      ],
+      "id": "L4",
+      "latency_ms": 44.96369999969829,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 2,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 3,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 4,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 5,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 6,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 7,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 8,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 9,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 10,
+          "filename": "lost in memory.pdf"
+        }
+      ],
+      "expected_source": "lost in memory.pdf",
+      "first_match_rank": 1,
+      "hits": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "What did the paper find when the number of retrieved documents increased from 20 to 50 in its open-domain QA case study?",
+      "type": "single",
+      "expected_sources": [
+        "lost in memory.pdf"
+      ],
+      "id": "L5",
+      "latency_ms": 56.91039999965142,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 2,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 3,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 4,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 5,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 6,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 7,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 8,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 9,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 10,
+          "filename": "memgpt.pdf"
+        }
+      ],
+      "expected_source": "lost in memory.pdf",
+      "first_match_rank": 1,
+      "hits": {
+        "1": true,
+        "3": true,
+        "5": true,
+        "10": true
+      },
+      "reciprocal_rank": 1.0
+    },
+    {
+      "question": "How do MemGPT and Lost in the Middle characterize the challenge of working with long context, and what different response or implication does each paper offer?",
+      "type": "multi",
+      "expected_sources": [
+        "memgpt.pdf",
+        "lost in memory.pdf"
+      ],
+      "id": "X1",
+      "latency_ms": 50.82360000005792,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 2,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 3,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 4,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 5,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 6,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 7,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 8,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 9,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 10,
+          "filename": "memgpt.pdf"
+        }
+      ],
+      "matched_sources": [
+        "memgpt.pdf"
+      ],
+      "source_coverage": 0.5,
+      "full_coverage": false
+    },
+    {
+      "question": "How does the external memory used by the original RAG architecture differ from the external context and storage hierarchy used by MemGPT?",
+      "type": "multi",
+      "expected_sources": [
+        "rag.pdf",
+        "memgpt.pdf"
+      ],
+      "id": "X2",
+      "latency_ms": 57.75720000019646,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 2,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 3,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 4,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 5,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 6,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 7,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 8,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 9,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 10,
+          "filename": "memgpt.pdf"
+        }
+      ],
+      "matched_sources": [
+        "memgpt.pdf"
+      ],
+      "source_coverage": 0.5,
+      "full_coverage": false
+    },
+    {
+      "question": "How do the RAG paper and Lost in the Middle paper differ in what they investigate about retrieving documents and using retrieved context?",
+      "type": "multi",
+      "expected_sources": [
+        "rag.pdf",
+        "lost in memory.pdf"
+      ],
+      "id": "X3",
+      "latency_ms": 74.47460000003048,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 2,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 3,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 4,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 5,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 6,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 7,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 8,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 9,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 10,
+          "filename": "lost in memory.pdf"
+        }
+      ],
+      "matched_sources": [
+        "rag.pdf",
+        "lost in memory.pdf"
+      ],
+      "source_coverage": 1.0,
+      "full_coverage": true
+    },
+    {
+      "question": "Compare how MemGPT and RAG decide which external information is brought into the language model's context.",
+      "type": "multi",
+      "expected_sources": [
+        "memgpt.pdf",
+        "rag.pdf"
+      ],
+      "id": "X4",
+      "latency_ms": 86.66420000008657,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 2,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 3,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 4,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 5,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 6,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 7,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 8,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 9,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 10,
+          "filename": "lost in memory.pdf"
+        }
+      ],
+      "matched_sources": [
+        "memgpt.pdf",
+        "rag.pdf"
+      ],
+      "source_coverage": 1.0,
+      "full_coverage": true
+    },
+    {
+      "question": "What do the RAG and Lost in the Middle papers report about the effect of increasing the number of retrieved documents, and why should their findings not be treated as a direct contradiction?",
+      "type": "multi",
+      "expected_sources": [
+        "rag.pdf",
+        "lost in memory.pdf"
+      ],
+      "id": "X5",
+      "latency_ms": 82.53819999981715,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 2,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 3,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 4,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 5,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 6,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 7,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 8,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 9,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 10,
+          "filename": "lost in memory.pdf"
+        }
+      ],
+      "matched_sources": [
+        "rag.pdf",
+        "lost in memory.pdf"
+      ],
+      "source_coverage": 1.0,
+      "full_coverage": true
+    },
+    {
+      "question": "What complementary limitations of simply relying on a larger context window are discussed by MemGPT and Lost in the Middle?",
+      "type": "multi",
+      "expected_sources": [
+        "memgpt.pdf",
+        "lost in memory.pdf"
+      ],
+      "id": "X6",
+      "latency_ms": 68.3086999997613,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 2,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 3,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 4,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 5,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 6,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 7,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 8,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 9,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 10,
+          "filename": "memgpt.pdf"
+        }
+      ],
+      "matched_sources": [
+        "memgpt.pdf"
+      ],
+      "source_coverage": 0.5,
+      "full_coverage": false
+    },
+    {
+      "question": "Compare the kinds of retrieval or memory tasks used to evaluate MemGPT, the original RAG model, and Lost in the Middle.",
+      "type": "multi",
+      "expected_sources": [
+        "memgpt.pdf",
+        "rag.pdf",
+        "lost in memory.pdf"
+      ],
+      "id": "X7",
+      "latency_ms": 70.58740000002217,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 2,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 3,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 4,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 5,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 6,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 7,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 8,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 9,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 10,
+          "filename": "memgpt.pdf"
+        }
+      ],
+      "matched_sources": [
+        "memgpt.pdf",
+        "rag.pdf"
+      ],
+      "source_coverage": 0.6666666666666666,
+      "full_coverage": false
+    },
+    {
+      "question": "Do MemGPT and Lost in the Middle claim that increasing a model's context window by itself guarantees reliable use of all information? Explain each paper's position.",
+      "type": "multi",
+      "expected_sources": [
+        "memgpt.pdf",
+        "lost in memory.pdf"
+      ],
+      "id": "T1",
+      "note": "trap",
+      "latency_ms": 54.704600000150094,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 2,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 3,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 4,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 5,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 6,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 7,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 8,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 9,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 10,
+          "filename": "memgpt.pdf"
+        }
+      ],
+      "matched_sources": [
+        "memgpt.pdf"
+      ],
+      "source_coverage": 0.5,
+      "full_coverage": false
+    },
+    {
+      "question": "Do the RAG and MemGPT papers both describe ways to supplement a language model with information stored outside its model parameters or immediate prompt context? Explain how their approaches differ.",
+      "type": "multi",
+      "expected_sources": [
+        "rag.pdf",
+        "memgpt.pdf"
+      ],
+      "id": "T2",
+      "note": "trap",
+      "latency_ms": 51.82019999983822,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "memgpt.pdf"
+        },
+        {
+          "rank": 2,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 3,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 4,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 5,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 6,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 7,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 8,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 9,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 10,
+          "filename": "lost in memory.pdf"
+        }
+      ],
+      "matched_sources": [
+        "rag.pdf",
+        "memgpt.pdf"
+      ],
+      "source_coverage": 1.0,
+      "full_coverage": true
+    },
+    {
+      "question": "Do RAG and Lost in the Middle establish that adding more retrieved documents always improves a generated answer? Compare the scope of their findings.",
+      "type": "multi",
+      "expected_sources": [
+        "rag.pdf",
+        "lost in memory.pdf"
+      ],
+      "id": "T3",
+      "note": "trap",
+      "latency_ms": 59.36789999987013,
+      "retrieved": [
+        {
+          "rank": 1,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 2,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 3,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 4,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 5,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 6,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 7,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 8,
+          "filename": "lost in memory.pdf"
+        },
+        {
+          "rank": 9,
+          "filename": "rag.pdf"
+        },
+        {
+          "rank": 10,
+          "filename": "lost in memory.pdf"
+        }
+      ],
+      "matched_sources": [
+        "rag.pdf",
+        "lost in memory.pdf"
+      ],
+      "source_coverage": 1.0,
+      "full_coverage": true
+    }
+  ],
+  "metrics": {
+    "single": {
+      "count": 15,
+      "hit_rate_at_k": {
+        "1": 0.8666666666666667,
+        "3": 0.9333333333333333,
+        "5": 1,
+        "10": 1
+      },
+      "mrr": 0.9166666666666666
+    },
+    "multi": {
+      "count": 10,
+      "mean_source_coverage": 0.7666666666666666,
+      "full_coverage_rate": 0.5
+    },
+    "latency_ms": {
+      "mean": 72.20494399996824,
+      "p95": 86.66420000008657
+    }
+  }
+}
