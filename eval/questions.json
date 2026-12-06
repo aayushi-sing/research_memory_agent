@@ -2,121 +2,106 @@
   {
     "id": "M1",
     "question": "What limitation of conventional language models is MemGPT designed to address, and what operating-system concept inspires its solution?",
-    "expected_sources": [
-      "memgpt.pdf"
-    ],
+    "expected_sources": ["memgpt.pdf"],
+    "expected_pages": [1, 2],
     "type": "single"
   },
   {
     "id": "M2",
     "question": "What are the three sections of MemGPT's main context, and what is the purpose of the working context?",
-    "expected_sources": [
-      "memgpt.pdf"
-    ],
+    "expected_sources": ["memgpt.pdf"],
+    "expected_pages": [2],
     "type": "single"
   },
   {
     "id": "M3",
     "question": "What happens when MemGPT's prompt reaches its warning-token threshold and then its flush-token threshold?",
-    "expected_sources": [
-      "memgpt.pdf"
-    ],
+    "expected_sources": ["memgpt.pdf"],
+    "expected_pages": [3],
     "type": "single"
   },
   {
     "id": "M4",
     "question": "How does MemGPT use function calls and function chaining to retrieve information that is outside the current context window?",
-    "expected_sources": [
-      "memgpt.pdf"
-    ],
+    "expected_sources": ["memgpt.pdf"],
+    "expected_pages": [3, 4],
     "type": "single"
   },
   {
     "id": "M5",
     "question": "What does MemGPT's nested key-value retrieval task test, and how did MemGPT with GPT-4 perform as nesting depth increased?",
-    "expected_sources": [
-      "memgpt.pdf"
-    ],
+    "expected_sources": ["memgpt.pdf"],
+    "expected_pages": [7, 8],
     "type": "single"
   },
-  {
+   {
     "id": "R1",
     "question": "In the original RAG architecture, what components provide parametric memory and non-parametric memory?",
-    "expected_sources": [
-      "rag.pdf"
-    ],
+    "expected_sources": ["rag.pdf"],
+    "expected_pages": [1],
     "type": "single"
   },
   {
     "id": "R2",
     "question": "What is the key difference between RAG-Sequence and RAG-Token in how retrieved documents contribute to generating an answer?",
-    "expected_sources": [
-      "rag.pdf"
-    ],
+    "expected_sources": ["rag.pdf"],
+    "expected_pages": [3],
     "type": "single"
   },
   {
     "id": "R3",
     "question": "How does the DPR retriever represent a query and a document, and what search operation is used to select the top-k documents?",
-    "expected_sources": [
-      "rag.pdf"
-    ],
+    "expected_sources": ["rag.pdf"],
+    "expected_pages": [3],
     "type": "single"
   },
   {
     "id": "R4",
     "question": "During RAG training, which components are fine-tuned, and which document-side component and index are kept fixed?",
-    "expected_sources": [
-      "rag.pdf"
-    ],
+    "expected_sources": ["rag.pdf"],
+    "expected_pages": [4],
     "type": "single"
   },
   {
     "id": "R5",
     "question": "What does the FEVER fact-verification task ask a model to classify, and what evidence-related challenge does the paper highlight?",
-    "expected_sources": [
-      "rag.pdf"
-    ],
+    "expected_sources": ["rag.pdf"],
+    "expected_pages": [5],
     "type": "single"
   },
   {
     "id": "L1",
     "question": "What is the main finding of Lost in the Middle about the position of relevant information in a long input context?",
-    "expected_sources": [
-      "lost in memory.pdf"
-    ],
+    "expected_sources": ["lost in memory.pdf"],
+    "expected_pages": [1, 2],
     "type": "single"
   },
   {
     "id": "L2",
     "question": "How is the paper's multi-document question-answering experiment constructed, and how do the researchers control the position of the answer-bearing document?",
-    "expected_sources": [
-      "lost in memory.pdf"
-    ],
+    "expected_sources": ["lost in memory.pdf"],
+    "expected_pages": [3],
     "type": "single"
   },
   {
     "id": "L3",
     "question": "What is the synthetic key-value retrieval task in Lost in the Middle, and why does it use randomly generated UUIDs?",
-    "expected_sources": [
-      "lost in memory.pdf"
-    ],
+    "expected_sources": ["lost in memory.pdf"],
+    "expected_pages": [6],
     "type": "single"
   },
   {
     "id": "L4",
     "question": "What effect did query-aware contextualization have on synthetic key-value retrieval compared with multi-document question answering?",
-    "expected_sources": [
-      "lost in memory.pdf"
-    ],
+    "expected_sources": ["lost in memory.pdf"],
+    "expected_pages": [8],
     "type": "single"
   },
   {
     "id": "L5",
     "question": "What did the paper find when the number of retrieved documents increased from 20 to 50 in its open-domain QA case study?",
-    "expected_sources": [
-      "lost in memory.pdf"
-    ],
+    "expected_sources": ["lost in memory.pdf"],
+    "expected_pages": [10],
     "type": "single"
   },
   {
