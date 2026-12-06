@@ -30,8 +30,10 @@ Evidence guidelines:
 - Prioritize primary claims, methods, experimental findings, and conclusions.
 - Do not infer claims that are unsupported by the retrieved evidence.
 - If the retrieved evidence does not support an answer, say so explicitly.
-- Cite each evidence-based claim using the supplied passage numbers in square
-  brackets, for example [2] or [1, 3]. Use only numbers assigned to passages.
+- Put citations immediately after the claim they support. Use exactly [n] or
+  [n, m] with the supplied passage numbers. Use no other citation style,
+  including 【】 brackets, † markers, or footnotes.
+- Example: The system stores older messages outside its active context [1, 3].
 
 For cross-document claims:
 - Evidence must come from at least two distinct source documents.
@@ -60,11 +62,8 @@ When multiple documents are relevant:
 Do not claim that an idea appears across all papers unless the retrieved
 evidence supports that claim across all relevant source documents.
 
-End the response with:
-
-## Memory Synthesis
-
-Summarize the strongest evidence-supported conclusion in 2-3 sentences.
+End with 2-3 sentences summarizing the strongest evidence-supported conclusion,
+without a separate heading.
 """,
 
     "connect": f"""
@@ -187,6 +186,12 @@ class QueryResult:
     sources: list[dict]
     citations: CitationValidation
     error: str | None = None
+    citations_normalized: bool = False
+
+
+def normalize_citations(answer: str) -> str:
+    """Convert fullwidth citation markers to numbered square brackets."""
+    return re.sub(r"【([0-9]+)(?:†[^【】\r\n]+)?】", r"[\1]", answer)
 
 
 def validate_citations(answer: str | None, source_numbers) -> CitationValidation:
@@ -246,7 +251,9 @@ def _format_context(sources: list[dict], chunks: List[Dict]) -> str:
     return "\n\n---\n\n".join(passages)
 
 
-def run_query(query: str, chunks: List[Dict], mode: str = "answer") -> QueryResult:
+def run_query(
+    query: str, chunks: List[Dict], mode: str = "answer", *, raise_api_errors: bool = False,
+) -> QueryResult:
     """Generate an answer and return the numbered evidence and citation validation."""
     query = query.strip()
     sources = _numbered_sources(chunks)
@@ -300,13 +307,15 @@ requested reasoning mode.
             temperature=TEMPERATURE,
             max_tokens=MAX_TOKENS,
         )
-    except AuthenticationError:
-        return failure("Groq rejected the API key. Check your GROQ_API_KEY.")
-    except RateLimitError:
-        return failure("Groq's rate limit was reached. Wait a moment and try again.")
-    except APIConnectionError:
-        return failure("Could not connect to Groq. Check your network connection and try again.")
-    except APIError:
+    except APIError as exc:
+        if raise_api_errors:
+            raise
+        if isinstance(exc, AuthenticationError):
+            return failure("Groq rejected the API key. Check your GROQ_API_KEY.")
+        if isinstance(exc, RateLimitError):
+            return failure("Groq's rate limit was reached. Wait a moment and try again.")
+        if isinstance(exc, APIConnectionError):
+            return failure("Could not connect to Groq. Check your network connection and try again.")
         return failure("Groq could not complete the request. Try again later.")
     except ValueError:
         return failure("Groq is not configured correctly. Check your GROQ_API_KEY.")
@@ -315,6 +324,7 @@ requested reasoning mode.
     if not content or not content.strip():
         return failure("The language model returned an empty response.")
 
-    answer = content.strip()
+    original = content.strip()
+    answer = normalize_citations(original)
     citations = validate_citations(answer, (source["number"] for source in sources))
-    return QueryResult(answer, sources, citations)
+    return QueryResult(answer, sources, citations, citations_normalized=answer != original)

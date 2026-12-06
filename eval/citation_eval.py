@@ -4,65 +4,157 @@ import argparse
 import json
 import os
 import sys
+import time
+from collections import Counter
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from functools import partial
+from math import isfinite
 from pathlib import Path
+
+from groq import APIConnectionError, APIStatusError
 
 EVAL_DIR = Path(__file__).resolve().parent
 
 
-def evaluate_citations(questions, retrieve, generate, top_k):
-    rows = []
-    for question in questions:
-        chunks = retrieve(question["question"], top_k=top_k)
-        result = generate(question["question"], chunks)
-        row = {**question, "answer": result.answer, "error": result.error}
-        if result.error:
-            rows.append(row)
-            continue
+def _retry_after(exc):
+    response = getattr(exc, "response", None)
+    value = response.headers.get("retry-after") if response is not None else None
+    if not value:
+        return 0.0
+    try:
+        seconds = float(value)
+    except ValueError:
+        try:
+            when = parsedate_to_datetime(value)
+            if when.tzinfo is None:
+                when = when.replace(tzinfo=timezone.utc)
+            seconds = (when - datetime.now(timezone.utc)).total_seconds()
+        except (TypeError, ValueError, OverflowError):
+            return 0.0
+    return max(0.0, seconds) if isfinite(seconds) else 0.0
 
-        validation = result.citations
-        cited_sources = [
-            {key: source[key] for key in ("number", "filename", "page", "chunk_index")}
-            for source in result.sources if source["number"] in validation.valid
-        ]
-        expected = [source for source in cited_sources
-                    if source["filename"] in question["expected_sources"]]
-        pages = question.get("expected_pages") if question["type"] == "single" else None
-        row.update({
-            "valid_citations": sorted(validation.valid),
-            "invalid_citations": sorted(validation.invalid),
-            "all_citations_valid": bool(validation.valid) and not validation.invalid,
-            "no_citations": validation.no_citations,
-            "cited_sources": cited_sources,
-            "cites_expected_source": bool(expected),
-            "cites_expected_page": (
-                any(source["page"] in pages for source in expected) if pages else None
-            ),
-        })
-        rows.append(row)
 
-    answers = [row for row in rows if not row["error"]]
-    page_answers = [row for row in answers if row["cites_expected_page"] is not None]
-    metrics = {
-        "questions": len(rows),
-        "answers": len(answers),
-        "failures": len(rows) - len(answers),
-        "page_eligible_answers": len(page_answers),
-        "all_citations_valid_share": (
-            sum(row["all_citations_valid"] for row in answers) / len(answers) if answers else None
+def _generate_with_retries(generate, question, chunks, sleep):
+    for attempt in range(4):
+        try:
+            return generate(question, chunks)
+        except (APIConnectionError, APIStatusError) as exc:
+            status = getattr(exc, "status_code", None)
+            transient = (
+                isinstance(exc, APIConnectionError)
+                or status in (408, 409, 429)
+                or (status is not None and 500 <= status < 600)
+            )
+            if not transient or attempt == 3:
+                raise
+            sleep(max(2 ** attempt, _retry_after(exc)))
+
+
+def _score_answer(question, result):
+    validation = result.citations
+    cited_sources = [
+        {key: source[key] for key in ("number", "filename", "page", "chunk_index")}
+        for source in result.sources if source["number"] in validation.valid
+    ]
+    expected = set(question["expected_sources"])
+    cited_filenames = {source["filename"] for source in cited_sources}
+    pages = question.get("expected_pages") if question["type"] == "single" else None
+    return {
+        "status": "ok",
+        "error_type": None,
+        "error": None,
+        "answer": result.answer,
+        "citations_normalized": result.citations_normalized,
+        "valid_citations": sorted(validation.valid),
+        "invalid_citations": sorted(validation.invalid),
+        "all_citations_valid": bool(validation.valid) and not validation.invalid,
+        "no_citations": validation.no_citations,
+        "cited_sources": cited_sources,
+        "cites_expected_source": bool(expected & cited_filenames),
+        "cites_each_expected_source": (
+            expected <= cited_filenames if question["type"] == "multi" else None
         ),
-        "no_citations_share": (
-            sum(row["no_citations"] for row in answers) / len(answers) if answers else None
-        ),
-        "cites_expected_source_share": (
-            sum(row["cites_expected_source"] for row in answers) / len(answers) if answers else None
-        ),
-        "cites_expected_page_share": (
-            sum(row["cites_expected_page"] for row in page_answers) / len(page_answers)
-            if page_answers else None
+        "cites_expected_page": (
+            any(source["filename"] in expected and source["page"] in pages
+                for source in cited_sources) if pages else None
         ),
     }
+
+
+def _failed_row(error_type, message):
+    key = os.getenv("GROQ_API_KEY")
+    if key:
+        message = message.replace(key, "[redacted]")
+    return {"status": "failed", "error_type": error_type,
+            "error": " ".join(message.split())[:240], "answer": "",
+            "citations_normalized": False}
+
+
+def _summarize(rows):
+    answers = [row for row in rows if row["status"] == "ok"]
+    page_answers = [row for row in answers if row["cites_expected_page"] is not None]
+    multi_answers = [row for row in answers if row["cites_each_expected_source"] is not None]
+
+    def share(group, field):
+        return sum(row[field] for row in group) / len(group) if group else None
+
+    return {
+        "attempted": len(rows),
+        "answered": len(answers),
+        "failed": len(rows) - len(answers),
+        "failed_by_reason": dict(Counter(
+            row["error_type"] for row in rows if row["status"] == "failed"
+        )),
+        "page_eligible_answers": len(page_answers),
+        "multi_source_answers": len(multi_answers),
+        "all_citations_valid_share": share(answers, "all_citations_valid"),
+        "no_citations_share": share(answers, "no_citations"),
+        "cites_expected_source_share": share(answers, "cites_expected_source"),
+        "cites_expected_page_share": share(page_answers, "cites_expected_page"),
+        "cites_each_expected_source_share": share(multi_answers, "cites_each_expected_source"),
+    }
+
+
+def evaluate_citations(questions, retrieve, generate, top_k, *, pause=2.0, sleep=time.sleep):
+    rows = []
+    for index, question in enumerate(questions):
+        if index and pause:
+            sleep(pause)
+        try:
+            chunks = retrieve(question["question"], top_k=top_k)
+            result = _generate_with_retries(generate, question["question"], chunks, sleep)
+            outcome = (_failed_row("GenerationError", result.error) if result.error
+                       else _score_answer(question, result))
+        except Exception as exc:
+            outcome = _failed_row(type(exc).__name__, str(exc))
+        rows.append({**question, **outcome})
+
+    groups = {"single": [], "multi": [], "trap": []}
+    for row in rows:
+        group = "trap" if row.get("note") == "trap" else row["type"]
+        groups[group].append(row)
+    metrics = _summarize(rows)
+    metrics["by_type"] = {name: _summarize(group) for name, group in groups.items()}
     return rows, metrics
+
+
+def _print_metrics(label, metrics):
+    print(f"{label} ({metrics['answered']} answered / {metrics['attempted']} attempted, "
+          f"{metrics['failed']} failed)")
+    if metrics["answered"] < 0.8 * metrics["attempted"]:
+        print("Warning: rates not reliable (fewer than 80% of attempted questions were answered).")
+    for reason, count in sorted(metrics["failed_by_reason"].items()):
+        print(f"  {reason}: {count}")
+    for name, key in (
+        ("All citations valid", "all_citations_valid_share"),
+        ("No citations", "no_citations_share"),
+        ("Cites an expected source", "cites_expected_source_share"),
+        ("Cites an expected source and page", "cites_expected_page_share"),
+        ("Cites each expected source", "cites_each_expected_source_share"),
+    ):
+        value = metrics[key]
+        print(f"  {name}: {value:.1%}" if value is not None else f"  {name}: unavailable")
 
 
 def main():
@@ -70,7 +162,14 @@ def main():
     parser.add_argument("--data-dir", type=Path, required=True,
                         help="Directory containing the existing chroma_db")
     parser.add_argument("--questions", type=Path, default=EVAL_DIR / "questions.json")
+    parser.add_argument("--sleep", type=float, default=2.0, help="Seconds between questions")
+    parser.add_argument("--limit", type=int, help="Maximum questions after filtering by ID")
+    parser.add_argument("--ids", help="Comma-separated question IDs, for example M1,R2")
     args = parser.parse_args()
+    if not isfinite(args.sleep) or args.sleep < 0:
+        parser.error("--sleep must be a finite, nonnegative number")
+    if args.limit is not None and args.limit < 1:
+        parser.error("--limit must be positive")
     if not os.getenv("GROQ_API_KEY", "").strip():
         print("Citation validity evaluation skipped. Set GROQ_API_KEY to run it.")
         return
@@ -90,7 +189,16 @@ def main():
     except (OSError, ValueError) as exc:
         parser.error(f"{args.questions}: {exc}")
 
-    rows, metrics = evaluate_citations(questions, query_chunks, run_query, TOP_K)
+    ids = None
+    if args.ids is not None:
+        ids = {item.strip() for item in args.ids.split(",")}
+        unknown = ids - {question.get("id") for question in questions}
+        if unknown:
+            parser.error(f"Unknown or empty question IDs: {', '.join(sorted(map(repr, unknown)))}")
+        questions = [question for question in questions if question.get("id") in ids]
+    questions = questions[:args.limit]
+    generate = partial(run_query, raise_api_errors=True)
+    rows, metrics = evaluate_citations(questions, query_chunks, generate, TOP_K, pause=args.sleep)
     now = datetime.now(timezone.utc)
     report = {
         "evaluation": "citation validity",
@@ -98,6 +206,11 @@ def main():
         "config": {
             "model": MODEL,
             "mode": "answer",
+            "strategy": "global",
+            "sleep_seconds": args.sleep,
+            "limit": args.limit,
+            "ids": sorted(ids) if ids is not None else None,
+            "citations_normalized": any(row["citations_normalized"] for row in rows),
             "top_k": TOP_K,
             "data_dir": str(data_dir),
             "questions_file": str(args.questions.resolve()),
@@ -109,16 +222,9 @@ def main():
     results_dir.mkdir(exist_ok=True)
     output = results_dir / f"{now:%Y%m%dT%H%M%S.%fZ}_citation-validity.json"
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Citation validity ({metrics['answers']} answers, {metrics['failures']} failures, "
-          f"{metrics['page_eligible_answers']} page-eligible answers)")
-    for label, key in (
-        ("All citations valid", "all_citations_valid_share"),
-        ("No citations", "no_citations_share"),
-        ("Cites an expected source", "cites_expected_source_share"),
-        ("Cites an expected source and page", "cites_expected_page_share"),
-    ):
-        value = metrics[key]
-        print(f"{label}: {value:.1%}" if value is not None else f"{label}: unavailable")
+    _print_metrics("Citation validity overall", metrics)
+    for group, group_metrics in metrics["by_type"].items():
+        _print_metrics(f"Citation validity ({group})", group_metrics)
     print(f"Saved {output}")
 
 
