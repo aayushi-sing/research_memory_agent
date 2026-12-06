@@ -22,6 +22,7 @@ from utils.memory_store  import (
     query_chunks, load_registry, total_chunks,
 )
 from utils.query_engine  import run_query, source_label
+from utils.retrieval_router import retrieve_for_mode
 from utils.reasoning     import extract_concepts_from_chunks, find_shared_concepts
 from utils.graph_builder import build_graph, render_graph_html, graph_stats
 from utils.timeline      import build_timeline_from_registry, render_timeline_html, log_event
@@ -280,6 +281,21 @@ with tab_query:
         unsafe_allow_html=True,
     )
 
+    selected_filenames = []
+    if mode in ("connect", "contradict"):
+        filenames = list(dict.fromkeys(doc["filename"] for doc in registry))
+        selected_filenames = st.multiselect(
+            "Documents to compare",
+            filenames,
+            default=filenames if len(filenames) <= 4 else [],
+            max_selections=6,
+            help="Select up to 6 documents.",
+        )
+        if len(filenames) > 4 and not selected_filenames:
+            st.caption("Choose at least two documents to compare.")
+        if len(selected_filenames) == 6:
+            st.caption("Maximum of 6 documents selected.")
+
     st.markdown("#### Ask Your Memory")
     placeholders = {
         "answer":     "What is the main argument across these papers?",
@@ -343,8 +359,10 @@ with tab_query:
             render_log(step_i)
             time.sleep(0.22)
 
-        chunks = query_chunks(query, top_k=10)
+        chunks, warning = retrieve_for_mode(mode, query, selected_filenames)
         log_placeholder.empty()
+        if warning:
+            st.warning(warning)
 
         if not chunks:
             st.error("No relevant memory found. Try uploading more documents.")

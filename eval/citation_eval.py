@@ -116,13 +116,18 @@ def _summarize(rows):
     }
 
 
-def evaluate_citations(questions, retrieve, generate, top_k, *, pause=2.0, sleep=time.sleep):
+def evaluate_citations(
+    questions, retrieve, generate, top_k, *, pause=2.0, sleep=time.sleep, retrieve_selected=None,
+):
     rows = []
     for index, question in enumerate(questions):
         if index and pause:
             sleep(pause)
         try:
-            chunks = retrieve(question["question"], top_k=top_k)
+            if retrieve_selected is not None and question["type"] == "multi":
+                chunks, _ = retrieve_selected(question["question"], question["expected_sources"])
+            else:
+                chunks = retrieve(question["question"], top_k=top_k)
             result = _generate_with_retries(generate, question["question"], chunks, sleep)
             outcome = (_failed_row("GenerationError", result.error) if result.error
                        else _score_answer(question, result))
@@ -157,11 +162,26 @@ def _print_metrics(label, metrics):
         print(f"  {name}: {value:.1%}" if value is not None else f"  {name}: unavailable")
 
 
+def _print_comparison_citations(rows):
+    for index, row in enumerate(rows, start=1):
+        if row["type"] != "multi" and row.get("note") != "trap":
+            continue
+        expected = ", ".join(row["expected_sources"])
+        if row["status"] == "ok":
+            cited_filenames = {source["filename"] for source in row["cited_sources"]}
+            cited = ", ".join(sorted(cited_filenames)) or "none"
+            all_cited = "yes" if set(row["expected_sources"]) <= cited_filenames else "no"
+        else:
+            cited = all_cited = "unavailable (failed)"
+        print(f"{row.get('id', index)} | expected: {expected} | cited: {cited} | all cited: {all_cited}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, required=True,
                         help="Directory containing the existing chroma_db")
     parser.add_argument("--questions", type=Path, default=EVAL_DIR / "questions.json")
+    parser.add_argument("--strategy", choices=("global", "selected"), default="global")
     parser.add_argument("--sleep", type=float, default=2.0, help="Seconds between questions")
     parser.add_argument("--limit", type=int, help="Maximum questions after filtering by ID")
     parser.add_argument("--ids", help="Comma-separated question IDs, for example M1,R2")
@@ -183,6 +203,7 @@ def main():
     from eval.run_eval import TOP_K, load_questions
     from utils.memory_store import query_chunks
     from utils.query_engine import MODEL, run_query
+    from utils.retrieval_router import retrieve_for_mode
 
     try:
         questions = load_questions(args.questions)
@@ -198,7 +219,10 @@ def main():
         questions = [question for question in questions if question.get("id") in ids]
     questions = questions[:args.limit]
     generate = partial(run_query, raise_api_errors=True)
-    rows, metrics = evaluate_citations(questions, query_chunks, generate, TOP_K, pause=args.sleep)
+    retrieve_selected = partial(retrieve_for_mode, "connect") if args.strategy == "selected" else None
+    rows, metrics = evaluate_citations(
+        questions, query_chunks, generate, TOP_K, pause=args.sleep, retrieve_selected=retrieve_selected,
+    )
     now = datetime.now(timezone.utc)
     report = {
         "evaluation": "citation validity",
@@ -206,7 +230,7 @@ def main():
         "config": {
             "model": MODEL,
             "mode": "answer",
-            "strategy": "global",
+            "strategy": args.strategy,
             "sleep_seconds": args.sleep,
             "limit": args.limit,
             "ids": sorted(ids) if ids is not None else None,
@@ -218,6 +242,10 @@ def main():
         "metrics": metrics,
         "questions": rows,
     }
+    if args.strategy == "selected":
+        report["config"]["strategy_description"] = (
+            "oracle-selected documents (simulates a user choosing the right documents)"
+        )
     results_dir = EVAL_DIR / "results"
     results_dir.mkdir(exist_ok=True)
     output = results_dir / f"{now:%Y%m%dT%H%M%S.%fZ}_citation-validity.json"
@@ -225,6 +253,7 @@ def main():
     _print_metrics("Citation validity overall", metrics)
     for group, group_metrics in metrics["by_type"].items():
         _print_metrics(f"Citation validity ({group})", group_metrics)
+    _print_comparison_citations(rows)
     print(f"Saved {output}")
 
 
